@@ -14,7 +14,7 @@ python3 tools/check.py --project c6
 python3 tools/check.py --project c6 --all
 ```
 
-`--project` 接受 `c24`、`c5`、`c6`、`partial-matchings`、`rounding` 和 `scope`。取整的两项枚举均属于完整检查。完整套件中三正则符号检验另需 SymPy。
+`--project` 接受 `c24`、`c5`、`c6`、`partial-matchings`、`rounding` 和 `scope`。取整的两项枚举均属于完整检查。完整套件中的三正则符号检验和 C6 正补齐稿的有理数检查另需 SymPy。
 
 ```sh
 python3 -m venv .venv
@@ -27,7 +27,7 @@ python3 tools/check.py --all
 | --- | --- | --- |
 | [C24](../research/c24/README.md) | 十进制标量抽查和三正则符号恒等式 | 原定量稿的两个原始验证器未附。 |
 | [C5](../research/c5/README.md) | 有理数递推和预算、Fano 邻居、设计矩阵及其单步交换 | 不核验一般渐近误差。 |
-| [C6](../research/c6/README.md) | 行列恒等式、有限补匹配、指派、空位方程与积分证书 | 完整检查读取 `fit3.txt` 至 `fit8.txt`，重算 24 组积分比较。已有外部极值表按所列数据使用。 |
+| [C6](../research/c6/README.md) | 行列恒等式、有限补匹配、指派、空位方程与积分证书 | [正补齐脚本](../research/c6/flow/verify.py) 包含 42 组带权重分配恒等式及两张例图的有理数检验。完整检查还读取 `fit3.txt` 至 `fit8.txt`，重算 24 组积分比较。已有外部极值表按所列数据使用。 |
 | [部分匹配](../research/partial-matchings/README.md) | 固定种子样例、整数动态规划及有理数列公式 | 覆盖指定参数。 |
 | [取整](../research/rounding/README.md) | 小阶矩阵枚举与圈分拆 | 仅针对脚本列出的阶数、余数和重数。 |
 | [方法范围](../research/scope/README.md) | 一阶公式、Gram 矩阵关系与小阶样例 | 不能据此推广到没有谱假设的全体矩阵。 |

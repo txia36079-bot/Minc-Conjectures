@@ -1,0 +1,679 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,xcolor,fontspec,eso-pic,booktabs,array}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={两组重分配与部分匹配的正补齐},pdfsubject={两点下界和逐补匹配比较}}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .35pt
+\definecolor{navy}{HTML}{102E42}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{grey}{HTML}{4B6170}
+\definecolor{tint}{HTML}{E9F5F2}
+\definecolor{ink}{HTML}{182E3B}
+\pagestyle{empty}
+\AddToShipoutPictureFG{\AtPageUpperLeft{%
+\put(65,-40){\sffamily\bfseries\fontsize{9}{11}\selectfont\color{teal}MINC\quad 06\quad\textcolor{grey}{/ \quad 正则二分图的完美匹配}}%
+\put(530,-40){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{grey}证明草稿 \quad / \quad 供独立审读}}%
+\put(65,-810){\sffamily\fontsize{8.8}{10}\selectfont\color{grey}两组重分配与正补齐 \quad / \quad 中文证明稿}%
+\put(530,-810){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{teal}\thepage}}}}
+\newcommand{\hd}[2]{
+\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\fontsize{18}{24}\selectfont\color{navy}\textcolor{teal}{#1}\hspace{.6em}#2\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\bx}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{3pt}
+\renewcommand{\baselinestretch}{1.30}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}
+\fontsize{12.8}{16.4}\selectfont
+\setlength{\abovedisplayskip}{9pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\nobreak\hfill\ensuremath{\square}}
+\newcommand{\comp}{\mathcal{Q}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\onev}{\bm 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\vv}{\bm y}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\mean}{\overline{\mathbf{e}}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\xnorm}[1]{\left\|#1\right\|}
+\newcommand{\etaK}{\rho_k}
+\newcommand{\fk}{\theta_k}
+\pdfbookmark[1]{主结论}{start}
+{\sffamily\bfseries\color{navy}\fontsize{21}{26}\selectfont 两组重分配与部分匹配的正补齐\par}
+{\sffamily\color{teal}\large Minc 第六猜想的补匹配扩张问题\par}
+\medskip
+给定 $n$ 阶 $k$ 正则零一矩阵 $A$，令 $p(A)=\per(A/k)$。以下极小元均指在同阶同度的全部零一矩阵中使 $p(A)$ 最小者。记 $\cQ(A)$ 为支撑在 $J-A$ 上的置换矩阵集合。$J$ 表示全一矩阵，$L=\log(2k)$。
+
+\sh{定理 1 \quad 两个下界}
+设 $A$ 是极小元，$n=k^3$。取
+\[
+ p_*=\frac{k}{k+1},\quad d_*=\frac{1}{4k^{3/2}},\quad
+ \ell_-=\lfloor n(p_*-d_*)\rfloor,\quad
+ \ell_+=\lceil n(p_*+d_*)\rceil.
+\]
+对均匀随机的 $\ell$ 匹配，记 $a_v$ 为顶点 $v$ 未被覆盖的概率。记 $\tau^{(\ell)}$ 为旧边上满足 $\sum_{e\ni v}\tau_e=a_v$ 的最小欧氏范数实数解。则对两个大小和所有旧边，一致有
+\bx{\[
+ \tau_e^{(\ell_\pm)}
+ =\frac{1-\ell_\pm/n}{k}
+     +O\!\left(\frac{L^9}{k^{9/4}}\right)
+ =\frac{1+o(1)}{k^2}.
+\]
+特别地，$k$ 充分大时两个最小值均至少为 $1/(2k^2)$。}
+第一处等号对固定 $D>1$、$k<n\le k^D$ 和 $n/2\le\ell\le n$ 都成立，常数可依赖 $D$。正性结论只在主项压过误差时使用。
+
+\sh{定理 2 \quad 逐补匹配比较}
+固定 $D>1$。当 $k\to\infty$，对 $k<n\le k^D$、每个极小元 $A$ 和每个 $Q\in\cQ(A)$，一致有
+\[
+ \log\frac{p(A+Q)}{p(A)}
+ =-\frac{n}{2k(k+1)}+O_D\!\left(\frac{n L^3}{k^{9/4}}\right).
+\]
+在 $n=k^3$ 时右侧为 $-k/2+o(k)$。特别地，每个合法补匹配最终都严格下降。附录给出充分大阶、全度数的存在性推论。
+
+\sh{思路}
+把两组行携带的列标签按电势加权。所有排列使用同一组标签，给出一个精确消去式。对误差作水平割求和，只需控制少数短闭游走的计数，即使第二奇异值非常接近 $1$ 也可使用。
+
+\sh{证明状态}
+本稿采用 Tian Xia 的 C24 大度数定理和原稿的局部估计 [1]。新推导待独立复核，未给出有效阈值，未覆盖全部有限小阶。
+
+\newpage
+\hd{1}{补齐方程与旧稿的勘误}
+把 $A$ 看成左右各 $n$ 个顶点的简单二分图。设 $\ell$ 匹配的边际概率为 $x_e$，令 $p=\ell/n$，$r=1-p$，$u_e=1/k$。因为 $\sum_{e\ni v}(u_e-x_e)=a_v$，实数补齐解始终存在。
+
+将每条边从左向右定向，记 $D_G$ 为带号关联矩阵，列向量在左端为 $1$，右端为 $-1$。用 $+$ 上标表示 Moore--Penrose 逆。则
+\[
+ \mathcal P=D_G^\top(D_GD_G^\top)^+D_G,\qquad
+ \tau=\mathcal P(u-x),\qquad \tau-ru=\mathcal P(pu-x). \tag{1}
+\]
+这是到 $D_G$ 的行空间的正交投影。该空间由边上的行势与列势之和构成，包含 $u$。由所有左端方程相加，$\tau$ 在 $nk$ 条边上的平均值恰为 $r/k$。
+
+\sh{所需的两个估计}
+令 $\|\mathcal P\|_{\infty\to\infty}$ 为投影矩阵的最大绝对行和。第 13 节将证明
+\[
+ \|\mathcal P\|_{\infty\to\infty}\ll L^3,\qquad
+ \|pu-x\|_\infty\ll L^6/k^{9/4}.
+\]
+两式相乘即为定理 1 的误差。投影在欧氏范数下为压缩，这里需要的是它在最大范数下的估计。
+
+\sh{旧稿第 14c 节式 (29) 的尺度}
+旧稿 [2] 第 14a 节取 $C_\ell=1+(k/r)\max_e(-\tau_e)_+$ 和
+$W_\ell=\min\{C_\ell,(k-p)/r\}$。当 $n=k^3$、$\ell=\ell_\pm$ 时，$r=(1+o(1))/k$。欲得 $W_\ell\le k/(100\log k)$，足够要求
+\[
+ \min_e\tau_e^{(\ell_-)}\ge-\frac1{110k\log k},\qquad
+ \min_e\tau_e^{(\ell_+)}\ge-\frac1{110k\log k}. \tag{2}
+\]
+旧稿式 (29) 两个分母都漏了 $k$。本稿的正性给出 $C_{\ell_\pm}=W_{\ell_\pm}=1$。定理 2 另由余子式估计直接导出，无须使用旧稿的两点判据。
+
+\sh{证明结构}
+第 2 至 5 节把极小性转化为短闭游走和行差的估计。第 6 节用电势的水平割控制总电流。第 7 至 10 节对整组列标签求和，再用一次离散交换控制逆矩阵。第 11 至 13 节加入虚拟行列并计算 (1)。第 14 节处理实际补匹配。附录只用于把存在性推广到多项式范围以外。
+
+\bx{\textbf{量词}\quad 以下取固定 $D>1$，省略 $O_D$ 的下标。所有估计对所述范围内的极小元、行列、匹配大小、路径参数和合法补匹配一致。$\log$ 均为自然对数。}
+
+\newpage
+\hd{2}{部分匹配熵的逐坐标比较}
+将 $A$ 视作简单二分图 $G$。令 $x=(x_e)$ 是一个分数匹配，即 $x_e\ge0$，$a_v=1-\sum_{e\ni v}x_e\ge0$。由二分匹配多面体的整数性，$x$ 是某个随机部分匹配的边际。记 $\calH(x)$ 为给定这些边际的最大 Shannon 熵。定义
+\[
+ \begin{split}
+ \calB(x)&=\sum_e[(1-x_e)\log(1-x_e)-x_e\log x_e]-\sum_v a_v\log a_v,\\
+ \calD(x)&=\calH(x)-\calB(x),\qquad b_k=(1-1/k)^{k-1}.
+ \end{split}
+\]
+约定 $0\log0=0$。$\calB$ 是匹配模型的 Bethe 熵。以下 $k\ge2$。
+
+\bx{\textbf{引理 1}\quad 若 $0\le x\le y$ 逐边成立且 $y$ 是分数匹配，则
+$0\le\calD(x)\le\calD(y)$。特别地，$u_e=1/k$ 时
+\[
+                        \calD(u)\le R_A:=\log\per A-n\log(kb_k). \tag{3}
+\]}
+
+\sh{带权的两份匹配}
+内部点的最大熵分布为 $\Prb(M)=Z^{-1}\prod_{e\in M}z_e$，其中 $Z=Z(G)$ 为总权重，$z_e>0$。这由有限维熵最大化的拉格朗日乘子法得到。内部点有全支撑表示，且空匹配和单边匹配保证对数配分函数的 Hessian 正定。因此 $\partial_e\calH=-\log z_e$。对 $e=vw$，
+\[
+ x_e=\frac{z_e Z(G-v-w)}{Z},\quad a_v=\frac{Z(G-v)}Z.\]
+由交替路配对有\[
+ x_e(1-x_e)-z_ea_va_w
+ =\sum_{\substack{C\ni e\\ C\text{ 为简单圈}}}\!
+     \left(\prod_{f\in C}z_f\right)\frac{Z(G-V(C))^2}{Z^2}. \tag{4}
+\]
+为见最后一式，先比较 $Z(G)Z(G-v-w)$ 与 $Z(G-v)Z(G-w)$。给两份匹配染不同颜色。从 $v$ 出发交换所在交替路的颜色，若 $v$ 孤立即不动。这配对了 $v,w$ 不在同一分量的项。连接两端的路在二分图中必为奇长，只能出现在前一个乘积中，且染色唯一。乘 $z_e/Z^2$ 后，单边路贡献 $x_e^2$，其余路加上 $e$ 对应上述圈。此为带权交替路恒等式，可与 [3] 比较。
+
+直接求导得 $\partial_e\calD=\log[x_e(1-x_e)/(z_ea_va_w)]\ge0$。沿线段积分即得单调性。边界可把两个端点同时混入同一个内部点后取极限，熵的连续性由混合下界和概率单纯形的紧性给出。$\calD(0)=0$，而 $u$ 的分布只含完美匹配，故 $\calH(u)\le\log\per A$。代入得 (3)。\prf
+
+\newpage
+\hd{3}{极小性把短圈和慢方向限制在对数规模}
+依 [1, Theorem 1.1]，$k$ 充分大时整数类存在零一极小元，故两类最小值相同，每个零一极小元也在整数类极小。将每行的 $k$ 个槽与每列的 $k$ 个槽均匀配对，得到允许重边的随机矩阵 $M$。给排列的每条边选择两端的槽，指定 $n$ 对槽同时出现的概率为 $1/(nk)_n$。由整数极小性和 Stirling 公式，
+\[
+ \per A\le \E\per M=\frac{n! k^{2n}(nk-n)!}{(nk)!},\qquad
+ 0\le R_A\le \tfrac12\log n+O(1). \tag{5}
+\]
+\sh{对数增益记录所有圈}
+取 $x_e=p/k$，$1/4\le p\le1/2$。由 (4) 和 $Z(G-v-w)\le Z(G)$，
+\[
+              \frac1{4k}\le z_e\le\frac{x_e(1-x_e)}{(1-p)^2}\le\frac2k .
+\]
+在任意诱导子图中删去一个顶点，配分函数至多损失因子 $1+\sum_{e\ni v}z_e\le3$。故长为 $\ell$ 的任一简单圈在 (3) 中贡献至少 $(36k)^{-\ell}$。又 $\log(a/b)\ge(a-b)/a$ 对 $a\ge b>0$ 成立。若 $N_\ell$ 为无向简单圈数，则
+\[
+ \frac{\dd}{\dd p}\calD(pu)=\frac1k\sum_e\partial_e\calD(pu)
+ \ge 2\ell\, N_\ell (36k)^{-\ell}.
+\]
+从 $1/4$ 积分至 $1/2$，由 (3) 得
+\[
+                  N_\ell\le \frac{2}{\ell}(36k)^\ell R_A. \tag{6}
+\]
+这里不要求不同圈的邻域互不相交。所有圈同时计入同一个非负展开，这是后面能处理随 $n$ 增长的 $k$ 的原因。
+
+\sh{迹估计}
+写 $B=A/k$，$P=BB^\top$，$S=B^\top B$。对任一固定整数 $h\ge2$，
+\[
+              \tr P^h=\tr S^h=O_h(n/k^h+R_A). \tag{7}
+\]
+左侧乘以 $k^{2h}$ 就是从行侧出发的闭游走数。若所经支撑是一棵树，则最多用 $h$ 条不同边，按游走形状计数至多 $O_h(n k^h)$。否则先选出支撑中的一个长 $\ell$ 的简单圈，剩余每个新顶点沿树边至多有 $k$ 种选择，至多再引入 $2h-\ell$ 个新顶点。按 (6) 求和即得 (7)。
+
+若 $n\le k^D$ 且 $D$ 固定，取 $h>D$，有 $\tr P^h=O_D(\log k)$。这限制了大奇异值的个数，尚未排除某一个非平凡奇异值趋于 $1$。
+\newpage
+\hd{4}{把 C24 的两组重分配用于全部行对}
+先设 $n\le k^D$，$D$ 固定，令 $\ee=k^{-1/2}$。以 $\per B$ 为分母，将删去一行一列的积和式记为 $p_{vi}$。写 $T_{uv}=\la B_u,p_v\ra$，行向量参与内积时视作列。$T_{vv}=1$，且 $(B_{vi}p_{vi})$ 双随机。
+
+\sh{从 Xia 手稿 [1] 输入的内容}
+在 [1] 中取 $q=1$。用其 Theorem 1.1 保证 $A$ 也是整数类的全局极小元。这使原稿的旧标签多行混洗可用，包括允许重边的中间输出。用 Proposition 6.1 和 Lemma 6.2，令
+$\eta=\max(\ee,\max_{A_{vi}=1}|p_{vi}-1|)=O(\ee)$。固定参考行 $u$，置 $a_v=T_{uv}-1$，则
+\[
+ p_{vi}-p_{wi}=a_v-a_w+O(k^{-1})
+ \quad(A_{vi}A_{wi}=1,\ a_v\ge-2\eta,\ a_w\le2\eta). \tag{8}
+\]
+这是该稿式 (6.3)，其中支撑压缩用到了两组联合重分配。第 5 节还会用该稿的三行估计。本文不假定插值中的矩阵仍极小。
+
+\sh{行水平的压缩}
+取 $|\lambda|\le\eta$。在 $\{v:a_v\ge\lambda\}$ 上对双随机恒等式作差，内部的反对称项抵消，得到 $\sum_{a_v\ge\lambda>a_w,i}B_{vi}B_{wi}(p_{vi}-p_{wi})=0$。由 (8)
+\[
+          \sum_{a_v\ge\lambda>a_w}P_{vw}(a_v-a_w-C/k)\le0. \tag{9}
+\]
+只要两侧非空，总有跨边，因整数极小元满足严格 Hall 条件 [1, §2]。故有间距至多 $C/k$ 的跨边。
+
+把 $0=a_u$ 与任一 $a_v$ 间位于 $[-\eta,\eta]$ 的区间分成宽 $h_0=K/k$ 的小格，舍去端点残段，$K>4C$ 为充分大的常数。取每格中心作阈值，由上述跨边知每格都有行。取 $m_0=2\lceil\log_2 n\rceil+5$。每连续 $m_0$ 格可找一格 $I$，连同左右邻格构成的 $3I$ 留在该块内，且 $m(3I)\le5m(I)$，$m$ 计行数。否则从中间向较大邻格移动，每次行数超过翻倍，最终超过 $n$。
+
+对 $I$ 两端各加宽 $h_0/2$ 后积分 (9)。负项的两端必在 $3I$，每对的绝对积分至多 $P_{vw}(C/k)^2$。从 $I$ 到 $3I$ 外的边则贡献至少 $P_{vw}h_0^2/4$。因此这些向外的权重和不超过 $4(C/K)^2 m(3I)\le m(I)/2$，于是 $\one_{3I}^\top P\one_{3I}/m(3I)\ge1/10$。
+
+不同块给出正交的单位向量。由谱分解和 Jensen 不等式，每个向量对 $P^h$ 的二次型至少为 $10^{-h}$。取固定 $h>D$，(7) 说明只有 $O_D(\log k)$ 个块。区间长至多 $O_D(\log^2 k/k)=o(\eta)$，故未触及截断端点。于是
+\[
+                     \max_{u,v}|T_{uv}-1|=O_D(\log^2 k/k). \tag{10}
+\]
+
+\newpage
+\hd{5}{把一、二阶控制传给混合方向}
+对 $N$ 阶双随机矩阵 $C$，记 $F_I$ 为留出行集 $I$ 的各行、其余行固定的积和式除以 $\per C$。它是对称多线性型，$F_\varnothing=1$，填入 $C_i$ 可收缩掉 $i\in I$。用 $F_i,F_{ij}$ 等简写。下文“行差”一律指当前矩阵的任意 $b=C_v-C_w$，不要求 $v,w\in I$。设 $\ee=k^{-1/2}$。
+
+\sh{混合估计}
+若对所有行差、所有自由位及坐标都有
+\[
+ |F_i(b)|\le K\ee,\qquad |F_{ij}(b,b)|\le K\ee^2,\qquad
+ 0\le F_i(e_c)\le2, \tag{11}
+\]
+则在 $|I|\le4$ 个位置放入 $s$ 个行差，其余放当前行或单位向量，所得绝对值为 $O_K(\ee^s)$。单位向量可由一范数至多 $1$ 的向量代替。
+
+事实上，对角多项式 $F_I(x,\ldots,x)$ 正比于对 $\prod_c x_c$ 沿冻结行逐次作方向导数，故实稳定。沿正向量求导保持稳定可对单变量限制用 Gauss--Lucas 定理，再取极限处理零坐标，详见 [1, §2]。于是取 $H=F_{ij}$，$w=C_j$，有
+\[
+ H(w,w)=1+O_K(\ee),\qquad
+ M=F_i^{\otimes2}-H(w,w)H\succeq0 . \tag{12}
+\]
+后式来自判别式。以 $b/\ee,e_c$ 为生成元，由 (11) 和 $H(e_c,e_c)=0$，$M$ 在每个生成元上的对角值有界。Cauchy--Schwarz 给出任意两者的混合界。
+
+对 $m=3,4$ 归纳。取 $i\in I$，$w=C_i$，$y$ 属生成元的绝对凸包。$F_I((t w+y)^m)$ 表示 $m$ 个相同变量。插入 $w$ 可以降阶，因此前三个系数为 $1+O_K(\ee),O_K(1),O_K(1)$。首项估计由将其余 $w$ 写成各自的当前行加行差得到。根全实，故根的平方和有界，常数项有界。极化后再将当前行写成单位向量的凸组合，混合估计成立。
+
+\sh{起点 $C=B$}
+由 (10) 和 [1, (2.2)]，$p_{ic}/p_{jc}=1+O(\ee)$，按列平均得 $p_{ic}=1+O(\ee)$，包括零格。[1, Lemma 2.3] 给出 $M(B_a,B_a)=O(1/k)$，因为对 $a\ne i,j$ 有 $T_{ai}^2/T_{ji}-F_{ij}(B_a,B_a)=O(1/k)$。$a=i$ 用 $1-T_{ij}T_{ji}=O(1/k)$，$a=j$ 时为零。因此 $M(b,b)\ll1/k$，且 $F_i(b)=O(L^2/k)$。用 (12) 解出
+\[
+ F_{ij}(b,b)=\frac{F_i(b)^2-M(b,b)}{H(w,w)}=O(1/k).
+\]
+于是 (11) 在起点以固定 $K$ 成立。
+
+\newpage
+\hd{6}{用水平割控制电流总量}
+\bx{\textbf{引理 2}\quad 设 $M$ 是 $N$ 阶对称随机矩阵，$N\le k^{O(1)}$，某个固定偶数 $h$ 满足 $\tr M^h=O(L)$。若 $w$ 的振幅至多为 $k^{O(1)}$，且 $z=(I-M)w$ 满足 $\|z\|_1\le2$，则
+\[
+              \sum_{a,b}M_{ab}|w_a-w_b|=O(L^3). \tag{13}
+\]
+常数可依赖上述固定指数和迹估计中的常数。}
+
+\sh{每个水平割}
+因 $\sum z_a=0$，取任一上水平集 $U=\{a:w_a\ge t\}$ 有
+\[
+ \sum_{a\in U,b\notin U}M_{ab}|w_a-w_b|
+                 =\sum_{a\in U}z_a\le1.
+\]
+以下按无序对计，最后乘二即可。
+
+\sh{同一尺度上的区间数}
+将实轴分成等长为 $s$ 的左闭右开区间，$m(I)$ 数其中的坐标，$3I$ 包含本格和两邻格。称 $s\,m(I)>4$ 的格为重格。由两端的水平割，从 $I$ 通往 $3I$ 外的总权重至多 $2/s$。因此若重格满足 $m(3I)\le5m(I)$，就有
+\[
+ \frac{\one_{3I}^{\top}M\one_{3I}}{m(3I)}
+ \ \ge\ \frac{m(I)-2/s}{m(3I)}\ \ge\ \frac1{10}.
+\]
+将这些格按编号模 $3$ 分组，同组的 $3I$ 不交。因 $h$ 偶，$t^h$ 在实轴凸，与第 4 节同理，每组至多有 $10^h\tr M^h=O(L)$ 格。其余重格有某个邻格的质量超过自身两倍。逐步向该邻格移动，仍为重格，在 $O(\log N)$ 步内必到达已计数的格。故同一尺度所有重格共 $O(L^2)$ 个。
+
+\sh{二分求和}
+取一个包含全部坐标的半开区间，初长为 $1+\max w-\min w$。只二分重格。深度为 $O(L)$，因为 $s\le4/N$ 时必停止。逐层应用上段于完整等距网格，内部节点共有 $O(L^3)$ 个。每对落在不同叶格的坐标只在第一次分开时计入，按该次水平割，每个内部节点至多贡献 $1$。每个叶格内至多贡献 $s\,m(I)\le4$，叶数为内部节点数加一，故得 (13)。\prf
+
+若 $M$ 连通且正元素均至少为 $k^{-2}$，取零和 $z$，$\|z\|_1\le2$，$w=(I-M)^+z$。任一正边两端的电势差至多为 $k^2$，沿简单路得振幅至多 $Nk^2$。故 $S$ 及稍后的二分图转移矩阵均可直接用此引理。
+\newpage
+\hd{7}{对列标签整体求和的重分配恒等式}
+沿用第 5 节的自由行记号。对双随机矩阵 $C$，令 $R=C^\top C$。给每个列标签一个实权 $w_c$，扣掉它所在行的平均权。记逐坐标乘积为 $\odot$，令
+\[
+ \mu_l=\langle C_l,w\rangle,\quad
+ d_l=C_l\odot(w-\mu_l\one),\qquad z=(I-R)w .
+\]
+则 $\sum_c d_{l,c}=0$，$\sum_l d_l=z$，且由三角不等式
+\[
+ \sum_l\|d_l\|_1\le
+ \sum_{l,a,b} C_{la} C_{lb}|w_a-w_b|
+ =\sum_{a,b} R_{ab}|w_a-w_b|. \tag{14}
+\]
+
+给定互异的自由行 $I=J_0\cup\{i\}$，其中 $i\notin J_0$，指定向量表 $Y=(y_j)_{j\in J_0}$。令 $Y^{[j]}$ 表示将 $y_j$ 换成 $(\mu_j\one-w)\odot y_j$，其余不动。并记 $I+l=I\cup\{l\}$。
+\bx{\textbf{引理 3}\quad 不需要极小性，有精确等式
+\[
+\begin{aligned}
+ F_I(z,Y)={}&\sum_{j\in J_0}F_{J_0}(Y^{[j]})
+       +\sum_{j\in J_0}F_I(d_j,Y)\\
+       &+\sum_{l\notin I}F_{I+l}(d_l,C_l-C_i,Y).
+\end{aligned} \tag{15}
+\]}
+
+\sh{证明}
+先固定 $J_0$ 中各行的替换向量，展开排列。每个排列都恰好使用每个列标签一次，且 $\sum_l\mu_l=\sum_c w_c$。故各位置的差 $w_{\pi(l)}-\mu_l$ 之和为零。按位置是否在 $J_0$ 中分组，乘以该排列的权重并求和，有
+\[
+ \sum_{l\notin J_0}F_{J_0+l}(d_l,Y)=\sum_{j\in J_0}F_{J_0}(Y^{[j]}).
+\]
+对 $l\notin I$，将左边的自由位 $l$ 移到 $i$，两式之差为
+\[
+ F_I(d_l,Y)-F_{J_0+l}(d_l,Y)=F_{I+l}(d_l,C_l-C_i,Y).
+\]
+分别对 $l\notin I$、$l=i$ 和 $l\in J_0$ 求和，得 (15)。\prf
+
+\sh{与两组重分配的关系}
+第 4 节用 [1] 在原极小元上重新分配两组行的整数标签。这里保留“全体标签总量不变”这一点，以带符号的权重对两组位置求和。新产生的每一项都带一个行差，整组系数则由 (14) 控制。
+
+\newpage
+\hd{8}{先控制起点的逆矩阵}
+记 $E_N=J_N/N$，$\Pi_N=I_N-E_N$。若 $R=C^\top C$ 连通，定义
+\[
+             W=(I-R)^+,\qquad H=W-\Pi_N .
+\]
+二者在常向量上为零。在零和空间中 $W$ 为通常的逆，$H$ 在 $R$ 的特征值 $\lambda$ 处的特征值为 $\lambda/(1-\lambda)$，故 $H\succeq0$。本节取 $C=B$，$R=S$，用 $W_B,H_B$ 表示它们。严格 Hall 保证连通。
+
+\sh{行差的能量}
+置 $\mathcal M=\max_b\langle b,W_B b\rangle$，其中 $b$ 遍历 $B$ 的行差。取 $b=B_i-B_j$，$i\ne j$，$w=W_B b$。由 $w=b+Sw$，
+\[
+ \|w\|_\infty\le k^{-1}+\mathcal M. \tag{16}
+\]
+事实上 $Se_c-E_ne_c=\sum_l B_{lc}(B_l-\one/n)$，每个中心化行都是行差的平均。在 $W_B$ 的半内积下用 Cauchy--Schwarz 即得 (16)。
+
+对 (15) 取 $J_0=\{j\}$，$z=y_j=b$。第一项为
+\[
+ F_j((\mu_j\one-w)\odot b)
+ =-\langle b,W_B b\rangle+O\big(\ee(k^{-1}+\mathcal M)\big),
+\]
+因为 $b$ 的和为零且 $F_j(e_c)=1+O(\ee)$。第二项由混合估计至多为 $O(\ee\|d_j\|_1)=O(\ee(k^{-1}+\mathcal M))$。第三项含两个行差，由 (7)、(13)、(14) 和混合估计，其绝对值至多为 $O(\ee^2 L^3)$。左侧由 (11) 为 $O(1/k)$。对行差取最大值并吸收 $O(\ee\mathcal M)$，得
+\[
+                       \mathcal M=O(L^3/k). \tag{17}
+\]
+
+\sh{从行差到对角元}
+在零和空间展开 $\lambda/(1-\lambda)=\lambda+\lambda^2/(1-\lambda)$，
+\[
+ (H_B)_{cc}=S_{cc}-1/n+
+ \langle Se_c-E_ne_c,W_B(Se_c-E_ne_c)\rangle\le 1/k+\mathcal M.
+\]
+正半定性同时给出
+\[
+                 \max_{a,b}|(H_B)_{ab}|=O(L^3/k). \tag{18}
+\]
+本节只用 (11) 的起点估计和水平割，尚未对任何插值矩阵假设小误差。
+
+\newpage
+\hd{9}{连续延拓所需的三个估计}
+令 $C$ 是 $N\le2k^D$ 阶双随机矩阵，$\max C_{lc}\le1/k$。设 $R=C^\top C$ 连通，$\tr R^h=O(L)$，$h$ 固定且为偶数，且 $\max H_{cc}\le c_0\delta$，其中 $1/k\le\delta\le L^3/k$。先假设 (11)，常数 $K$ 固定。任取 $\sum z_c=0$，$\|z\|_1\le2$，$w=Wz$，$y,y'$ 为任意行差。
+
+\sh{代入 (15) 前的大小}
+由 $H\succeq0$，$\|w-z\|_\infty\le2c_0\delta$，所以 $w$ 的振幅有界。因 $\|y\|_\infty\le1/k$，$\|y\|_1\le2$，有
+\[
+ \max_j\left(|\mu_j|+\|d_j\|_1+
+        \|(\mu_j\one-w)\odot y\|_1\right)\le c_1\delta,
+ \qquad\sum_l\|d_l\|_1\ll L^3. \tag{19}
+\]
+前者把 $w$ 分成 $z$ 与 $Hz$ 即得，$c_1$ 只依赖 $c_0$。后者用 (13)、(14)。
+
+\sh{两处指定行}
+当 $|J_0|=2$，(15) 第一组含一个改过的向量和一个行差，第二组含两个行差，最后一组含三个行差。由混合估计，三者分别为 $O_K(\delta\ee)$、$O_K(\delta\ee^2)$ 和 $O_K(L^3\ee^3)$，故
+\[
+                 |F_{ijs}(z,y,y')|\ll_K L^3\ee^3. \tag{20}
+\]
+每个 $d_l$ 的坐标和为零，所以把 (20) 用于 $d_l$ 时可按齐次性再乘 $\|d_l\|_1$。
+
+\sh{一处指定行}
+取 $J_0=\{j\}$。第二项为 $O_K(\delta\ee)$，第三项由 (20) 和 (19) 为 $O_K(L^6\ee^3)$，故
+\[
+ F_{ij}(z,y)=F_j((\mu_j\one-w)\odot y)+O_K(L^6\ee^3). \tag{21}
+\]
+由 (11)，主项绝对值至多 $2c_1\delta$。若已知 $\max|F_j(e_c)-1|=O_K(\ee)$，则因 $y$ 零和，进一步得到
+\[
+              F_{ij}(z,y)=-\langle Wz,y\rangle+O_K(L^6/k^{3/2}). \tag{22}
+\]
+
+\sh{没有指定行}
+取 $J_0=\varnothing$，(15) 化为
+\[
+ F_i(z)=\sum_{l\ne i}F_{il}(d_l,C_l-C_i). \tag{23}
+\]
+由 (21) 的粗界和 (19)，$|F_i(z)|\ll_K L^3\delta$。代入 $z=e_c-C_i$，由 $F_i(C_i)=1$ 得 $F_i(e_c)=1+O_K(L^3\delta)=1+o(\ee)$，因而 (22) 成立。
+
+\newpage
+\hd{10}{用一次整数交换提高精度}
+\sh{原极小元上的改进}
+由 (18) 和第 5 节，取 $\delta=L^3/k$ 可在 $B$ 上使用 (22)。记
+\[
+              \etaK=\frac{L^6}{k^{3/2}},\qquad \fk=\frac{L^3}{k^{5/4}}.
+\]
+固定 $b=B_i-B_j$，选 $b_a=1/k$，$b_c=-1/k$，交换两行这两个独有的标签。由极小性，
+\[
+ 0\le k^{-1}F_{ij}(b,e_a-e_c)+2k^{-2}F_{ij}(e_a,e_c).
+\]
+由 (10)、[1, (2.2)]，任意两行的最大对数余子式比为 $O(\ee)$，在 [1, Lemma 6.2] 中把 $\eta$ 放大固定倍数，所有列都满足局部条件。于是 [1, (6.1)] 给出 $F_{ij}(e_a,e_c)=1+O(\ee)$。正负列一一配对，若共 $m$ 对，则 $\|b\|_2^2=2m/k^2$。逐对求和后得
+\[
+ F_{ij}(b,b)\ge-\|b\|_2^2-O(k^{-3/2}).
+\]
+与 (22) 结合，得 $0\le \langle b,H_B b\rangle\ll\etaK$，对相等行也成立。故 (17) 的 $\mathcal M$ 改进至 $2/k+O(\etaK)$。重复第 8 节末尾的对角元估计，得
+\bx{\[
+ \max_c (H_B)_{cc}\ll k^{-1},\quad
+ \max_b\langle b,H_B b\rangle\ll\etaK,\quad
+ \max_b\|H_B b\|_\infty\ll\fk. \tag{24}
+\]
+最后一步用正半定型的 Cauchy--Schwarz，$\sqrt{\etaK/k}=\fk$。}
+
+\sh{延拓引理}
+设连续路径的每一点都满足第 9 节的矩阵条件，取 $\delta=1/k$，常数一致。若起点为 $B$ 或 $E_N$，则全程有
+\[
+ \max_{i,c}|F_i(e_c)-1|\ll L^3/k,\qquad
+ F_{ij}(z,y)=-\langle Wz,y\rangle+O(\etaK). \tag{25}
+\]
+证明时，先取 $K>2c_1+2$，并使 (11) 在起点严格成立。在 (11) 成立的区间内，(23) 给出 $O_K(L^3/k)=o(\ee)$ 的一阶界，(21) 对 $z=y$ 给出 $2c_1/k+O_K(\etaK)<K/k$。单位向量上的值也严格小于 $2$。由于双随机矩阵的积和式正，所有量连续，故不存在首次触及上界的点。零下界由非负性自动成立。\prf
+
+\newpage
+\hd{11}{用虚拟行列表示均匀部分匹配}
+现在固定 $n/2\le\ell\le n$，$d=n-\ell$，$p=\ell/n$，$r=d/n$，$N=n+d$。构造
+\[
+ C_*=
+ \begin{pmatrix}
+ pB & J_{n,d}/n\\[2pt]
+ J_{d,n}/n & 0_{d,d}
+ \end{pmatrix},\qquad
+ C(t)=E_N+t(C_*-E_N),\quad 0\le t\le1. \tag{26}
+\]
+两者都是双随机矩阵，元素至多 $1/k$。在 $C_*$ 上按排列各边权重的乘积抽样，必有恰好 $\ell$ 条旧边。每个旧 $\ell$ 匹配都对应 $(d!)^2$ 个排列，每个排列权重 $(p/k)^\ell n^{-2d}$。因此端点的旧边际恰好为
+\[
+                  x_{ic}=\frac pk F_i(e_c)\qquad(A_{ic}=1). \tag{27}
+\]
+
+\sh{检验延拓条件}
+记 $R(t)=C(t)^\top C(t)$，$H(t)=(I-R(t))^+-\Pi_N$。在支撑于旧列且坐标和为零的子空间 $U$ 上，$R(t)$ 等于 $t^2p^2 S$。支撑于虚拟列且和为零的子空间被映为零。若 $d>0$，剩下的非常数方向在两个块内分别恒定，特征值为 $t^2 r^2$。这可直接由两块上的转移矩阵
+$\left(\begin{smallmatrix}p&r\\1&0\end{smallmatrix}\right)$ 得到，其特征值为 $1,-r$。$d=0$ 时只须考虑 $U$ 和常数方向。
+
+所以特征值 $1$ 单重，$\tr R(t)^h\le 1+\tr S^h=O(L)$。在 $U$ 上，$H(t)$ 和 $H_B$ 具有相同的标准正交特征基。逐个特征值使用
+\[
+ \frac{t^2p^2\lambda}{1-t^2p^2\lambda}\le\frac{\lambda}{1-\lambda}
+ \qquad(0\le\lambda<1)
+\]
+得 $H(t)\preceq H_B$。块常值方向的单位向量在每个坐标的平方至多 $1/d$，对对角元的额外贡献至多为
+\[
+              \frac{r^2}{1-r^2}\frac1d=O(1/n),
+\]
+因为 $r\le1/2$。由 (24)，$\max H(t)_{cc}\ll1/k$。故沿 (26) 可用 (25)。
+
+\sh{端点需要的额外精度}
+以下记 $C=C_*$，$W=(I-C^\top C)^+$，$H=W-\Pi_N$。对 $y=C_i-C_j$，$i,j$ 均为旧行，$y$ 即 $p(B_i-B_j)$ 补零，故
+\[
+      \langle y,Hy\rangle\ll\etaK,\qquad
+      \|Hy\|_\infty\ll\fk . \tag{28}
+\]
+同一估计适用于 $y$ 为旧行减旧行平均，由三角不等式或凸性即得。
+
+\newpage
+\hd{12}{旧边上一阶项的消去}
+\bx{\textbf{引理 4}\quad 对 (26) 的端点，任意旧行 $i$ 和 $z\in U$，$\|z\|_1\le2$，有
+\[
+             F_i(z)=\langle z,C_i\rangle+O(L^3\fk). \tag{29}
+\]
+特别地，在同一行任意两条旧边上，$F_i(e_c)$ 的差为 $O(L^3\fk)$。}
+
+\sh{证明}
+令 $w=Wz$，则 $w\in U$，即虚拟坐标全零，旧坐标之和为零。用第 7 节的 $\mu_l,d_l$，由 (23)、(25) 和 $\sum_l\|d_l\|_1\ll L^3$，
+\[
+ F_i(z)=-\sum_l \langle d_l,W(C_l-C_i)\rangle+O(L^3\etaK). \tag{30}
+\]
+包含 $l=i$ 的零项。在每个旧行 $l$ 上，(28) 给出
+$\|H(C_l-C_i)\|_\infty\ll\fk$。
+
+对虚拟行 $l$，$\mu_l=0$，$d_l=w/n\in U$。记 $\bar C$ 为旧行平均。$C_l-\bar C$ 在两个块内各为常数，且 $H$ 保持 $U$ 及其正交补。因此
+\[
+ \langle d_l,H(C_l-C_i)\rangle
+ =\langle d_l,H(\bar C-C_i)\rangle=O(\fk\|d_l\|_1).
+\]
+这一步只对旧行差使用 (28)。由此在 (30) 中可把 $W$ 换为 $\Pi_N$，总代价 $O(L^3\fk)$。由 $\sum_l d_l=z$ 得
+\[
+ F_i(z)=\langle z,C_i\rangle-\sum_l\langle d_l,C_l\rangle+O(L^3\fk).
+\]
+
+\sh{剩下的一项严格为零}
+在旧行 $l$ 上，旧块非零元素都等于 $p/k$，而 $w$ 在虚拟块为零。因此
+\[
+ \langle d_l,C_l\rangle
+ =\sum_c C_{lc}^2 w_c-\mu_l\|C_l\|_2^2
+ =\left(\frac pk-\frac{p^2}k-\frac rn\right)\mu_l .
+\]
+所有旧行的 $\mu_l$ 之和为 $p\sum_{c\le n}w_c=0$。虚拟行与 $d_l$ 的内积逐行就是零。故上式求和为零。最后对 $A_{ic}=A_{ic'}=1$ 取 $z=e_c-e_{c'}$，有 $\langle z,C_i\rangle=0$。\prf
+
+\newpage
+\hd{13}{从边际概率到两个正下界}
+把 $B_i$ 在虚拟列补零，记 $s_i=F_i(B_i)$。由 (29)，旧边上 $F_i(e_c)=s_i+O(L^3\fk)$。若 $d=0$，$s_i=1$。若 $d>0$，固定一个虚拟列 $a$，记 $v_i=F_i(e_a)$。虚拟列之间完全对称，故
+\[
+                    p s_i+r v_i=1,\qquad \frac1n\sum_{i\le n} v_i=1. \tag{31}
+\]
+在两点问题中 $r=O(1/k)$，由 (25) 已得 $s_i=1+O(L^3/k^2)$。
+
+\sh{对其余匹配大小的一致估计}
+对旧行 $i\ne j$，用自由位收缩和 (25)、(28) 得
+\[
+ (F_i-F_j)(z)=F_{ij}(z,C_j-C_i)
+            =\langle z,C_i-C_j\rangle+O(\fk)
+\]
+对任意零和 $z$，$\|z\|_1\le2$ 成立。故由 (29)
+\[
+ \begin{aligned}
+ (s_i-s_j)-(v_i-v_j)
+  &= F_i(B_i-B_j)+(F_i-F_j)(B_j-e_a)\\
+  &= p\big(\|B_i\|_2^2-\|B_j\|_2^2\big)+O(L^3\fk)=O(L^3\fk).
+ \end{aligned}
+\]
+结合 (31) 得 $s_i=1+O(rL^3\fk)$。由 (27) 得
+\[
+                      \max_e |x_e-p/k|\ll L^6/k^{9/4}. \tag{32}
+\]
+
+\sh{投影的代价}
+令 $M=\left(\begin{smallmatrix}0&B\\B^\top&0\end{smallmatrix}\right)$，则 $D_GD_G^\top=k(I-M)$，$\tr M^{2h}=2\tr S^h=O(L)$。对一条旧边 $e$，取 $w=(I-M)^+D_{G,e}$，其中 $D_{G,e}$ 是关联矩阵第 $e$ 列。由 (1) 和 (13)，
+\[
+ \left|\tau_e-\frac rk\right|
+ =\frac1k\left|\sum_{f=(i,j)}(w_i-w_j)(p/k-x_f)\right|
+ \le O(L^3)\max_f|p/k-x_f| .
+\]
+这里 $i,j$ 为二分图的两个端点，$\sum_f |w_i-w_j|/k$ 是 (13) 左侧的一半。代入 (32) 即得一般误差。取 $n=k^3$，有 $r=1/(k+1)\mp1/(4k^{3/2})+O(k^{-3})$，故对两个大小都有
+\bx{\[
+ \min_e \tau_e^{(\ell_\pm)}
+   \ge \frac1{k^2}\left(1-O(k^{-1/2})-O(L^9k^{-1/4})\right)
+   \ge \frac1{2k^2}\quad(k\text{ 充分大}).
+\]}
+\prf
+
+\newpage
+\hd{14}{每个合法补匹配的扩张}
+固定任意 $Q\in\cQ(A)$，令 $C=(1-a)B+aQ$，$0\le a\le1/(k+1)$。因支撑不交，各元素至多为 $1/k$。按降序排列奇异值，极小极大原理给出 $\sigma_j(C)\le\sigma_j(B)+1/k$，所以取固定偶数 $h>D$，
+\[
+ \tr(C^\top C)^h\ll_h\tr S^h+n/k^{2h}=O(L).
+\]
+由平方范数的凸性，
+$I-C^\top C\succeq(1-a)(I-S)$。于是特征值 $1$ 单重，在零和空间取逆后得
+\[
+      0\preceq H\preceq (1-a)^{-1}(H_B+a\Pi_n).
+\]
+特别地 $\max H_{cc}\ll1/k$。由 (24)，对任意当前行差 $y=C_i-C_j$ 有
+\[
+ \langle y,Hy\rangle\ll\etaK,\qquad\|Hy\|_\infty\ll\fk.
+\]
+事实上 $y=(1-a)(B_i-B_j)+a(Q_i-Q_j)$，第一项在 $H_B$ 下的能量为 $O(\etaK)$，第二项为 $O(a^2/k)$，而 $a\|y\|_2^2=O(k^{-2})$。
+
+\sh{消去与行、列单独有关的项}
+写 $G_{ic}=F_i(e_c)$。由 (25) 和上式，对任意零和 $z$，$\|z\|_1\le2$，
+\[
+ \langle G_i-G_j,z\rangle=F_{ij}(z,C_j-C_i)
+            =\langle C_i-C_j,z\rangle+O(\fk).
+\]
+取 $z=e_c-\one/n$ 并对 $j$ 平均，即 $\|\Pi_n(G-C)\Pi_n\|_{\max}\ll\fk$，这里取逐项最大绝对值。令 $U=Q-B$。它的行列和均为零，且 $\sum_{i,c}|U_{ic}|\le2n$。因此
+\[
+ \frac{\dd}{\dd a}\log\per C
+ =\langle G,U\rangle_F=\langle C,U\rangle_F+O(n\fk)
+ =\frac12\frac{\dd}{\dd a}\|C\|_F^2+O(n\fk).
+\]
+从 $0$ 积至 $1/(k+1)$，两端的平方 Frobenius 范数为 $n/k$ 与 $n/(k+1)$。得
+\bx{\[
+ \log\frac{p(A+Q)}{p(A)}
+     =-\frac{n}{2k(k+1)}+O\!\left(\frac{nL^3}{k^{9/4}}\right).
+\]}
+定理 2 得证。整个论证保留 $A$ 的全部旧边，且只在起点使用极小性。\prf
+
+\newpage
+\hd{A}{附录 \quad 多项式范围外的平均上界}
+\bx{\textbf{推论}\quad 存在 $N_0$，使 $n\ge N_0$、$1\le k<n$ 时，对每个极小元 $A$ 都存在 $Q\in\cQ(A)$ 满足 $p(A+Q)<p(A)$。}
+定理 2 取 $D=7$ 已处理 $n\le k^7$。当 $k=1$，选补匹配与旧匹配组成一个长偶圈，得比值 $2/2^n$。以下设 $n>k^7$，$k\ge2$，允许 $k$ 有界。证明只用第 2 节及初等计数。
+
+\sh{简单矩阵的起点上界}
+采用第 3 节的随机槽配对。逐行暴露，剩 $j>2k$ 行时，在当前行依次抽槽，每一步至多排除 $k^2$ 个已用列中的槽，而未抽槽数大于 $(j-1)k$。本行无重复的条件概率至少为 $(1-k/(j-1))^k$。直至剩 $2k$ 行，全部成功的概率至少为 $\exp(-O(k^2\log n))$，这里用 $\log(1-x)\ge-2x$，$0\le x\le1/2$。
+
+余下 $2k^2$ 个列槽按列排序，循环分发给余下 $2k$ 行，每列至多 $k$ 个，故存在简单补全。一个指定补全的条件概率至少为 $1/(2k^2)!$。把无条件期望除以简单事件的概率，再用极小性及 (5) 中的阶乘估计，得
+\[
+                          R_A\ll k^2\log n . \tag{33}
+\]
+
+\sh{在固定密度处取切线}
+设 $m_\ell$ 为旧图的 $\ell$ 匹配数。记
+\[
+\begin{aligned}
+ H_2(t)&=-t\log t-(1-t)\log(1-t),\\
+ h(t)&=\calB(tu)/n,\qquad f(t)=h(t)-H_2(t)\\
+     &=(k-t)\log(1-t/k)+t\log k-(1-t)\log(1-t).
+\end{aligned}
+\]
+因 $f'(t)=\log(k(1-t)/(1-t/k))$，最大值为 $f(p_*)=\log((k+1)b_{k+1})$，其中 $p_*=k/(k+1)$。下面对一切 $\ell$ 证明
+\[
+       \log\frac{m_\ell}{\binom n\ell}\le n f(p_*)+8k^2 R_A+\log(n+1). \tag{34}
+\]
+取 $p=\ell/n$，$q=\min(p,1-1/(8k))$，$\lambda=1/(8k^2)$。$\ell=0$ 时直接成立。否则对均匀 $\ell$ 匹配边际 $x$，置 $y=(1-\lambda)qu+\lambda x$。因 $\lambda\le(1-q)/(k-q)$ 且 $x_e\le1$，有 $y\le u$。
+
+\newpage
+\hd{B}{附录 \quad 支撑约束与存在性}
+由引理 1 和最大熵的凹性，下界取两分布的混合。上界将 $\calB$ 中的边项与顶点项分别用 Jensen 不等式，因 $0\le y_e\le1/k\le1/2$，边项在此区间为凹函数。再用 $h$ 的凹性，得到
+\[
+\begin{aligned}
+ (1-\lambda)n h(q)+\lambda\log m_\ell
+ &\le\calH(y)\le\calB(y)+R_A\\
+ &\le n h(q+\lambda(p-q))+R_A\\
+ &\le n[h(q)+\lambda(p-q)h'(q)]+R_A .
+\end{aligned}
+\]
+由 $\binom n\ell\ge e^{nH_2(p)}/(n+1)$，只需证 $h(q)+(p-q)h'(q)-H_2(p)\le f(p_*)$。$p=q$ 显然。固定 $q=1-1/(8k)$，左侧在 $[q,1]$ 凸，故另验 $p=1$ 即可。写 $s=1-q$，直接计算
+\[
+ h(q)+s h'(q)-f(1)
+ =(k-1)\log(1+s/(k-1))-\log(1-s)\le 3s .
+\]
+另一方面，在 $1-1/(2k)\le t<1$ 上，$-f'(t)\ge\log(1/(2k(1-t)))$，积分得 $f(p_*)-f(1)\ge1/(2k)>3s$。故 (34) 成立。
+
+\sh{在合法补匹配上平均}
+均匀取 $Q\in\cQ(A)$。指定左右两个大小为 $n-\ell$ 的空位集 $I,J'$。必要时同时取补集，令 $v=\min(\ell,n-\ell)$。逐行暴露 $v$ 个像，得
+\[
+ \Prb\{Q(I)=J'\}\le\prod_{j=0}^{v-1}\frac{v-j}{n-j-2k}
+          \le\binom n\ell^{-1}\exp(8k).
+\]
+确实，剩 $m=n-j$ 行时，每行每列至多 $k$ 个禁位。含指定边的每个匹配有至少 $m-1-2k$ 种与另一条边交叉互换的方式。每个输出唯一确定输入，故该边的条件概率至多 $1/(m-2k)$。乘积估计使用 $n\ge8k$。
+
+按完美匹配使用的旧边分组，每个旧匹配在 $Q$ 上至多有一种补全，补全存在当且仅当 $Q(I)=J'$。由 (33)、(34) 得
+\[
+ \log\frac{\E p(A+Q)}{p(A)}\le
+ -n\log(b_k/b_{k+1})+O(k^4\log n).
+\]
+展开 $\log b_k=-1+\sum_{m\ge1} k^{-m}/(m(m+1))$，第一项给出 $\log(b_k/b_{k+1})\ge1/(2k(k+1))$。因 $k^6\log n/n\le n^{-1/7}\log n\to0$，均值严格下降，推论得证。\prf
+
+\newpage
+\normalsize
+\hd{C}{核对记录与引用}
+\sh{各个误差的来源}
+下面三行足以追踪两个下界所需的幂次。记 $\etaK=L^6/k^{3/2}$，$\fk=\sqrt{\etaK/k}$。
+\begin{center}\small
+\begin{tabular}{@{}p{.36\linewidth}p{.29\linewidth}p{.27\linewidth}@{}}
+\toprule
+步骤 & 估计 & 关键输入\\\midrule
+行差在 $H_B$ 下的能量 & $O(\etaK)$ & (22) 与整数交换\\
+支撑上 $F_i(e_c)-1$ & $O(L^3\fk)$ & (28) 至 (31)\\
+补齐量与平均值之差 & $O(L^6\fk/k)$ & (27) 与水平割\\\bottomrule
+\end{tabular}
+\end{center}
+定理 2 只用到 (25) 和路径上的矩阵比较。附录仅在 $n>k^7$ 处使用平均法，未证明此处每个 $Q$ 均下降。推论若成立则给出所有充分大阶的 $m(n,k+1)<m(n,k)$，这里 $m(n,k)$ 为归一化最小值。未断言已解决 C6 的所有有限情形。
+
+\sh{精确代数测试}
+随附 \code{verify.py} 对 (15) 采用有理数逐项复算，分 $|J_0|=0,1,2$ 三种，共 42 组。对七阶三正则图，取循环移位集合 $\{1,2,4\}$，再交换第 1 行第 2 列与第 2 行第 4 列的两个标签，行列从 1 起编号。此例空位分布不均匀。另取 $n=k^3=8$ 的长偶圈。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$n$ & $k$ & $\ell$ & $m_\ell$ & $\min \tau$ & $\max \tau$\\\midrule
+7&3&4&1220&$304/2135$&$306/2135$\\
+7&3&5&1060&$74/795$&$77/795$\\
+7&3&6&344&$37/903$&$46/903$\\
+8&2&4&660&$1/4$&$1/4$\\
+8&2&7&64&$1/16$&$1/16$\\\bottomrule
+\end{tabular}
+\end{center}
+程序核对 (1)、(15)、(27)、引理 4 的精确消去与水平割公式。测试只检查代数，不要求例图极小，也不能验证一致渐近估计。
+
+\sh{资料}
+\begingroup\small
+[1] Tian Xia, \href{https://github.com/txia36079-bot/Minc-Conjectures/tree/5bc2e11b9e102bd6da44ca511f4c440abf16df04/paper}{Minc’s Conjecture 24 for Large Degrees}，另见
+\href{https://doi.org/10.5281/zenodo.25396604}{Zenodo 记录}。使用 Theorem 1.1、§2 的严格 Hall 性和式 (2.2)、Lemma 2.3、Proposition 6.1 与 Lemma 6.2。
+
+[2] \href{https://github.com/txia36079-bot/Minc-Conjectures/blob/5f6f433bdbaf857b973c2ccbfa61118d9e304e39/research/c6/pooling/pool.tex}{保留补图支撑的多行联合重分配}，项目研究草稿。补齐的定义和原两点判据见 §§14a、14c。本稿重述所需的恒等式和估计，式 (2) 订正旧稿式 (29)。
+
+[3] P. Csikvári, \href{https://arxiv.org/abs/1407.5409}{Matchings in vertex-transitive bipartite graphs}，参见 Lemma 2.8 的交替路恒等式与 Theorem 1.4。
+\endgroup
+\end{document}

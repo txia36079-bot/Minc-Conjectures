@@ -6,19 +6,20 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1] / "research"
 
-# Heavy enumeration, the polynomial certificates and the SymPy job are opt-in.
+# Heavy enumeration, the polynomial certificates and the SymPy jobs are opt-in.
 CHECKS = {
     "c24": ["quantitative/spot_checks.py", "cubic/check.py"],
     "c5": ["comparison/check.py", "direct/check.py", "explicit/check_bounds.py",
            "explicit/check_examples.py"],
     "c6": ["adjacent/identities.py", "extension/check_dense.py",
            "extension/check_examples.py", "pooling/check.py", "pooling/check_identities.py",
-           "pooling/assignment.py", "pooling/filling.py", "extension/check_integral.py"],
+           "pooling/assignment.py", "pooling/filling.py", "flow/verify.py",
+           "extension/check_integral.py"],
     "partial-matchings": ["numerical.py", "sparse-tests.py", "check_swap.py"],
     "rounding": ["small.py", "cycles.py"],
     "scope": ["checks.py"],
 }
-SLOW = {"cubic/check.py", "direct/check.py", "extension/check_integral.py",
+SLOW = {"cubic/check.py", "flow/verify.py", "direct/check.py", "extension/check_integral.py",
         "small.py", "cycles.py", "check_swap.py"}
 
 

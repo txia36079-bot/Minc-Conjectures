@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build"
 PROJECTS = {
     "c5": ["research/c5/comparison", "research/c5/direct", "research/c5/explicit"],
-    "c6": ["research/c6/adjacent", "research/c6/extension", "research/c6/pooling"],
+    "c6": ["research/c6/adjacent", "research/c6/extension", "research/c6/pooling", "research/c6/flow"],
     "partial-matchings": ["research/partial-matchings", "research/partial-matchings/zero-selection"],
     "rounding": ["research/rounding"],
     "scope": ["research/scope"],

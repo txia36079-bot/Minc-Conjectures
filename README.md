@@ -4,6 +4,8 @@
 
 给定每行每列的和，什么样的非负整数矩阵能让 permanent 最小？把矩阵看成二分多重图的邻接矩阵，这个问题等价于在固定正则度数下最小化完美匹配数。项目从 Minc 第 24 猜想出发，研究重边、部分匹配、对称设计和相邻度数之间的关系。
 
+**C6 研究进展**　[正补齐与逐补匹配比较](research/c6/flow/minc6-flow-zh.pdf) 提出 $n=k^3$ 时两个匹配大小的正下界，并给出充分大阶下从任意极小元出发、保留全部旧边的扩张论证。[假设与复核范围](research/c6/flow/README.md) · [有理数测试](research/c6/flow/verify.py)。该稿为候选证明，尚未形式化。
+
 ## C24 的大度数定理
 
 Tian Xia 的 [Minc’s Conjecture 24 for Large Degrees](paper/main.pdf) 给出两个结论。设 $A$ 是 $n$ 阶非负整数矩阵，每行每列的和均为 $k$，且 $n\ge k$。
@@ -28,7 +30,7 @@ $$
 | [部分匹配](research/partial-matchings/README.md) | 同时处理 $n\ge k\ge K$ 与 $2\le r\le n$，并单列近完美匹配的零格选择 | [中文](research/partial-matchings/partial-matchings-zh.pdf) · [English](research/partial-matchings/partial-matchings-en.pdf) · 候选证明 |
 | [任意阶的整数取整](research/rounding/README.md) | 允许 $k>n$，研究极小元的条目能否限制在 $\lfloor k/n\rfloor$ 和 $\lceil k/n\rceil$ | [中文](research/rounding/permanent-rounding-zh.pdf) · [English](research/rounding/permanent-rounding-en.pdf) · 候选证明 |
 | [C5 · Ryser 对称设计](research/c5/README.md) | 当同参数设计存在时，大度数下每个极小元是否都是设计 | [列递推](research/c5/direct/minc5-direct-zh.pdf) · [有条件的显式界](research/c5/explicit/minc5-explicit-zh.pdf) |
-| [C6 · 相邻度数](research/c6/README.md) | 比较不同度数的归一化最小值，另研究保留起点全部旧边的补匹配扩张 | [相邻比较](research/c6/adjacent/minc6-review-zh.pdf) · [有限范围](research/c6/extension/minc6-extension-zh.pdf) · [联合重分配](research/c6/pooling/minc6-pooling-zh.pdf) |
+| [C6 · 相邻度数](research/c6/README.md) | 固定 $D>1$，在 $k<n\le k^D$ 下比较每个合法补匹配。更稀疏时用平均法证明存在性 | [正补齐稿](research/c6/flow/minc6-flow-zh.pdf) · [四份稿件与勘误](research/c6/README.md) |
 | [P8、C20、C34 与相关问题](research/scope/README.md) | 正则矩阵在谱隙等条件下的路径单调性、弦界和 Gram 矩阵比较 | [研究札记](research/scope/minc-scope-zh.pdf) · 限定子类 |
 
 [研究索引](research/README.md) 列出各稿的依赖、适用范围与遗留问题。[外部文献](literature/README.md) 按来源和检索日期另列。各研究稿接受独立复核，项目没有宣称完整解决 C5、C6 或 C24 的所有参数。

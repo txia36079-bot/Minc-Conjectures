@@ -138,6 +138,18 @@ l 4 m_l 1220 holes 261/610 to 131/305 min t 304/2135 min t / mean t 304/305
 l 5 m_l 1060 holes 15/53 to 77/265 min t 74/795 min t / mean t 259/265
 l 6 m_l 344 holes 6/43 to 13/86 min t 37/903 min t / mean t 37/43
 
+--- c6/flow/verify.py ---
+identity (15), dimension 7 exact tests 12
+identity (15), dimension 7 exact tests 15
+identity (15), dimension 7 exact tests 15
+n k ell m_ell min_tau max_tau 7 3 4 1220 304/2135 306/2135
+n k ell m_ell min_tau max_tau 7 3 5 1060 74/795 77/795
+n k ell m_ell min_tau max_tau 7 3 6 344 37/903 46/903
+n k ell m_ell min_tau max_tau 7 3 7 24 0 0
+n k ell m_ell min_tau max_tau 8 2 4 660 1/4 1/4
+n k ell m_ell min_tau max_tau 8 2 7 64 1/16 1/16
+All exact checks passed.
+
 --- c6/extension/check_integral.py ---
 Checking forbidden degree 3
 Checking forbidden degree 4
@@ -225,4 +237,4 @@ cases checked 39193
 D(P) and the outer-product identity: 12
 (4): 36 ; (7) and (9) each: 756 ; (10): 144
 
-Completed 20 scripts. Finite computations only.
+Completed 21 scripts. Finite computations only.

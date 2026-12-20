@@ -666,10 +666,10 @@ $6$ & $344$ & $6/43$ & $13/86$ & $37/43$\\\bottomrule
 \sh{特化到 $n=k^3$}
 此时 (4) 给出 $R_A\le(3/2)\log k+O(1)$。对 $l_\pm$ 两个大小，只需 $W_{l_\pm}\le k/(100\log k)$。由 $1-l_\pm/n=(1+o(1))/k$，更具体的充分条件是
 \[
-        \min_{e\in G}\tau_e^{(l_-)}\ge-\frac{1}{110\log k},\qquad
-        \min_{e\in G}\tau_e^{(l_+)}\ge-\frac{1}{110\log k}. \tag{29}
+        \min_{e\in G}\tau_e^{(l_-)}\ge-\frac{1}{110k\log k},\qquad
+        \min_{e\in G}\tau_e^{(l_+)}\ge-\frac{1}{110k\log k}. \tag{29}
 \]
-这两个界允许负数。它们给出了继续用极小性作比较的具体目标。尚未得到普遍证明。
+这两个界允许负数。代入 $C_l=1+(k/r)\max_e(-\tau_e)_+$，由 $r\sim 1/k$ 即得所需估计。此处修正初稿中分母漏写的因子 $k$。
 
 \newpage
 \hd{15}{结论的边界和复核顺序}
