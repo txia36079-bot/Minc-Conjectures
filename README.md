@@ -1,12 +1,41 @@
-# Minc 猜想 24 的大度数情形
+# Minc 猜想与正则二分图的匹配
 
-[英文修订稿 PDF](paper/main.pdf) · [LaTeX 源码及修订说明](paper/README.md) · [主定理](PBFinish.lean)
+[English](README.en.md) · [C24 英文论文](paper/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25396604) · [研究项目与结论](research/README.md) · [文献索引](literature/README.md) · [复现说明](tools/README.md)
 
-本工程形式化精简稿《Minc’s Conjecture 24 for Large Degrees》定理 1.1 的两个结论。精简稿为文件名以 `_2_.pdf` 结尾的版本。没有形式化显式常数版的具体阈值。
+给定每行每列的和，什么样的非负整数矩阵能让 permanent 最小？把矩阵看成二分多重图的邻接矩阵，这个问题等价于在固定正则度数下最小化完美匹配数。项目从 Minc 第 24 猜想出发，研究重边、部分匹配、对称设计和相邻度数之间的关系。
+
+## C24 的大度数定理
+
+Tian Xia 的 [Minc’s Conjecture 24 for Large Degrees](paper/main.pdf) 给出两个结论。设 $A$ 是 $n$ 阶非负整数矩阵，每行每列的和均为 $k$，且 $n\ge k$。
+
+- 当 $k$ 充分大时，**每个 permanent 极小元都是零一矩阵**。阈值与 $n$ 无关。
+- 对任意固定正整数 $q$，当 $k\ge K(q)$ 时，每个含重边的 $A$ 都有一个同行列和的整数矩阵 $A'$，满足
+
+$$
+\operatorname{per} A'<\operatorname{per} A,\qquad
+q\,\#\{i:A'_i\ne A_i\}\le k.
+$$
+
+[主定理](PBFinish.lean) · [命题定义](Model.lean) · [公理检查](Minc.lean) · [Lean 分模块导读](research/c24/lean.md)
+
+**形式化范围**　Lean 入口为 `Minc.concise_main`，结论是 `SparseDescent ∧ LargeDegree`。它给出阈值的存在性。下面的显式常数、推广和其他猜想分别有自己的假设与核查状态。
+
+## 研究项目
+
+| 方向 | 研究问题和目前范围 | 材料与状态 |
+| --- | --- | --- |
+| [C24 的定量化与小度数](research/c24/README.md) | $k\ge 10^{16}$ 的候选充分条件，三正则极小元的收缩归约 | [定量稿](research/c24/quantitative/minc-mixed.pdf) · [三正则札记](research/c24/cubic/README.md) |
+| [部分匹配](research/partial-matchings/README.md) | 同时处理 $n\ge k\ge K$ 与 $2\le r\le n$，并单列近完美匹配的零格选择 | [中文](research/partial-matchings/partial-matchings-zh.pdf) · [English](research/partial-matchings/partial-matchings-en.pdf) · 候选证明 |
+| [任意阶的整数取整](research/rounding/README.md) | 允许 $k>n$，研究极小元的条目能否限制在 $\lfloor k/n\rfloor$ 和 $\lceil k/n\rceil$ | [中文](research/rounding/permanent-rounding-zh.pdf) · [English](research/rounding/permanent-rounding-en.pdf) · 候选证明 |
+| [C5 · Ryser 对称设计](research/c5/README.md) | 当同参数设计存在时，大度数下每个极小元是否都是设计 | [列递推](research/c5/direct/minc5-direct-zh.pdf) · [有条件的显式界](research/c5/explicit/minc5-explicit-zh.pdf) |
+| [C6 · 相邻度数](research/c6/README.md) | 比较不同度数的归一化最小值，另研究保留起点全部旧边的补匹配扩张 | [相邻比较](research/c6/adjacent/minc6-review-zh.pdf) · [有限范围](research/c6/extension/minc6-extension-zh.pdf) · [联合重分配](research/c6/pooling/minc6-pooling-zh.pdf) |
+| [P8、C20、C34 与相关问题](research/scope/README.md) | 正则矩阵在谱隙等条件下的路径单调性、弦界和 Gram 矩阵比较 | [研究札记](research/scope/minc-scope-zh.pdf) · 限定子类 |
+
+[研究索引](research/README.md) 列出各稿的依赖、适用范围与遗留问题。[外部文献](literature/README.md) 按来源和检索日期另列。各研究稿接受独立复核，项目没有宣称完整解决 C5、C6 或 C24 的所有参数。
 
 ## 复现
 
-使用 Lean 4.19.0 和 Mathlib v4.19.0。工具链由 `lean-toolchain` 指定，`lake-manifest.json` 锁定 Mathlib 提交 `c44e0c8ee63ca166450922a373c7409c5d26b00b` 及其传递依赖。安装 elan 和 Git 后，在解压目录运行以下命令。
+根目录保留原有 Lean 4.19.0 工程，Mathlib 版本由 `lake-manifest.json` 固定。安装 elan 和 Git 后，在根目录执行
 
 ```sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic
@@ -14,34 +43,15 @@ lake build
 lake env lean Minc.lean
 ```
 
-第一步只用于加速。缓存服务不可访问时可以跳过，由 Lake 从源码构建依赖。首次运行需要联网获取依赖。压缩包不含编译产物。在资源有限的机器上可设置 `LEAN_NUM_THREADS=2`。
+用 Python 3.11 或更高版本运行研究稿的有限样例和恒等式检查
 
-## 核验入口
-
-`Minc.lean` 检查以下类型并输出公理依赖。
-
-```lean
-#check Minc.concise_main
-#print axioms Minc.PB.representation
-#print axioms Minc.analytic_cases
-#print axioms Minc.concise_main
-
-example : Minc.SparseDescent ∧ Minc.LargeDegree := Minc.concise_main
+```sh
+python3 tools/check.py
+python3 tools/check.py --project c6 --all
 ```
 
-主定理定义在 `PBFinish.lean`。核验时应只出现 Lean 标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。工程中保留了分阶段的条件性归约引理。请以 `Minc.concise_main` 为准。
+[完整检查、可选依赖和 PDF 构建](tools/README.md) 包括运行全部项目和重算 24 组积分证书的方法。数值与符号检查只覆盖脚本所列的断言。
 
-## 命题与量词
+## 稿件与引用
 
-`Model.lean` 以 `Fin n → Fin n → Nat` 表示矩阵，`Regular A k` 要求每行和每列的和都为 k。`per` 逐行展开，每次删除已选列，空矩阵的永久积为 1。`Simple` 要求每个条目至多为 1。
-
-* `SparseDescent` 对任意正整数 q 给出仅依赖 q 的阈值 K。对所有 n ≥ k ≥ K 和所有非简单正则矩阵 A，存在同行列和矩阵 B，使永久积严格下降，且 q 乘以改动行数至多为 k。这给出一致的 o(k) 行数界。由于未改动行保持不变，每列在改动行中的条目总和也保持不变。
-* `LargeDegree` 给出统一的正整数阈值。对每个 n ≥ k ≥ K，所有永久积极小的正则矩阵均为零一矩阵。由第一项取 q = 1 可得此结论。
-
-## 证明导读
-
-1. `Local`、`Moves`、`Exchange` 处理局部极小性与交换。`Sampling`、`Shuffle`、`Redistribution`、`Descent` 把平均下降转化为整数重分。
-2. `KernelPSD` 及相关模块处理余子式核的半正定性。`Microscopic`、`Localization`、`Compression`、`ExtremeDescent`、`Selection` 把局部极小反证所需的估计归约到两组行的下降。`Witness.lean` 中的归约引理为 `Minc.of_cases`。
-3. `PathComplete`、`EndpointReduction` 和 `BinaryReduction` 依次处理平均路径、两组常值行及二元生成多项式。`PBCases` 汇总从 `PB.Representation` 到 `AnalyticCases` 的推理。
-4. `PBBinary`、`PBPoly`、`PBSign` 把高斯整数网格的符号结论转到复系数多项式。`PBDense`、`PBUpper`、`PBRoots` 排除所有非实根和正实根，允许重根。`PBFinish` 调用 Mathlib 的复数代数闭性。`PBSplit`、`PBFactors`、`PBConvert`、`PBFromSplits` 给出倾斜后独立伯努利和的分布表示。
-5. 概率估计采用另一条证明。令 f 为伯努利和的概率质量函数，V 为方差。倾斜使 f(ℓ) = f(ℓ+1) > 0。`PBLocal`、`PBVariance` 通过给定总和时的单项条件概率证明 (1 − f(ℓ−1)/f(ℓ))V ≤ 2，并给出 1 ≤ 1000(V+1)f(ℓ)²。`PBMGF` 控制逆倾斜的指数矩。`PBTilt`、`PBThreshold`、`CentralChoose` 和 `PBConcentration` 将其合并为严格下降估计。这里使用的是内部有效界，主定理只断言阈值存在。
+原论文及 Lean 工程沿用 [C24 版本](https://github.com/txia36079-bot/Minc-Conjectures/tree/5bc2e11b9e102bd6da44ca511f4c440abf16df04)。新增的研究推导、文献整理与检查代码包含 AI 辅助工作。引用时请注明具体稿件、章节和提交版本，并区分已形式化命题、候选证明与外部结果。

@@ -1,0 +1,27 @@
+Local estimates, weighted cuts
+cut 1                         50.10849638  <  50.2
+cut 2                         0.08292959186  <  0.083
+cut 3                         0.1272349772  <  0.128
+older cut at 10^24            6.572447406  <  6.58
+Column system, truncations
+resolvent l1                  345363.6497  <  400000
+F row                         0.2317296523  <  0.24
+Z row                         0.03903629884  <  0.24
+F row                         0.0331405645  <  0.24
+Z row                         0.001164006732  <  0.24
+first excess-one factor       0.1299398366  <  0.131
+fine excess-one factor        9.127600806e-11  <  0.001
+Graph weights and comparison
+sum d >= 2                    1.587200076e+20  <  1.6e+20
+sum d >= 2                    158720000  <  160000000
+sum d >= 5                    3.088610646e+16  <  4e+16
+long, d = 2                    < .0024
+long, d = 3                    < .0001
+long, d = 4                    < .0031
+short, nonterminal            0.002486415049  <  0.0026
+short, terminal               5.246218655e-05  <  5.3e-05
+noncycles / delta             0.009139677235  <  0.01
+All listed scalar inequalities passed.
+Fano switches: 84 permanent: 24 defect E: 8
+Column expansion (23) with F added back: 380 Equation (24): 60 Section 18 polynomial checks: 8 fourth coefficient differences: 4
+Extra mixed column (5): 150 energy identities: 8, mixed identities: 50

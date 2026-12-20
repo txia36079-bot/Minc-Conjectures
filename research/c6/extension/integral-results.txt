@@ -1,0 +1,30 @@
+Checking forbidden degree 3
+Checking forbidden degree 4
+Checking forbidden degree 5
+Checking forbidden degree 6
+Checking forbidden degree 7
+Checking forbidden degree 8
+n=12 r=4 k=8  lower >= 1203968/10^6, upper <= 1183269/10^6
+n=13 r=4 k=9  lower >= 1219386/10^6, upper <= 1162680/10^6
+n=14 r=4 k=10  lower >= 1207368/10^6, upper <= 1146551/10^6
+n=15 r=4 k=11  lower >= 1190847/10^6, upper <= 1133436/10^6
+n=16 r=5 k=11  lower >= 1220738/10^6, upper <= 1185904/10^6
+n=17 r=5 k=12  lower >= 1213553/10^6, upper <= 1169546/10^6
+n=18 r=5 k=13  lower >= 1200992/10^6, upper <= 1156024/10^6
+n=19 r=5 k=14  lower >= 1187824/10^6, upper <= 1144589/10^6
+n=19 r=6 k=13  lower >= 1220210/10^6, upper <= 1204002/10^6
+n=20 r=6 k=14  lower >= 1216685/10^6, upper <= 1187630/10^6
+n=21 r=6 k=15  lower >= 1207432/10^6, upper <= 1174002/10^6
+n=22 r=6 k=16  lower >= 1196640/10^6, upper <= 1162375/10^6
+n=23 r=6 k=17  lower >= 1185853/10^6, upper <= 1152287/10^6
+n=23 r=7 k=16  lower >= 1218163/10^6, upper <= 1202410/10^6
+n=24 r=7 k=17  lower >= 1211619/10^6, upper <= 1188779/10^6
+n=25 r=7 k=18  lower >= 1202958/10^6, upper <= 1177106/10^6
+n=26 r=7 k=19  lower >= 1193667/10^6, upper <= 1166923/10^6
+n=27 r=7 k=20  lower >= 1184517/10^6, upper <= 1157922/10^6
+n=26 r=8 k=18  lower >= 1218847/10^6, upper <= 1214836/10^6
+n=27 r=8 k=19  lower >= 1214552/10^6, upper <= 1201234/10^6
+n=28 r=8 k=20  lower >= 1207635/10^6, upper <= 1189577/10^6
+n=29 r=8 k=21  lower >= 1199704/10^6, upper <= 1179382/10^6
+n=30 r=8 k=22  lower >= 1191541/10^6, upper <= 1170337/10^6
+n=31 r=8 k=23  lower >= 1183552/10^6, upper <= 1162224/10^6

@@ -1,0 +1,16 @@
+Fano switches: 84 permanent: 24 defect E: 8
+Equation (24): 760 Equation (25): 120
+Equation (28), trace, convolution and resolvent identities: 32 sets
+Depth 48 minimum exponent of e in remaining normalized weights: 16
+Completed q=1 paths (before splitting coefficients): [('m-1',), ('beta', 'close'), ('E', 'close', 'pair', 'close')]
+ n   k   lambda   E   per(H)   per(switched)   actual / leading term in (41)
+7 3 1 8 24 24 0.000000
+7 4 2 8 144 144 0.000000
+11 5 2 16 12105 12157 0.669773
+11 6 3 16 75510 75734 0.959721
+13 4 1 16 3852 3908 0.923727
+13 9 6 16 64803969 64839709 0.904364
+19 9 4 32 142408674153 142582570681 1.000851
+19 10 5 32 952709388762 953455297370 0.978285
+21 5 1 24 18534400 18755584 1.235735
+21 16 12 24 197180520014200832 197197350515624192 0.932273

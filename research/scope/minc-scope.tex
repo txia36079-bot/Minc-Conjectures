@@ -1,0 +1,333 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,xcolor,fontspec,eso-pic}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Minc 清单中的大度数方法},pdfsubject={供独立审读的渐近证明稿}}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .35pt
+\definecolor{navy}{HTML}{102E42}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{grey}{HTML}{4B6170}
+\definecolor{tint}{HTML}{E9F5F2}
+\definecolor{ink}{HTML}{182E3B}
+\pagestyle{empty}
+\AddToShipoutPictureFG{\AtPageUpperLeft{%
+\put(65,-40){\sffamily\bfseries\fontsize{9}{11}\selectfont\color{teal}MINC\quad\textcolor{grey}{/ \quad 八个开放猜想}}%
+\put(530,-40){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{grey}方法评估 \quad / \quad 2026.12.20}}%
+\put(65,-810){\sffamily\fontsize{8.8}{10}\selectfont\color{grey}积和式 \quad / \quad 大度数与谱隙}%
+\put(530,-810){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{teal}\thepage}}}}
+\newcommand{\hd}[2]{\ifnum\value{page}>0\relax\fi
+\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\fontsize{18}{24}\selectfont\color{navy}\textcolor{teal}{#1}\hspace{.6em}#2\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\bx}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\yy}{\bm y}
+\newcommand{\zz}{\bm z}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.7pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{3pt}
+\renewcommand{\baselinestretch}{1.43}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6.7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6.7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dx}{\mathcal L}
+\newcommand{\Frob}{\mathrm F}
+
+
+
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\nxt}[2]{\newpage\hd{#1}{#2}}
+
+\newcommand{\ev}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\linkc}[1]{\href{https://yair-lavi.com/mincs-list/conjecture-#1/}{C#1}}
+\newcommand{\linkp}[1]{\href{https://yair-lavi.com/mincs-list/problem-#1/}{P#1}}
+\newcommand{\Z}{Z}
+\newcommand{\ol}[1]{\lVert#1\rVert}
+\pdfbookmark[1]{八个猜想与方法边界}{start}
+{\sffamily\bfseries\color{navy}\fontsize{22}{29}\selectfont Minc 清单中的大度数方法\par}
+{\sffamily\color{teal}\large 两组重分配能处理哪些题，列方程还能走多远\par}
+\vspace{3pt}
+\href{https://yair-lavi.com/mincs-list/}{Yair Lavi 的清单}在 2026 年 12 月 14 日更新的版本中，仍开放的有 8 个猜想和 13 个问题。以下按原题的完整量词计数。题号链接到原题。附录列出所用的公开工作及审读范围。
+\bx{\textbf{核心判断}\quad 三题直接涉及正则度数，两题可研究条目很小的双随机子类，另三题的困难来自不同结构。两组重分配依赖极小性，列方程的适用范围更宽。}
+\sh{原题直接有正则度数}
+\par
+\linkc{24}\quad 非负整数极小元的零一性。Xia 的大度数定理 [1] 给出所有 $n\ge k\ge K_0$ 的结论。允许暂时产生重边是局部交换的重要条件。
+
+\linkc{6}\quad 相邻度数的归一化最小值。可在极小元上增删一组完美匹配。已有的候选推导预言在 $n=k^2$ 时相邻最小值之比趋于 $e^{-1/2}$。此处没有复证该稿。
+
+\linkc{5}\quad 对称设计取到最小值。设计条件使 $n\le k^2$，有利于一致估计。但同度数下二次项相同，需要将比较误差压到设计缺陷的尺度。已有候选推导，仍待独立核查。
+
+\sh{将大度数解释为非零权重分散}
+\par
+\linkc{20}\quad Gyires 比值。已有矩条件 [2] 涵盖充分大度数的正则零一矩阵。第 1 至 6 节考察一个更强的目标，在额外谱条件下直接比较 $\per(BB^\top)$ 和 $\per B$。
+
+\linkc{34}\quad Lih--Wang 弦不等式。原题只要靠近均匀端的半段，已有充分大阶的公开证明稿 [3]。同一个列估计可以检验有谱隙子类的整段结论，同时处理 \linkp{8}。
+
+\sh{其他三题}
+\par
+\linkc{9}\quad 半正定分块。块大小与图的正则度不同。Peng 与 Wu [4] 已给出块大小至少五时任意块数的主不等式。原题还有等号判别。
+
+\linkc{36}\quad 符号矩阵。每行已有 $n$ 个非零项。目标是精确达到整除下界，当前的正权重平均法缺少对正负项抵消后最小非零值的控制。
+
+\linkc{42}\quad Lieb 支配。添单位块保留反例，所以任意子群的大阶版本和全题等价。具体归约见末页。
+
+\nxt{1}{一个能同时检验三道题的命题}
+记 $U=\one\one^\top/n$，$d_n=\per U=n!/n^n$。令 $A$ 为 $n$ 阶零一矩阵，所有行列和均为 $k$，$1\le k<n$。写
+\[
+ B=A/k,\quad X=B-U,\quad Z=XX^\top,\quad
+ \alpha=\tr Z=n/k-1,\quad h=\frac{1+\log(n/k)}{\sqrt{k}} .
+\]
+\bx{\textbf{候选命题}\quad 固定 $0<\rho<1$。设 $\|X\|_{\op}\le\rho$，且 $k\to\infty$、$h\to0$。以下结论对这类矩阵一致成立，无需假定 $A$ 为极小元。}
+
+\sh{整段单调性和弦界}
+令 $p(t)=\per(U+tX)$，$0\le t\le1$。当 $k$ 充分大且 $h$ 充分小时，$p'(t)>0$ 对 $0<t\le1$ 成立，且
+\[
+ p(t)\le d_n^{\,1-t^{3/2}}p(1)^{t^{3/2}}
+ \le (1-t^{3/2})d_n+t^{3/2}p(1). \tag{1}
+\]
+因此对 $0<t<1$，$p(t)$ 严格低于端点连线。这里的 $t$ 是原题中均匀矩阵系数的补数。式 (1) 只给出从固定端点出发的弦界，未断言整条曲线处处凸。
+
+\sh{更强的 Gram 矩阵比较}
+对 $D=BB^\top$ 或 $B^\top B$，有
+\[
+ \log\frac{\per B}{\per D}
+   =\tfrac12\log\det(I+Z)+O_\rho(h\alpha). \tag{2}
+\]
+因而当 $h$ 充分小时，
+\[
+ \max\{\per(BB^\top),\per(B^\top B),\per(B^2)\}
+ \le e^{-\alpha/4}\per B. \tag{3}
+\]
+C20 只要求三者按 $1,1,2$ 加权后的平均不超过 $(\per B)^2/d_n$。由 $\per B\ge d_n$，式 (3) 在适用子类中给出更强的上界，适用范围小于 [2] 的大度数子类。
+
+\sh{假设的实质}
+任意固定 $d$ 下，$n\le k^d$ 都满足增长条件。这包括设计参数范围。若 $k/n\ge1/2+\eta$，由补矩阵的算子范数可得 $\|X\|_{\op}\le(n-k)/k<1$，且上界与一有固定间隔。另一端，两个 $k$ 阶全一块的直和除以 $k$，虽然 $k$ 可以任意大，第二奇异值仍为一。故不能直接删去谱条件。
+
+\sh{方法来源}
+使用 Xia [1] 的行差与余子式思路。以下重建所需列恒等式和估计，不调用 C5 或 C6 的候选结论。第 7 节将谱条件放宽，并证明任意 $n>k$ 时至少能在 $0<t\le 1-C_0 k^{-1/5}$ 上保证 $p^{\prime}(t)>0$。此命题尚待独立审读。
+
+\nxt{2}{把径向导数化为二行比较}
+以下先令 $P$ 是任意双随机矩阵，满足
+\[
+ \max_{ij}P_{ij}\le1/k,\qquad \|P-U\|_{\op}\le\rho.
+\]
+后面将分别代入 $B,BB^\top,B^\top B$。令 $Y=P-U$，$Z_P=YY^\top$，$C=U+tY$，$R=C^\top C$。由双随机性和 Hall 定理，$\per C>0$。行向量在内积中视作列向量。
+
+\sh{自由行}
+留空行集 $I$，其余行按 $C$ 填入。将参数填入空位后计算积和式并除以 $\per C$，记此对称多线性型为 $F_I$。例如 $F_\varnothing=1$，$F_i(C_i)=1$。记 $b_{ij}=P_i-P_j$。由 $Y_i=n^{-1}\sum_j b_{ij}$ 和多线性，
+\begin{align}
+ L_P(t)&=\log(\per C/d_n),\notag\\
+ L'_P(t)&=\sum_i F_i(Y_i)
+  =\frac1n\sum_{i<j}(F_i-F_j)(b_{ij})
+  =-\frac{t}{n}\sum_{i<j}F_{ij}(b_{ij},b_{ij}). \tag{4}
+\end{align}
+最后一步用 $F_i(x)=F_{ij}(x,C_j)$ 及 $C_j-C_i=-t b_{ij}$。因子 $t$ 保留下来，便能在均匀端附近也控制导数的符号。
+
+\sh{逆算子}
+在零和向量上令 $W=(I-R)^{-1}$。这里 $R=U+t^2(P^\top P-U)$，所以 $\|W\|_{2\to2}\le(1-\rho^2)^{-1}$。再令 $S=P^\top P$。对零和向量 $x$ 和 $\ell\ge1$，
+\[
+ \|S^\ell x\|_1
+ \le\min\{1,\sqrt{n/k}\,\rho^{2(\ell-1)}\}\|x\|_1 .
+\]
+第一项由双随机性给出。第二项先用 $S$ 每列的二范数至多 $1/\sqrt{k}$，再用谱隙和 $\|z\|_1\le\sqrt n\|z\|_2$。求和得到
+\[
+ \|Wx\|_1=\left\|\sum_{\ell\ge0}t^{2\ell}S^\ell x\right\|_1
+ \ll_\rho(1+\log(n/k))\,\|x\|_1 . \tag{5}
+\]
+\sh{所需精度}
+下两节将对任意行差 $x,y$ 以及任意不同的自由位 $i,j$ 证明
+\[
+ F_{ij}(x,y)=-\langle Wx,y\rangle
+       +O_\rho\bigl(k^{-3/2}(1+\log(n/k))\|x\|_1\bigr). \tag{6}
+\]
+保留 $\|x\|_1$ 对 $k$ 接近 $n$ 的情形尤其重要。此时 $\alpha$ 可小到 $1/k$，每项统一的绝对误差不足以保留主项。
+
+\nxt{3}{固定一列的精确方程}
+令 $|I|=r\in\{1,2\}$，任选 $a\in I$，$\yy$ 是 $r-1$ 个行差的列表。固定列 $c$，记 $e_c$ 为单位向量，置
+\[
+ m=\sum_{s\notin I}C_{sc},\qquad
+ \beta=\sum_{s\notin I}C_{sc}^2,\qquad
+ V=\sum_{s\notin I}C_{sc} C_s .
+\]
+在 $r=1$ 时，以下含 $y$ 的独立项省略，$\yy$ 为空。在 $r=2$ 时，$\yy=(y)$。按第 $c$ 列展开有
+\begin{align}
+ F_I(V,\yy)&=(m^2+\beta)F_I(e_c,\yy)+y_c F_I(e_c,V)+\calE,\tag{7}\\
+ \calE&=\frac12\sum_{\substack{s,l\notin I\\s\ne l}} C_{sc}C_{lc}
+ F_{I+s+l}(e_c,C_s-C_l,C_s-C_l,\yy).\tag{8}
+\end{align}
+这里 $I+s+l$ 表示把两行都放空。插入 $V$ 的那一行贡献 $\beta F_I(e_c,\yy)$。若列 $c$ 被冻结行 $l$ 占据，则把 $V$ 展开，将其中的 $C_s$ 拆成 $C_l+(C_s-C_l)$。前一部分求和给出 $m^2 F_I(e_c,\yy)$。后一部分在 $(s,l)$ 和 $(l,s)$ 之间配对，得到
+\[
+ F_{I+l}(e_c,C_s-C_l,\yy)-F_{I+s}(e_c,C_s-C_l,\yy)
+ = F_{I+s+l}(e_c,C_s-C_l,C_s-C_l,\yy).
+\]
+这证明了 (7)、(8)。两次出现行差使余项比逐行取绝对值小。
+
+\sh{把未知方向移到左侧}
+利用 $V=mC_a+(R e_c-C_a)-\sum_{s\in I}C_{sc}(C_s-C_a)$，记 $I-a=I\setminus\{a\}$，定义
+\begin{align*}
+ T_c={}&(m-1)F_{I-a}(\yy)+(1-m^2-\beta)F_I(e_c,\yy)\\
+ &-\sum_{s\in I}C_{sc} F_I(C_s-C_a,\yy)
+ -y_c F_I(e_c,V)-\calE.
+\end{align*}
+代回 (7) 得到
+\begin{align}
+ F_I(e_c,\yy)&=F_{I-a}(\yy)+F_I(R e_c-C_a,\yy)+T_c,\tag{9}\\
+ F_I(x,\yy)&=\sum_c (Wx)_c T_c\qquad(\one^\top x=0).\tag{10}
+\end{align}
+第二式是将第一式乘 $(Wx)_c$ 求和。常数项消失，且 $Wx-RWx=x$。到这里均为精确恒等式，没有使用极小性或渐近估计。
+
+\nxt{4}{沿整条路径控制二行余子式}
+设 $\ev=k^{-1/2}$，$H=1+\log(n/k)$。对所有行差 $x=b_{uv}$，有
+$\|x\|_\infty\le\ev^2$，$\|x\|_1\le2$，$\|x\|_2^2\le2\ev^2$。暂设同时成立
+\[
+ |F_i(x)|\le K\ev,\qquad |F_{ij}(x,x)|\le K\ev^2,\qquad
+ |F_i(e_c)|\le2 . \tag{11}
+\]
+起点 $t=0$ 三个绝对值依次为 $0$、$n\|x\|_2^2/(n-1)$、$1$，故取 $K>4$ 就能从严格不等式开始。
+
+\sh{混合项}
+在 (11) 下，至多四阶的 $F_I$ 每插入一个行差可计一个 $\ev$，单位向量与当前行 $C_s$ 计一，常数依赖 $K$。说明如下。给每个行差除以 $\ev$，称所得向量以及单位向量为测试方向。对 $a\in I$，令 $w=C_a$。二阶 $Q=F_{ij}$ 取 $a=i$，则 $Q(w,w)=1+O_K(\ev)$，$Q(w,y)=F_j(y)$ 对测试方向有界。由 $Q(e_c,e_c)=0$ 及 (11)，所有测试方向的自乘也有界。
+
+对任意 $r=|I|$，对角多项式满足
+\[
+ F_I(z,\ldots,z)=\frac{r!}{\per C}
+ \left(\prod_{u\notin I}\sum_c C_{uc}\partial_{z_c}\right)\prod_c z_c.
+\]
+这是因为每个冻结行选取一个不同的列，余下 $r$ 列可按 $r!$ 种方式分给自由行。它是实稳定的。事实上，沿严格正方向求导保稳定性，可对上半平面内的点沿该方向取一元多项式，其根均在下半平面，由 Gauss--Lucas 定理导数亦然。非负方向用极限与 Hurwitz 定理，所得多项式因 $\per C>0$ 而非零。因此若 $F_I(w,\ldots,w)>0$，则对实 $y$，$F_I(sw+y,\ldots,sw+y)$ 全部根为实数，$w$ 含零时仍由极限成立。
+
+二阶的判别式给出 $Q(w,\cdot)^2-Q(w,w)Q(\cdot,\cdot)$ 半正定，其 Cauchy--Schwarz 不等式给出交叉界。写 $C_s=w+t b_{sa}$，也得全填当前行时为 $1+O_K(\ev)$。对 $r=3,4$ 归纳，收缩一个 $w$ 后降阶。首项为 $1+O_K(\ev)$，其后两个系数对任意至多 $r$ 个测试方向的带符号和 $y$ 都有界。根的前两个基本对称式因而有界，故实根平方和有界，常数项有界。极化即得混合界，展开 $C_s-w$ 又得全填当前行的结论。
+
+\sh{一阶的改进}
+在 (9)、(10) 中取 $r=1$。有 $m-1,\beta=O(\ev^2)$，(8) 含两个行差，故 $T_c=O_K(\ev^2)$。利用 (5) 和 $R e_c-C_a=\sum_s C_{sc}t b_{sa}$，
+\[
+ F_i(x)=O_{K,\rho}(H\ev^2),\qquad
+ F_i(e_c)=1+O_{K,\rho}(H\ev^2). \tag{12}
+\]
+
+\nxt{5}{二阶主项与连续性}
+取 $r=2$，$\yy=(y)$。在 $F_{ij}(e_c,V)$ 中把 $C_s$ 写成 $C_a+t b_{sa}$，由 (12) 及混合界有
+\[
+ F_{ij}(e_c,V)=m F_{I-a}(e_c)+O_K(\ev)=1+O_{K,\rho}(\ev),
+\]
+此处只需 $H\ev\le1$。在定义 $T_c$ 的式子中逐项估计。前两项各有一个 $O(\ev^2)$ 系数和一个行差，和为 $O_K(\ev^3)$。第三项有指定的 $C_{sc}$ 和两个行差，故为 $O_K(\ev^4)$。尾项 (8) 有三个行差，且权重总和至多一。因此
+\[
+ T_c=-y_c+O_{K,\rho}(\ev^3),\qquad
+ F_{ij}(x,y)=-\langle Wx,y\rangle+
+ O_{K,\rho}(\ev^3 H\|x\|_1). \tag{13}
+\]
+第二式对零和 $x$ 来自 (10) 与 (5)。
+
+\sh{解除临时假设}
+对 $x=y=b_{uv}$，有 $0\le\langle Wx,x\rangle\le 2\ev^2/(1-\rho^2)$。先固定 $K> 4+4/(1-\rho^2)$，再令 $h=H\ev$ 充分小，(12)、(13) 将 (11) 三个不等式都改进为严格不等式。所有有限多个余子式随 $t$ 连续，故无法首次碰到边界。这就证明了一致的 (6)。
+
+\sh{求和}
+记
+\[
+ D(P)=\frac1n\sum_{i<j}\|P_i-P_j\|_1,\qquad
+ T_P(t)=\tr\!\left(Z_P(I-t^2Z_P)^{-1}\right).
+\]
+利用 $n^{-1}\sum_{i<j} b_{ij} b_{ij}^\top=Y^\top Y$ 和 (4)、(6)，得到
+\[
+ |L_P'(t)-tT_P(t)|\ll_\rho t\,k^{-3/2}H D(P). \tag{14}
+\]
+若 $P=B$，因坐标差只有 $0,\pm1/k$，故
+\[
+ D(B)=\frac kn\sum_{i<j}\|B_i-B_j\|_2^2=k\alpha .
+\]
+$D(B^\top)$ 也等于 $k\alpha$。右乘双随机矩阵不增加行差的一范数，故 $P=BB^\top,B^\top B$ 时 $D(P)\le k\alpha$。它们的条目仍至多为 $1/k$，中心化后的算子范数至多 $\rho^2$。这三种输入在 (14) 中的误差都至多为 $O_\rho(th\alpha)$。
+
+\nxt{6}{三项推论与终点的作用}
+\sh{P8 与 C34}
+对 $P=B$，$T_B(t)$ 单调不减且至少为 $\alpha>0$。故存在 $\delta=O_\rho(h)$，使
+\[
+ (1-\delta)t T_B(t)\le L_B'(t)\le (1+\delta)t T_B(t).
+\]
+对 $h$ 足够小可令 $\delta\le1/7$。这给出 $t>0$ 时的严格单调性。将上界从零积到 $t$，再用下界，
+\[
+ L_B(t)\le(1+\delta)t^2 T_B(t)/2,\qquad
+ tL'_B(t)\ge\frac{2(1-\delta)}{1+\delta}L_B(t)\ge\tfrac32 L_B(t).
+\]
+因此 $L_B(t)/t^{3/2}$ 在 $(0,1]$ 上非降。与 $t=1$ 比较，取指数后用加权算术几何平均不等式得 (1)。指数 $3/2$ 只是简明选取，任意固定的小于二且大于一的指数均可。
+
+\sh{C20}
+对三种输入从零到一积分 (14)，有
+\[
+ L_P(1)=-\tfrac12\log\det(I-Z_P)+O_\rho(h\alpha).
+\]
+这里对每个特征值 $z$ 使用 $\int_0^1 tz/(1-t^2z)\,\dd t=-\tfrac12\log(1-z)$。当 $P=BB^\top$，$Z_P=Z^2$。当 $P=B^\top B$，$Z_P=(X^\top X)^2$，谱相同。因此两式相减，用 $I-Z^2=(I-Z)(I+Z)$ 得到 (2)。
+
+因 $\log(1+z)\ge z\log 2$ 对 $0\le z\le1$ 成立，(2) 的主项至少是 $(\log 2)\alpha/2$。小到一定程度的 $h$ 可将误差吸收至留下 $\alpha/4$。再由
+\[
+ \per(B^2)^2\le\per(BB^\top)\per(B^\top B)
+\]
+得到 (3)。该不等式来自对称张量的 Cauchy--Schwarz 不等式。将 $B$ 各行的张量积及各列的张量积分别对称化，两者内积为 $\per(B^2)/n!$，各自模平方为对应的 Gram 积和式除以 $n!$。
+
+\sh{不加谱隙能到哪里}
+固定 $0<s<1$，只考察 $t\in[0,s]$。因为 $R$ 在零和空间上等于 $t^2 P^\top P$，故 $W$ 的一范数与二范数算子界均至多为 $(1-s^2)^{-1}$。在第 2 至 5 节用此界代替 (5) 和谱隙，所有 $H$ 均可换成一。对任意 $n>k$，只要 $k$ 充分大（依赖 $s$），就有 $p'(t)>0$ 对所有 $0<t\le s$ 成立，式 (1) 也可将右端的 $t,p(1)$ 换成 $t/s,p(s)$。阈值随 $s$ 变化，不能令 $s$ 直接等于一。下一节把 $s$ 对 $k$ 的依赖显式写出。
+
+\nxt{7}{无需谱隙时，终点还剩多长}
+\bx{\textbf{候选推论}\quad 存在绝对常数 $C_0>0$，对一切充分大的 $k$、任意 $n>k$ 及所有 $k$ 正则零一矩阵，令 $s=1-C_0 k^{-1/5}$。则 $p'(t)>0$ 对 $0<t\le s$ 成立，且
+\[
+ p(t)\le d_n+(t/s)^{3/2}\bigl(p(s)-d_n\bigr),\qquad 0\le t\le s.
+\]
+此处的弦端点是 $p(s)$，只有在 $s=1$ 时才是 C34 的原弦。}
+
+\sh{追踪逆算子的两个范数}
+在 $0\le t\le s\le1$ 上设 $\|W\|_{2\to2}\le Q$、$\|W\|_{1\to1}\le M$，均指零和子空间，取 $Q,M\ge1$。记
+\[
+ \eta=(Q/k)^{1/2},\qquad \omega=kM\eta^3=M Q^{3/2}/\sqrt{k}.
+\]
+只需 $\omega$ 小于一个绝对正常数。注意 $M\eta=\omega/Q\le\omega$。将 (11) 中的 $\ev$ 换为 $\eta$，固定 $K=10$。由于 $1/k\le\eta^2$，第 4 节混合项的归纳常数均为绝对常数。取 $r=1$ 得 $T_c=O(\eta^2)$，由 (10) 及 (9) 得
+\[
+ |F_i(x)|=O(M\eta^2),\qquad |F_i(e_c)-1|=O(M\eta^2).
+\]
+取 $r=2$ 同理得到 $T_c=-y_c+O(\eta^3)$，即
+\[
+ F_{ij}(x,y)=-\langle Wx,y\rangle+O(M\eta^3\|x\|_1).
+\]
+这里主项在 $x=y$ 时的绝对值至多 $2Q/k=2\eta^2$，余项为 $O(\omega\eta^2)$。故对充分小的 $\omega$，第 5 节连续性论证仍成立。由 (4) 及 $D(B)=k\alpha$，
+\[
+ |L'_B(t)-tT_B(t)|\ll t\,\omega\alpha.
+\]
+
+\sh{两种选取}
+对任意 $B$ 与 $s<1$，取 $M=Q=(1-s^2)^{-1}$。若 $s=1-C_0 k^{-1/5}>0$，则 $\omega\le C_0^{-5/2}$。选 $C_0$ 充分大后，按第 6 节比较 $t$ 和 $s$ 即证。这里没有计算 $C_0$ 的数值。
+
+若要达到 $s=1$，设 $\Delta=1-\|B-U\|_{\op}^2>0$。可取 $Q=1/\Delta$。在 (5) 前的求和中用 $\rho^{2j}\le e^{-\Delta j}$，得 $M\ll (1+\log(n/k))/\Delta$，对两个 Gram 矩阵同样成立。因此 $h/\Delta^{5/2}$ 充分小即足以推出 (1)、(3)，(2) 的误差改为 $O(h\alpha/\Delta^{5/2})$。
+
+\nxt{A}{研究次序、限制与资料}
+\sh{为什么 C42 的大阶版同样难}
+若 $(A,G,\chi)$ 在阶数 $n$ 违反支配不等式，将 $A$ 换成 $A\oplus I_r$，令 $G$ 固定新增的 $r$ 个点。积和式与特征标加权和均不变，故反例传到每个更高阶。即便把“大度数”理解为特征标次数也一样。取 $G\times S_r$ 及 $\chi\otimes\psi$，其中 $\psi$ 为 $S_r$ 的标准特征标。新增单位块只留下恒等置换，左右两边均乘 $r-1$。当 $r\ge3$ 且 $\chi$ 不可约时，外张量积特征标也不可约。C9 固定块大小、增加块数时，添单位块同样保留主不等式的反例。
+
+\sh{为什么 C20 需要明确度数}
+若只要求有理双随机矩阵能写成整数矩阵除以很大的行和，这个要求是空的。任意这样的矩阵都能同时放大分子分母。用单行非零元个数也不能保证分散，例如 $(1-\eta)I+\eta U$ 对 $0<\eta<1$ 有满支撑。第 2 节用最大条目刻画分散程度，第 5 节再用零一性取得相对误差。
+
+\sh{值得继续的方向}
+先核查 C6 过渡区与 C5 的误差估计。若 C5 的加强命题成立，则对充分大的设计参数，只要存在设计但不存在循环设计，就有一个矩阵严格优于所有循环矩阵，直接得到 \linkp{11} 的一类肯定答案。对 \linkp{8}，最有信息量的下一步是研究第二奇异值趋于一时，靠近 $t=1$ 的导数符号能否仍由行差控制。
+
+\sh{检验范围}
+附带程序以有理数代入零一正则矩阵归一化后的行及两个 Gram 矩阵，核对径向导数 (4)、列恒等式 (9)、逆算子代入 (10) 和 $D(P)$ 的界。还包含分块矩阵在 $t<1$ 的样本。对 (4) 做了 36 次核对，对 (9) 做了 756 次，对 (10) 做了 144 次。有限代入不验证渐近估计。
+
+\sh{公开资料与证明状态}
+下面的链接用于核对命题和已声明的范围，没有重跑各项目的形式化检验。第 1 至 7 节为本次推导，尚无独立审查，未作优先权认定。\par
+{}[1] Tian Xia，\href{https://github.com/txia36079-bot/Minc-Conjectures}{Minc's Conjecture 24 for Large Degrees}。参考其中的实稳定性、行差比较与列消去思路。\par
+{}[2] Cinna Davis 项目，\href{https://github.com/1337isnot1337/solved-conjectures/blob/d1f6b6026bf600cc730547dfcf244f7b195c28ce/results/gyires-rank-two/README.md}{Gyires 比值的部分结果}。矩充分条件为 $\sum P_{ij}^3\le a\sum P_{ij}^2$，其中 $a>0$ 为绝对常数。对 $P=B$，两和之比恰为 $1/k$。\par
+{}[3] 同一项目，\href{https://github.com/1337isnot1337/solved-conjectures/blob/61e39ad32dc826584a2c1756d94a1054076c1936/research/minc/weighted-matching/eventual_weighted_chord.md}{Lih--Wang 的充分大阶证明稿}。其结论针对所有双随机矩阵的前半段。\par
+{}[4] Qian Peng 与 Peiwei Wu，\href{https://github.com/zxcipo753/lieb-packet-inequalities-subgroup-reductions}{分块不等式及子群约化}。另见\href{https://github.com/zxcipo753/lieb-1966-marcus-1965-permanental-dominance-resolution}{三阶块论证的修订通知}。块大小至少五的主不等式另有证明，不能从标题推定两题全部解决。
+\end{document}

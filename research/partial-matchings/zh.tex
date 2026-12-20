@@ -1,0 +1,907 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23.5mm,bottom=21mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fontspec,xcolor,bm}
+\definecolor{deep}{HTML}{102D44}
+\definecolor{ink}{HTML}{1D2B36}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{faint}{HTML}{EAF5F3}
+\definecolor{muted}{HTML}{4A5E69}
+\definecolor{alt}{HTML}{99472A}
+\newif\ifzh
+\zhtrue
+\ifzh
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .4pt
+\else
+\setmainfont{Latin Modern Roman}
+\setsansfont{Liberation Sans}
+\fi
+\usepackage{eso-pic}
+\pagestyle{empty}
+\newcommand\biling[2]{\ifzh#1\else#2\fi}
+\newcommand\partnamehere{%
+\ifnum\value{page}<2 \biling{主定理}{MAIN THEOREM}%
+\else\ifnum\value{page}<4 \biling{低密度区间}{SPARSE REGIME}%
+\else\ifnum\value{page}<9 \biling{内部区间}{INTERIOR REGIME}%
+\else\ifnum\value{page}<14 \biling{增广与重分配}{AUGMENTATION AND REDISTRIBUTION}%
+\else\ifnum\value{page}<20 \biling{空缺与固定偏差}{VACANCIES AND FIXED GAPS}%
+\else\ifnum\value{page}<27 \biling{局部估计}{LOCAL ESTIMATES}%
+\else\ifnum\value{page}<34 \biling{切割与整数守恒}{CUTS AND CONSERVATION}%
+\else\biling{最终交换}{FINAL SWITCH}%
+\fi\fi\fi\fi\fi\fi\fi}
+\newcommand\navtxt[3]{\put(#1,-740){\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{deep}\biling{#2}{#3}}}
+\AddToShipoutPictureFG{\AtPageUpperLeft{%
+\put(76,-41){\sffamily\bfseries\fontsize{9.1}{11}\selectfont\textcolor{accent}{\biling{部分匹配}{PARTIAL MATCHINGS}}\quad\textcolor{muted}{/\quad\biling{大度数情形}{LARGE DEGREE}}}%
+\put(530,-41){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{8.8}{11}\selectfont\textcolor{muted}{\partnamehere}}}%
+\put(65,-813){\sffamily\bfseries\fontsize{8.5}{11}\selectfont\textcolor{muted}{\biling{供独立审读的证明稿\quad /\quad 中文版}{PROOF DRAFT FOR REVIEW\quad /\quad ENGLISH}}}%
+\ifnum\value{page}=1
+\navtxt{83}{低密度}{Sparse}%
+\navtxt{177}{内部区间}{Interior}%
+\navtxt{271}{近完美匹配}{Near-perfect}%
+\navtxt{365}{切割与守恒}{Cuts}%
+\navtxt{459}{最终交换}{Final switch}%
+\fi
+\ifnum\value{page}=29
+\put(78,-652){\sffamily\bfseries\fontsize{8.2}{10}\selectfont\textcolor{accent}{\biling{替换前}{BEFORE}}}%
+\put(322,-652){\sffamily\bfseries\fontsize{8.2}{10}\selectfont\textcolor{accent}{\biling{替换后}{AFTER}}}%
+\fi
+}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\jot{3pt}
+\setlength\emergencystretch{25pt}
+\newcommand\pagehead[2]{\noindent{\sffamily\bfseries\fontsize{17.6}{23.0}\selectfont\textcolor{accent}{#1}\hspace{.65em}\textcolor{deep}{#2}}\par\vspace{2pt}}
+\newcommand\booktitle[1]{{\bfseries\fontsize{23.5}{30}\selectfont\textcolor{deep}{#1}\par}\vspace{3pt}}
+\newcommand\ph[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\enspace\ignorespaces}
+\newcommand\subt[1]{\par\vspace{2pt}{\sffamily\bfseries\color{deep}\fontsize{12.3}{16}\selectfont#1}\par\nobreak}
+\newcommand\panel[1]{\par\vspace{3pt}\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{faint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}\color{deep}#1\end{minipage}}\par\endgroup\vspace{2pt}}
+\newcommand\src[1]{\par\vspace{2pt}{\small\color{muted}#1\par}}
+\newcommand\F{\mathcal F}
+\newcommand\E{\mathbb E}
+\newcommand\Pp{\mathbb P}
+\newcommand\ind{\mathbf 1}
+\newcommand\per{\operatorname{per}}
+\newcommand\Var{\operatorname{Var}}
+\newcommand\supp{\operatorname{supp}}
+\newcommand\abs[1]{\left|#1\right|}
+\newcommand\eps{\varepsilon}
+\newcommand\col{\mathrm{c}}
+\newcommand\dd{\mathrm{d}}
+\newcommand\done{\hfill\textcolor{accent}{$\blacksquare$}}
+\newcommand\eqn[1]{\tag{#1}}
+\begin{document}
+\color{ink}
+\raggedbottom
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\booktitle{大度数下的部分匹配极小问题}
+{\sffamily\bfseries\color{accent}正则二分多重图的简单性　·　供独立审读的证明稿}
+\ph{摘要}固定两侧顶点数、度数和匹配大小，考虑使匹配数最少的正则二分多重图。本文给出一份对阶数和匹配大小一致的大度数证明稿。稀疏区间直接交换两条边。内部区间用带权匹配模型分离出行列乘积和正相关项。接近完美匹配时，用两个方向的切割、两组整数重分配和空点守恒排除大偏差。最后，正半定型给出下界 $3-o(1)$，与交换上界 $2+o(1)$ 矛盾。
+\subt{问题与结论}
+记 $\mathcal A_{n,k}$ 为行和与列和均为 $k$ 的 $n$ 阶非负整数矩阵，$\mathcal S_{n,k}$ 为其中的零一矩阵。对任意非负矩形矩阵 $D$，记 $Z_r(D)$ 为所有 $r$ 边匹配的权重和。每个匹配的权重为所选矩阵元之积，空匹配的权重为 $1$。这也等于所有 $r$ 阶子矩阵的积和式之和。
+\panel{\textbf{主定理（待审）}\quad 存在绝对常数 $K$，使得对所有 $n\ge k\ge K$ 及 $2\le r\le n$，在 $\mathcal A_{n,k}$ 上最小化 $Z_r$ 的每个矩阵都是零一矩阵。因此
+\[
+ \min_{A\in\mathcal A_{n,k}} Z_r(A)=\min_{A\in\mathcal S_{n,k}} Z_r(A).
+\]
+当 $r=0,1$ 时，两个最小值仍相同，目标分别恒等于 $1,nk$。}
+\ph{反证法}若定理不成立，可取 $k\to\infty$ 的非简单极小矩阵序列，再取子序列使 $p=r/n$ 收敛。以下分别排除极限为 $0$、位于 $(0,1)$ 以及等于 $1$ 的情形。所有极限都沿所选序列取，允许继续取子序列。没有预设重数界或余子式界。
+\src{本文不给出显式阈值。文中的证明包含待独立核查的新推导，未作形式化认证。}
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{01}{交换公式与稀疏区间}
+令 $B=A/k$，$M=\max_{u,i} B_{ui}$，$b=k^{-1/2}$，$s=1-p$，$d=n-r$。除特别说明外用 $Z=Z_r(B)$ 作分母。用 $B-u-i$ 表示删去行 $u$ 和列 $i$，多个指标也如此。正支撑上存在完美匹配，因为任意行集的邻列数至少为行数。若最大匹配漏掉一行，从该行沿交替路搜索，找不到增广路就会得到邻列数严格较小的可达行集，矛盾。故 $Z>0$。定义
+\[
+ g_{ui}=Z_{r-1}(B-u-i)/Z,\qquad
+ h^{uw}_{ij}=Z_{r-2}(B-u-w-i-j)/Z\quad(u\ne w,\ i\ne j).
+\]
+约定 $Z_l=0$（$l<0$），令 $h^{uw}_{ii}=0$。若 $A_{ui} A_{wj}>0$，可各减一并给另外两角各加一。由多线性，极小性给出
+\[
+ g_{ui}-g_{wi}-g_{uj}+g_{wj}\le 2h^{uw}_{ij}/k. \tag{1}
+\]
+\ph{当 $p\to0$}令 $m=kM=A_{ui}\ge2$。取 $A_{wi}=0$，再取 $A_{wj}>A_{uj}$。前者由 $n\ge k$ 和列和保证，后者由行和保证。置 $z=A_u-A_w$，$a=A_{\cdot i}-A_{\cdot j}$，$D=B-u-w-i-j$。将 (1) 左侧乘以 $k Z$，先按行再按列展开，结果为
+\[
+ (z_i-z_j) Z_{r-2}(D)
+ + k^{-1}\!\!\sum_{\substack{t\ne u,w\\l\ne i,j}} a_t z_l\, Z_{r-3}(D-t-l). \tag{2}
+\]
+当 $r=2$ 时第二项为零。为核对符号，先展开
+\[ g_{ui}-g_{wi}=-k^{-1}\sum_{l\ne i}z_l Z_{r-2}(B-u-w-i-l)/Z . \]
+再减去列 $j$ 的同类项即得 (2)。
+
+对于 $r\ge3$，每个 $(r-3)$ 匹配的扩边权重至少是 $n-4-2(r-3)$，因为删去一个顶点至多损失 $1$。按最后一条边计数可控制 $Z_{r-3}(D)/Z_{r-2}(D)$。要得到与 $k$ 无关的误差，还需利用 (2) 中内层系数的消去。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{02}{低密度的消去与稳定性}
+\ph{删点后的振幅}在 $B$ 中已删 $h$ 个顶点，剩余矩阵记为 $F$。令 $\Delta(F,l)$ 为比值 $Z_l(F-x)/Z_l(F)$ 在同侧顶点间的最大振幅，两侧取大者。从 $F=D-t$ 及 $l=r-3$ 开始，每步删同侧两点且将 $l$ 减一。于是 $h+2l\le 2r$，且由扩边计数 $Z_{l-1}(F)/Z_l(F)\le l/(n-h-2l+2)\le2p$。对同侧 $x,y$ 展开
+\[
+ Z_l(F-x)-Z_l(F-y)=\sum_a(B_{ya}-B_{xa}) Z_{l-1}(F-x-y-a).
+\]
+只对未删的 $a$ 求和。系数和的绝对值至多 $hM$，绝对值之和至多 $2$。从删点比值中减去其最小值，得
+\[
+ \Delta(F,l)\le 2p\big(hM+2\max_{x,y}\Delta(F-x-y,l-1)\big).
+\]
+从 $\Delta(F,0)=0$ 迭代，初始振幅至多 $2pM\sum_{j\ge0}(5+2j)(4p)^j=O(pM)$。故对固定 $t$，(2) 中按 $l$ 求和的内层绝对值至多 $(2m+2k O(pM))Z_{r-3}(D)$。再用 $\|a\|_1\le2k$，整个误差为 $O(pm) Z_{r-2}(D)$。这与 (1) 矛盾，因为 $z_i-z_j\ge m+1$，$m-1\ge m/2$。
+\subt{后文使用的多项式事实}
+实稳定指所有变量虚部为正时多项式非零。实系数、非负系数的齐次稳定多项式沿非负方向求导仍稳定或为零。对正方向 $v$，在上述点 $x$ 处，$P(x+tv)$ 的根全在下半平面，次数非零时其对数导数在零点虚部严格为负。非负方向由极限得到。系数极限保留稳定性或恒零，因为可过假定的内部零点选取一条限制后不恒零的复直线，在小圆内用一元根的连续性。实特化及非负线性代换也可用逼近处理。故沿实向量加非负方向的切片只有实根或恒零。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{03}{内部区间的加权模型}
+第 3 至 7 节设 $p$ 趋于 $(0,1)$ 内的一点。令 $F(z)=\sum_l Z_l(B)z^l$，删点后相应的多项式加下标。取参数 $\lambda>0$，使按权重 $\lambda^{|N|}\prod_{e\in N} B_e$ 选匹配 $N$ 时，$\E|N|=r$。对任意剩余图 $D$ 写 $q_x(D,z)=F_{D-x}(z)/F_D(z)$，有
+\[
+ q_x(D,z)=\big(1+z\sum_y B_{xy} q_y(D-x,z)\big)^{-1}. \tag{3}
+\]
+两侧间的边权均以 $B_{xy}$ 记。若 $0\le\arg z=\alpha<\pi$，归纳得右侧辐角在 $[-\alpha,0]$，分母不为零，故 $F$ 的根均为负实数。对 $-1/4<z<0$，由 (3) 归纳各比值在 $[1,2]$。从而 $F=\prod_{i=1}^n(1+\tau_i z)$，$0<\tau_i\le4$。于是 $|N|$ 是独立伯努利之和，参数为 $\lambda\tau_i/(1+\lambda\tau_i)$，故所需 $\lambda$ 存在且唯一。
+\ph{参数一致有界}为证明 $\prod_i\tau_i=\per B\ge e^{-n}$，从 $P(x)=\prod_v\sum_jB_{vj}x_j$ 出发。由加权几何平均不等式 $P(x)\ge\prod_j x_j$。每步对一个变量求导并令它为零。若原下界为 $C\prod x_j$，新下界至少为 $C/e$ 乘剩余变量之积。事实上固定其他正变量，所得 $f(t)$ 只有非正实根。若 $f(0)>0$，用
+\[
+ f(t)\le f(0)\exp(t f'(0)/f(0)),\qquad
+ \inf_{t>0} f(t)/t\le e f'(0).
+\]
+若 $f(0)=0$ 则直接取极限。稳定性由第 2 节保证。故小于 $\epsilon$ 的 $\tau_i$ 比例至多为 $(1+\log 4)/\log(4/\epsilon)$。由均值条件知 $\lambda$ 留在正的紧区间。又 $\sum \tau_i=n$，所以方差 $V=\Var |N|\asymp n$。同一 $\lambda$ 下，删去至多四个顶点后仍有此方差阶数，因为一次项系数至少 $n-4$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{04}{从加权模型提取固定大小}
+\ph{系数估计}对删去至多四个顶点的集合 $D$ 及 $0\le j\le2$，记 $L(z)=z^j F_{-D}(z)/F(z)$。则
+\[
+ \frac{[z^r]F(z)L(z)}{[z^r]F(z)}= L(\lambda)+O(n^{-1}). \tag{4}
+\]
+对固定个数的有界线性组合也成立。如果组合后在 $\lambda$ 处的一、二阶导数为 $o(1)$，则误差为 $o(n^{-1})$。由 (3)，右半平面上 $|q_x|\le1$，所以在参数区间的固定邻域内，$L$ 及前三阶导数有界。
+用圆 $z=\lambda e^{it}$ 上的系数积分，令 $\Phi(t)=e^{-irt}F(z)/F(\lambda)$。各伯努利因子给出 $|\Phi(t)|\le\exp(-2V\sin^2(t/2))$。带 $L$ 的乘积在 $|t|>n^{-2/5}$ 也指数小，直接用删点多项式即可。在余下区间对每项对数展开，均值消去一次项，得到
+\[
+ \Phi(t)=e^{-Vt^2/2}\big(1+O(n|t|^3)\big).
+\]
+分母积分渐近为 $\sqrt{2\pi/V}$。减去常数项后，线性项乘高斯的积分为零，其余相对误差为 $O(n\E T^4+\E T^2)$，其中 $T$ 为方差 $1/V$ 的中心正态变量。三阶项贡献 $O(n^{-3/2})$。这证明两个版本。
+\ph{相关项}以下 $q_x$ 表示原图在 $\lambda$ 下的空缺概率，$I_x$ 表示空缺指标。异侧 $x,y$ 有
+\[
+ C_{xy}=\operatorname{Cov}(I_x,I_y)
+ =\sum_{\pi:x\leadsto y}\lambda^{|\pi|}\prod_{e\in\pi}B_e
+ \left(F_{-\pi}(\lambda)/F(\lambda)\right)^2 . \tag{5}
+\]
+叠加两份独立匹配，给定无色并图，每条交替路的两种方向独立等可能。计算 $\E (I_x-I'_x)(I_y-I'_y)/2$，只有两点同属一条路的两端有贡献。异侧时路径长度为奇数，两个方向抵消因子 $1/2$，删去路径顶点后任取两份匹配即得 (5)。故 $\sum_y C_{xy}\le1$，且由单边路径及 (3) 有 $C_{xy}\ge c B_{xy}$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{05}{局部大重数不可能存在}
+\ph{有限性}由 (1)(4)，若 $B_{ui}B_{wj}>0$，则
+\[
+ C_{ui}+C_{wj}+(q_u-q_w)(q_i-q_j)
+ \le C_{uj}+C_{wi}+O(1/k). \tag{6}
+\]
+每个固定 $\epsilon>0$，$B_{ui}\ge\epsilon$ 的格子数有一致上界。否则按 $q_u$ 分成有限个长度小于 $c\epsilon/4$ 的区间，其中一个内有无界多个大格子。固定其中一个，由 (5) 及每行每列至多 $1/\epsilon$ 个大格子，可取另一格使两交叉相关都小于 $c\epsilon/4$，与 (6) 矛盾。
+记 $h$ 为 $h+\lambda h^2=1$ 的正根，$a_x=q_x-h$，$P$ 为将 $B,B^\top$ 放在非对角块的对称矩阵。令 $R_x=\sum_y P_{xy}C_{xy}$。由边占用概率 $\lambda B_{xy}(q_x q_y+C_{xy})$，
+\[
+ q_x=(1-\lambda R_x)/(1+\lambda(Pq)_x),\qquad
+ a+(1-h)Pa=-\lambda h\,(a\cdot Pa+R), \tag{7}
+\]
+其中乘积逐点取。由 (5) 有 $R_x\le\max_y P_{xy}$。每个固定阈值以上的 $|a_x|$ 也只有有界多个。确实，映射 $\log q\mapsto-\log(1+\lambda Pq)$ 在 $q\le1$ 时各行导数绝对值之和至多 $\alpha=\lambda/(1+\lambda)<1$，各项至多 $\lambda P_{xy}$。比较常向量 $h$，有
+\[
+ |\log(q/h)|\le L |\log(q/h)|+O(R),\qquad
+ 0\le L\le\lambda P,\quad L\ind\le\alpha\ind.
+\]
+这里 $1-\lambda R_x\ge q_x\ge(1+\lambda)^{-1}$。先迭代固定大步数使尾项小，再把 $R$ 分成小的部分和支撑有界的部分，后者每个固定幂后的 $\ell^1$ 范数有界，结论成立。用 $B_{wj}/n$ 平均 (6)，交叉相关平均至多 $2/n$，故在每个正格子上
+\[
+                         C_{ui}+a_u a_i\le o(1). \tag{8}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{06}{极限中的符号求和}
+\ph{证明 $M=o(1)$}否则在每侧按 $|a_x|+\max_y P_{xy}$ 递减重排。取子序列使每个固定指标上的 $P,C,a,h,\lambda$ 收敛，用同样字母记极限。由上一节，$a$ 在两份自然数上趋于零，$P$ 对称且行和至多为 $1$。原极大格子的两个端点排名有界，故极限至少有一条正权边。
+式 (7) 的第二式可逐点取极限。$Pa$ 的尾部由 $\sup_{\text{尾部}}|a|$ 控制，而 $R_x$ 的尾部由 (5) 至多为尾列中的最大权重。每条极限正边由 (8) 满足 $0<cP_{xy}\le C_{xy}\le -a_x a_y$，故两端异号。令 $\beta=1-h$，得到
+\[
+ 0\le a+\beta Pa\le\lambda h\, |a|\cdot P|a| .
+\]
+在有限集外右端至多 $(1-\beta)P|a|/2$，于是 $|a|\le f+\tfrac{1+\beta}{2}P|a|$，其中 $f$ 有限支撑。迭代后余项在一致范数下趋零，而 $P$ 的列和也至多为 $1$，故 $a\in\ell^1$。
+写 $l_x=1-\sum_y P_{xy}$。将 (7) 还原为
+\[
+ (1+\lambda h l_x)a_x=
+ -\lambda\sum_y P_{xy}\{h(a_x+a_y)+a_x a_y+C_{xy}\}.
+\]
+乘 $\operatorname{sgn}a_x$ 求和。右侧绝对可和且每条边的两项恰好抵消。左侧严格为正，矛盾。这里保留了逃逸的行和 $l_x$。
+\ph{定量结论}回到有限矩阵。对数收缩估计给出 $\|a\|_\infty=O(M)$。再次平均 (6)，有 $c M\le O(M^2+1/k)$，故 $M=O(1/k)$。这些对数估计对紧区间内任意参数一致。删去固定个顶点仅使剩余行和改变 $O(M)$，在同一估计中增加 $O(M)$ 误差。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{07}{路径展开与内部区间的整数差}
+置 $S=B^\top B$，$U=(I-\beta^2 S)^{-1}$，$\beta=1-h=\lambda h^2$。由 (5)，对异侧顶点一致有
+\[
+                  \lambda C_{ui}=\beta^2(BU)_{ui}+o(1/k). \tag{9}
+\]
+对固定奇数 $l$，路径删点比值是沿路径逐点删去的 $l+1$ 个空缺概率之积，为 $h^{l+1}+O_l(M)$。从简单路换到游走，重复点的总权重 $O_l(M^2)$，因为在指定终点之外还需一次命中已定顶点。若终点已提前出现，则先命中终点再回到它。游走到指定终点的权重至多 $M$。
+尾部也一致。令 $q_j$ 为第 $j$ 点在删去此前各点后的空缺概率。每条路径的权重项等于 $q_0 q_l\prod_{j<l}\lambda B_{x_j x_{j+1}}q_j q_{j+1}$。由 (3)，每步因子之和为 $1-q_j\le\alpha$，最后一步至多 $\lambda M$。故可先截断再取极限，几何级数即为 (9)。
+对 (1) 左边的组合使用 (4)。相应的 $L$ 在参数邻域的实区间上一致为 $O(M)$，因为各二点删点比值为 $h^2+O(M)$。三阶导数有界，由有限差分一、二阶导数均为 $o(1)$。故系数误差为 $o(1/n)$。四个乘积的组合为 $O(M^2)$。又 $h^{uw}_{ij}=\beta^2+o(1)$，由 (1)(9)，对第 1 节的 $z$ 及任一 $z_i>0>z_j$，
+\[
+                   (Uz)_i-(Uz)_j\le 2+o(1).
+\]
+\ph{整数单位配对}令 $m_+=\sum_{z_j>0}z_j=\|z\|_1/2\le k$。将 $z$ 写为 $m_+$ 个 $e_i-e_j$ 之和，每对均有 $z_i>0>z_j$。上式误差一致，故
+\[
+ z^\top Uz\le \|z\|_1+o(k)\le\|z\|_2^2+o(k).
+\]
+因 $S$ 半正定且谱在 $[0,1]$，$0\preceq U-I\preceq C S$。由 $S_{jj}\le M$，柯西不等式给出一致估计
+\[
+ |((U-I)z)_j|^2\le (U-I)_{jj}\, z^\top(U-I)z=O(1/k)\,o(k)=o(1).
+\]
+取 $z_i\ge2,z_j\le-1$ 即矛盾。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{08}{近完美区间的增广矩阵}
+以下设 $p\to1$，包括 $r=n$。记 $J$ 为尺寸由下标给出的全一矩阵。定义双随机矩阵
+\[
+ L=\begin{pmatrix}pB&J_{n,d}/n\\J_{d,n}/n&0\end{pmatrix},\qquad
+ \per L=(d!)^2 n^{-2d} p^r Z.
+\]
+每份匹配可按相同因子延拓，恒等式也适用于改动真实块后。增广行记 $R_u$，虚拟指标记 $0$。在一、二、三个指定行位置填入向量，积和式除以原 $\per L$，所成对称多线性型记作 $G_u,H^{uw},Q$，一般记 $\F_I$。坐标表示单位向量，$H[x]=H(x,x)$，$Q[x^3]=Q(x,x,x)$。置 $T_{vw}=G_w(R_v)$，$T_{vv}=1$，列侧量加上标 $\col$。
+在固定大小的匹配分布下，记行列空缺概率为 $X_v,Y_j$，异侧联合空缺概率为 $P_{vj}$。令 $q$ 为两侧最大空缺概率。由展开
+\[
+\begin{aligned}
+ G_{vj}&=g_{vj}/p,\quad sG_{v0}=X_v,\quad sG_{0j}=Y_j,\quad
+ s^2 H^{v0}(j,0)=P_{vj},\\
+ W_{vj}&=B_{vj}g_{vj},\quad \sum_j W_{vj}=1-X_v,\quad \sum_v W_{vj}=1-Y_j,\\
+ T_{vw}&=X_w+\sum_j B_{vj}g_{wj},\qquad h^{vw}_{ij}=p^2 H^{vw}(i,j).
+\end{aligned} \tag{10}
+\]
+$W$ 为使用格子的概率。$d=0$ 时删除所有虚拟项，空缺量为零。将 (1) 先按 $B_{wj}$ 再按 $B_{vi}$ 平均，利用 $p\sum_j B_{wj}H^{vw}(i,j)\le G_{vi}$，得
+\[
+\begin{aligned}
+ g_{vi}-g_{wi}&\le T_{wv}-1+X_w-X_v+2b^2g_{vi}\quad(B_{vi}>0),\\
+ T_{vw}+T_{wv}&\ge2-2b^2 .
+\end{aligned}\tag{11}
+\]
+真实一阶余子式皆正。当 $d>0$ 时从完美匹配删边即可。当 $d=0$ 时若有真紧行集，按行列和矩阵分块，跨块两比值均为零，违反 (11)。故任删一行一列仍满足邻集条件。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{09}{二次型与换位估计}
+留出 $m$ 个位置的对角多项式正比于对 $\prod x_j$ 沿其余行求导的结果，比例因子为 $m!/\per L$。故第 2 节适用。特别地，二次型 $H$ 至多有一个正特征值，因为 $H[x+t y]$ 的判别式非负，对正向量 $y$ 且 $H[y]>0$，由此得 $H$ 在 $H(y,\cdot)=0$ 上非正。故
+\[
+ H(y,\cdot)^2-H[y]H[\cdot]\succeq0,\quad
+ H(x,z)H[y]\le2H(x,y)H(y,z)\quad(x,y,z\ge0).
+\]
+后者来自前者的柯西不等式。取 $H=H^{vw}$，$y=R_v$，$t=T_{vw}$，$f_{vw}=1-tT_{wv}$。代入 $R_w$ 和非负测试向量 $a$ 得
+\[
+ 0\le f_{vw}\le(t-1)^2+2tb^2,\qquad
+ \left|1-t\frac{G_v(a)}{G_w(a)}\right|^2
+ \le f_{vw}\left(1-\frac{tH[a]}{G_w(a)^2}\right). \tag{12}
+\]
+第一式的上界仅对真实行使用。$t\ge1$ 时 $G_w\ge(1-O(b))G_v$ 逐坐标成立，因为 $t/(1+\sqrt f)\ge t/(t+\sqrt{2t}b)$。若 $t\ge1+c$ 为固定间隔，误差可换成 $O_c(b^2)$。若 $t=1+O(\eta)$，$\eta\ge b$ 趋零，则反向比值及所有坐标比均为 $1+O(\eta)$。这些比较可沿有界步数传递。
+\ph{混合项界}对固定阶 $2\le m\le4$ 的上述型 $F$，取非负 $y$ 使 $F[y^m]\asymp1$，$K=F[y^{m-2},\cdot,\cdot]$。若 $|K(y,a_i)|=O(l_i)$、$|K[a_i]|=O(l_i^2)$，则
+\[
+                     |F[a_1,\ldots,a_m]|\ll\prod_i l_i .\tag{13}
+\]
+先由二次型界得到所有配对界。对 $x=\sum\pm a_i/l_i$，由 $F[(t y+x)^m]$ 的前两项非首项系数，实根的平方和有界，故常数项有界。乘各符号之积再平均得到结论。零尺度用极限。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{10}{三行估计及其传递}
+对三条真实行 $a,b',c$，令 $V_a=Q[R_a^3]$。由二次型界 $V_a T_{b'c}\le T_{ac}^2$。把这三行的 $3k$ 个真实单位随机均分回去，虚拟条目不变。用到 $h$ 个真实列的单项相对均值行的期望修正因子是 $(3k)^h/(3k)_h$，其中 $(x)_h=x(x-1)\cdots(x-h+1)$。这是因为指定的列不同，标号单位必不同。故极小性给出
+\[
+            6+3\sum_{a\ne c} T_{ac}+\sum_a V_a\ge 27-O(b^2). \tag{14}
+\]
+若所有双向比值为 $1+O(\eta)$，则每个 $T_{ac}^2/T_{b'c}-V_a=O(\eta^2)$。确实 (11)(12) 使每对比值和为 $2+O(\eta^2)$。六个上界之和由 $x^2/y=2x-y+(x-y)^2/y$ 为 $6+O(\eta^2)$，而 (14) 给出 $2\sum V_a\ge6-O(\eta^2)$。故以任一行为参考时，任两行之差在 (13) 中可用尺度 $\eta$。
+\ph{更小的尺度}若有限或任意多个选定行的全部比值为 $1+O(\rho)$，$\rho\to0$，一对 $u,v$ 的比值为 $1+O(e)$，$b\le e\le\rho$，则 $D=R_u-R_v$ 在任一选定二次型 $H$ 和任一选定参考行 $y$ 下均有
+\[
+                        H(y,D)=O(e),\qquad H[D]=O(e^2). \tag{15}
+\]
+在原位置由 (11)(12) 直接成立。更换参考行用柯西不等式，因为由三行估计所有候选参考的平方均为 $1+O(\rho)$，混合项有界。更换一个留空位置时取三个位置的三次型，以新加入的行作参考，原二次型即相应收缩。由 (13) 将原来留空的一行填回，便得到新二次型的两个估计。最多换两次。
+在至多四个选定位置中，同一论证给出局部三次、四次型的乘积界。坐标 $j$ 可取尺度 $G_{vj}$（$v$ 为任一选定行），因二次型对角为零，且由二次型界可比较混合项。四次型以 $y$ 作参考时，将收缩 $F[y,y,\cdot,\cdot]$ 写成 $F[x,y,\cdot,\cdot]+F[y-x,y,\cdot,\cdot]$，后项用三次型界，多出因子 $O(\rho)$。再用 (13) 即可。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{11}{两组均值的严格下降}
+设两组各 $\ell$ 行，已分别化为相同行 $U,V$。把这张表的值归一化为 $1$。用 $j$ 份 $U$ 和 $2\ell-j$ 份 $V$ 时的值记 $F_j$，$F_\ell=1$。置 $A_+=F_{\ell+1}>0$，$A_-=F_{\ell-1}\ge0$，$f=1-A_+ A_->0$。由第 2 节，
+\[
+ C(z)=\sum_j \binom{2\ell}{j} F_j z^j=\F_{I}[(zU+V)^{2\ell}]
+\]
+只有非正实根。取 $x=\ell A_+/(\ell+1)$，将 $C(z/x)$ 除以 $C(1/x)$。一次因子表明这是独立伯努利之和 $N$ 的生成函数，记概率为 $p_j$。则
+\[
+ p_\ell=p_{\ell+1},\qquad D=p_{\ell-1}/p_\ell\le1-f .
+\]
+分布以及删去任意一项后的分布对数凹且支撑连续。事实上对概率 $a$ 的卷积，序列 $c$ 的对数凹差中交叉项为 $a(1-a)(c_j c_{j-1}-c_{j-2}c_{j+1})\ge0$。对这一项，设总数为 $\ell-1,\ell,\ell+1$ 时条件成功概率为 $u,v,w$，由删项分布相邻比值得 $u\le v\le w$。若 $D=0$ 取 $u=0$。有
+\[
+ (1-a)v=aD(1-u),\quad (1-a)w=a(1-v),\quad v\le a\le w.
+\]
+若 $D>0$，$(1-D)a(1-a)\le(1-D)w(1-u)=(w-v)(1-u)+v(v-u)\le w-u$。求和得 $\ell\le \E N\le\ell+1$，$\Var N\le2/f$。若 $D=0$，至少 $\ell$ 项恒为一，余项均值之和至多一，同样成立。
+切比雪夫不等式给出众数质量 $p_\ell\gg\sqrt f$。若 $|\log x|\le C\sqrt f$，对数矩母函数在 $0$ 与 $\log x$ 之间的二阶导数至多为 $e^C\Var N$（逐项求导）。故 $\E x^{N-\ell}\ll_C1$。全体混合的值为
+\[
+ 4^{-\ell} C(1)=4^{-\ell}\binom{2\ell}{\ell}\E x^{N-\ell}/p_\ell
+ \ll_C(\ell f)^{-1/2},\tag{16}
+\]
+因为中心系数除以 $4^\ell$ 等于 $\prod_{j=1}^\ell(1-1/(2j))\le(\ell+1)^{-1/2}$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{12}{从原行到两组均值}
+\ph{重分配引理}设 $\rho\to0$，$b=o(\rho)$。两组各 $\ell=\lceil A_0/\rho^2\rceil$ 行的全部比值在 $1+O(\rho)$ 内，组内比值为 $1+o(\rho)$。若有一对跨组行满足 $f_{uv}\ge c\rho^2$，则在常数 $A_0$ 取得充分大时与极小性矛盾。这里 $A_0$ 只依赖 $c$ 和宽度常数。
+\ph{插值}令 $C_i(t)=R_i+t\delta_i$，$\delta_i$ 为组均值减原行。用原分母归一化。组内宽度与 $b$ 的较大者记为 $e=o(\rho)$。对每个原始行差 $D$，令尺度 $w$ 为组内的 $e$ 或跨组的 $\rho$。同时跟踪下列量及其尺度
+\[
+ \F_\varnothing(t),\quad\F_i(t)[D],\quad\F_{ij}(t)[D,D]
+ \qquad\longleftrightarrow\qquad 1,\ w,\ w^2 .
+\]
+初值由 (15) 有界于常数倍尺度。只要各变化未超出尺度的一半，除以当前值后这些估计仍成立。当前行差是原始行差的凸组合。对任二次型取一条当前留空行作参考，其平方为 $1+O(\rho)$，因为两条原位当前行混合值为 $1$。按第 10 节末的推理，先对二次型用柯西不等式，再对三、四次型用 (13)，得至多四个原始差的混合值有界于常数倍尺度乘积。
+对留空集 $J$ 的跟踪量求导，一组 $S$ 贡献 $\sum_{i\in S\setminus J}\F_{Ji}[\ldots,\delta_i]$。固定 $j\in S\setminus J$，每项减去对应的 $\F_{Jj}[\ldots,\delta_i]$。差中多出 $C_j-C_i$ 和 $\delta_i$ 两个组内尺度。被减项因 $\sum_S\delta_i=0$ 仅剩至多两个遗漏项。因此导数除以尺度为 $O(\ell e^2+e)=o(1)$。积分排除首次越界，三类变化均为各自尺度的小量。
+终点组均值差较 $R_u-R_v$ 多两个组内误差。故一阶替换偏差变化 $o(\rho)$，两个偏差之和的变化为 $o(\rho^2)$，因为其和正是二次型在行差上的值。于是 $f$ 仅变 $o(\rho^2)$，当前值为 $1+o(1)$。由 (16) 全体均值可低于 $1/2$。实际均匀重分配的期望至多多一个因子 $(2k\ell)^{2\ell}/(2k\ell)_{2\ell}=\exp(O(\ell/k))=1+o(1)$，与 (14) 同一计数。矛盾。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{13}{固定大小下的空缺概率}
+本节至第 15 节设 $d>0$。记行的空缺指标为 $I_x$，列同理。叠加两份独立的同大小匹配，给定无色并图后，偶长交替路的方向独立等可能，奇长路中恰有一半是第一色多一边。计算 $\E (I_x-I'_x)(I_y-I'_y)/2$，同侧同路两端符号相反，分属不同奇长路时为无放回抽样。故同侧协方差非正。异侧只有同一路的两端能贡献正值，正部之和至多 $X_x$，而带符号和因空点总数固定为零。因此
+\[
+\begin{gathered}
+ R(x,y)=1-\E I_x I_y/(X_x X_y)\ (x\ne y),\qquad R(x,x)=0,\qquad 0\le R\le1,\\
+ \sum_y X_y R(x,y)=1-X_x,\qquad \Var\sum_{y\in J}I_y\le\sum_{y\in J}X_y,\\
+ \sum_{j\ \text{\biling{列}{col}}}|\operatorname{Cov}(I_x,I_j)|\le2X_x .\tag{17}
+\end{gathered}
+\]
+这里 $x,y$ 为同侧顶点，$J$ 在单侧。以虚拟列均匀概率向量测试 (12)，对应二次值乘 $s^2$ 即联合空缺概率，重复列对应零，对 $d=1$ 仍成立。若 $t=T_{xy}$，$z=tX_x/X_y$，则
+\[
+ (1-z)^2\le f_{xy}(1-z+zR(x,y)),\qquad
+ X_y=X_x\{t+O(\eta^2+\eta\sqrt{R(x,y)})\}\quad(t=1+O(\eta)).\tag{18}
+\]
+后者由解关于 $|1-z|$ 的二次不等式得到。记上标 $-$、$+$ 为匹配大小减一、加一。比较 $r-1,r$ 两种颜色，多一条奇长路有利于大匹配，故 $X_x^-\ge X_x$。再要求 $x$ 在小匹配中空缺。若这固定了奇长路，余下奇长路两色均分，同路另一端也在小匹配中空缺。否则异侧给定点仍至少同样可能在小匹配中空缺。故
+\[
+ g_{xj}\ge (Z_{r-1}(B)/Z)X_x^- Y_j,\qquad
+ \bar g:=n^{-2}\sum g_{xj}=(s+1/n)^2 Z_{r-1}(B)/Z\ge p-b^2.\tag{19}
+\]
+等式数未匹配的异侧点对，末式平均 (11)。置 $m_x=\sum_j B_{xj}Y_j$，得 $X_x m_x\le(1-X_x)(s+1/n)^2/\bar g$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{14}{最大空缺与相近的空缺}
+\ph{第一步，$q=o(1)$}若 $q$ 有正下界，转置后从最大空缺行出发。对两行若 $X_v/X_w\to1$，则由 (12) 虚拟坐标知两比值有界，且极限和为二。具体地较大者 $t\ge1-o(1)$ 满足 $(1-t)^2\le 1-tT_{wv}+o(1)$（按 $t=T_{vw}$ 定向）。若两比值分离为 $1\pm h$，$h>0$，则 (18) 给出 $R(v,w)$ 有正下界。
+可取 $X_v/q\to1$ 且 $\max_w T_{vw}=1+o(1)$ 的行。若不行，则有固定的 $c>0$，可沿 $T_{vw}>1+c$ 连走任意固定步数，每一步由 (12) 仍满足 $X_w/q\to1$。这里可用反证，若对每个 $c$ 都能在空缺比大于 $1-c$ 的行中停步，则对角选取即可。沿路 $G_w\ge(1-O_c(b^2))G_v$，故在任一早先行上取值，每个较晚行与它的比值仍至少为 $1+c/2$。这与 (17) 对起点的总量矛盾。
+令 $\Pi=BB^\top$。反向用 (11) 并按 $B_{vj} B_{wj}$ 平均，有
+\[
+ (\Pi X)_v-m_v\le\sum_w\Pi_{vw}(T_{vw}-1)+2b^2. \tag{20}
+\]
+由 (19)，$m_v=o(1)$，故 $(\Pi X)_v=o(1)$，且平均比值至少 $1-o(1)$。于是 $\Pi_{v\cdot}$ 下 $T_{vw}$ 依概率趋于一，(12) 迫使 $X_w/q$ 也趋于一，矛盾。
+\ph{同一空缺尺度内的大集合}若无界多条行的空缺概率一致渐近相等，则可选出任意固定多个行，其两两比值均趋于一。否则将有序指标对按两比值的细区间着色，选出同色三元组，其正向极限为 $t=1+h$、反向为 $l=1-h$，$h>0$（必要时逆序）。选取依据是有限色下可逐次取一点并将余集限制到某种同色邻居，再从已取点中抽取同色子列。区间宽度沿对角线趋零。
+记三行为 $a,b',c$。对 $a,c$ 以 $R_{b'}$ 测试 (12)，左侧趋于 $h^2$，故 $V_{b'}\to0$。另两项上极限至多为 $t,l^2/t$，和至多二，与 (14) 要求至少三矛盾。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{15}{两个大集合间没有固定间隙}
+设两组行各有趋于无穷多个，合在一起的空缺概率一致渐近相等。若所有跨组比值同向相隔固定距离，按上一节各取固定大数 $\ell$ 行，组内比值趋于一。由 (12) 可改变比值的第二指标，再利用反向比值及极限和二改变第一指标。因此跨组有向极限分别为 $1+h,1-h$，其中 $h$ 有固定正下界，允许 $h=1$。
+\ph{有限位置的极限}所选位置集记 $I$，行之和为 $V$。对坐标之积沿未选行求导，除以 $\per L$ 得 $P$。多项式
+\[
+ D(t)=\left.\prod_{v\in I}(\partial_{R_v}+t)P(x)\right|_{x=V}
+ =\sum_{S\subseteq I} \frac{t^{|S|}}{|S|!}\F_S[V^{|S|}]
+\]
+有 $D(0)=1$，且 $D(-t)$ 稳定。每个 $\partial_R-t$ 保稳定性，因为沿非负方向的对数导数虚部非正。故 $D(t)=\prod(1+\lambda_i t)$，$\lambda_i\ge0$ 且和为 $D'(0)=O_\ell(1)$。非负性使所有选定向量的混合插入有界。以这些向量为标签取系数极限，各型仍保留稳定性与二次型界。
+\par 极限中任意双随机混合值至少为一。事实上由正支撑置换逐次减去最小在位质量，可将混合写成置换的凸组合。系数取整到分母 $k$ 且和为一，得到来源 $t$ 分给位置 $i$ 的整数配额 $m_{it}$。各来源独立随机分配。一个单项在来源 $t$ 取 $a$ 个不同列时的因子是 $\prod_i m_{it}/(k)_a$，至多是均值计算的 $1+O_\ell(1/k)$ 倍。虚拟列不动。由极小性及系数有界即得。
+\ph{保持一阶值}先平均作为供体时跨组比值较小的那一组。取同组两行 $U,V$，第三行 $Z'$，令 $D'=U-V$。$Q[Z',\cdot,\cdot]$ 在 $U,V$ 上三项均为一，故 $D'$ 在其核中。用均值替换二者保持原值及以这两个位置之一为目标的单次替换值。其余单次替换（在第三位置插入 $W$）改变 $Q[W,D',D']/4$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{16}{保值平均与支撑上的固定偏差}
+$W$ 取当前行或同组供体的均值。第一阶段 $Q[W,Z',U]>0$，因为它是把较弱组的位置换为 $W$ 的值。又 $Q[W,Z',D']=0$，由二次型界 $Q[W,D',D']\le0$。若 $Z'$ 平方为零，可先以 $Z'+\epsilon U$ 为参考再取极限。于是所有比值均不增。极限中在平均后再混合任意两行仍是双随机混合，值至少一，故每对正反比值和仍至少二。原来恰为二，故每个比值都保持。
+\par 循环平均各对使第一组相等，因为系数向量的平方范数之和每步下降两向量距离平方的一半，故一轮的极限点上组内相等。第二阶段平均另一组。只有 $h=1$ 且 $W$ 来自第一组时需补充说明。若 $Z'$ 属于第一组则 $W=Z'$。否则三个当前位置均在第二组。此时再平均这三行仍为双随机混合，故 (14) 以零误差成立，结合三个上界给 $Q[(Z')^3]=1$。由 (13) 在核上取值即得 $Q[W,D',D']=0$。两组均值遂保留 $1\pm h$，与充分大固定 $\ell$ 时的 (16) 矛盾。
+\subt{固定偏差迫使行侧和列侧同时出现间隙}
+仍设 $p\to1$，允许 $d=0$。若正支撑上 $g$ 不一致趋于一，取最大绝对偏差所在的 $ui$，记其符号 $\sigma=\pm1$。对任意小的固定 $a>0$，变量 $\sigma(1-T_{uv})$ 在 $[0,a]$ 中必有固定宽度的空区间，允许取子序列。否则最大空隙趋零。取充分慢地趋零的 $\rho\gg b+q$，使空隙为 $o(\rho^3)$，在 $0$ 和 $\rho$ 的 $o(\rho)$ 邻域各选 $\lceil A_0/\rho^2\rceil$ 行，第一组含 $u$。
+各行距 $u$ 为 $O(\rho)$，由 (12) 以 $R_u$ 测试并用 (14) 有 $T_{vw}=T_{uw}/T_{uv}+O(\rho^2)$。故组内宽度 $o(\rho)$。取第二组的 $w$，$t=T_{wu}=1+\sigma\rho+o(\rho)$。由 (11)
+\[
+ t g_{wi}-g_{ui}\ge(t-1)(g_{ui}-t)+t(X_u-X_w)-2tb^2g_{ui} .\tag{21}
+\]
+由 $t$ 的选择和 $q=o(\rho)$，右端至少 $c\rho\max(1,g_{ui})$，故由 (12) 有 $f_{wu}\gg\rho^2$，违反第 12 节。列侧同理。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{17}{同时使用行切割和列切割}
+在两个空区间的中点切割。$S$ 包含 $u$，即 $\sigma(1-T_{uv})$ 较小的一侧，$J$ 为含 $i$ 的同类列集。由 (12) 比较 $T_{uv}/T_{uw}$，对 $v\in S,w\notin S$，若 $\sigma=1$ 则 $T_{wv}\ge1+c$，若 $\sigma=-1$ 则 $T_{vw}\ge1+c$。例如前者的比至少为 $1+c'$，而由 (12) 在 $R_u$ 上取值，此比至多
+\[
+ \big(1+\sqrt{(T_{vw}-1)^2+2b^2 T_{vw}}\big)/T_{vw}.
+\]
+故 $T_{vw}\le1-c''$，再用 (11)。列侧同理。记 $h_j=\sum_{v\in S}B_{vj}$，$c_S=\sum_j h_j(1-h_j)$，$c_J$ 对称定义。由 (11) 对混合列上的正格子作平均，
+\[
+ \sigma\sum_{v\in S}(m_v-X_v)=
+ \sigma\sum_{v\in S,w\notin S,j} B_{vj}B_{wj}(g_{vj}-g_{wj})\ge c_1 c_S .\tag{22}
+\]
+确实在每列，两侧均值按符号排序后满足大者至少为小者乘 $1-2b^2$ 再加固定正数，因为 $q=o(1)$。小者有界，因为全列均值至多一。对列集有相同的式子。
+对 $S\times J$，由 (12) 先改行再改列，正号时 $g_{vj}\ge(1-O(a))g_{ui}$，负号时 $g_{vj}\le(1+O(a))g_{ui}$。取 $a$ 充分小，整个矩形的偏差同号且有固定下界。故矩形每一行及每一列的 $B$ 质量至多 $1-c_2$。正号时用整行、整列均值至多一，负号时用均值至少 $1-q$ 且所有正格子 $g\le2$。因此
+\[
+ b^2\le B(S,J):=\sum_{v\in S,j\in J}B_{vj}\le C\min(c_S,c_J). \tag{23}
+\]
+若 $d=0$，(22) 已矛盾。若 $d>0$，从 (22) 去掉矩形部分，损失至多 $qB(S,J)=o(c_S)$。列侧同理，故
+\[
+ \sigma\!\!\sum_{v\in S,j\notin J}\! B_{vj}(Y_j-X_v)\gg b^2,\qquad
+ \sigma\!\!\sum_{v\notin S,j\in J}\! B_{vj}(X_v-Y_j)\gg b^2.\tag{24}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{18}{消除固定间隙并建立局部尺度}
+对 $v\in S,w\notin S$，(12) 以虚拟坐标测试及第 17 节固定间隙给出 $\sigma(X_v-X_w)\ge-O(b^2)X_v$，列侧也成立。各取 (24) 中有正贡献的一格 $vj,wi$（此处 $i$ 暂指所取的列）。当 $\sigma=1$ 时有
+\[
+ X_v<Y_j\le(1+O(b^2))Y_i,\qquad Y_i<X_w\le(1+O(b^2))X_v.
+\]
+负号时反向作同样比较。因此所有这些端点的概率彼此之比为 $1+O(b^2)$，每个差至多 $O(b^2)$ 乘其行概率。由 (24) 两侧贡献行各有至少常数的空缺概率总和。因 $q=o(1)$，两侧行数均趋于无穷，由第 14 节抽取组内相近的行，与第 15、16 节无固定间隙的结论矛盾。至此已证
+\[
+ \delta=\max_{B_{vi}>0}|g_{vi}-p|=o(1),\qquad
+ \eta=\max(\delta,b),\qquad |X_v-s|,\ |Y_i-s|\le\eta . \tag{25}
+\]
+\ph{局部关系}固定正格子 $ui$，令 $L_v=T_{uv}-1$，$C_j=T^\col_{ij}-1$。绝对值 $O(\eta)$ 称为局部，常数固定。共用一列的两行由 (11)(12) 双向比值均为 $1+O(\eta)$。局部行的支撑列局部，因为 $g_{uj},g_{vi}=p+O(\eta)$ 由 (12) 得出，再对 $ui,vj$ 作列侧 (11)。反向同理。任一局部行与局部列间，即使是零格子也有 $g_{vj}=p+O(\eta)$。
+\ph{跨分量}对支撑图的两个不同连通分量，行集为 $E,F$，则
+\[
+ \frac{\sum_{v\in E,w\in F}(T_{vw}-T_{wv})}{|E||F|}
+ =\frac{\sum_{w\in F}X_w}{|F|}-\frac{\sum_{v\in E}X_v}{|E|} .\tag{26}
+\]
+各分量行列等大。展开 (10)，两个交叉和都按 $1/Z$ 计数每份 $r-1$ 匹配在两个分量内空行数的乘积，故抵消。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{19}{比值刚性与空缺上界}
+\ph{局部行的供给}对每个固定正整数 $m$，每一行 $u$ 有至少 $m$ 行满足 $|L_v|\le C_m\eta$，这里含自身。若某个固定宽度 $H$ 内的行不足 $m$，取 $H'$ 充分大于 $H+1$。则必有一行满足 $H\eta<|L_v|\le H'\eta$。否则沿共列步 $\log T_{uv}$ 变化 $O(\eta)$，故 $u$ 的整个分量均在窄带中，任取一个带外分量则全在同一侧。
+对带外 $v$，若 $T_{uv}>1+H'\eta$，则 $T_{vu}\le1/(1+H'\eta)$。反向越界则 $T_{vu}\ge1+H'\eta-2b^2$。用任一带内行替换第二指标 $u$ 只改变因子 $1+O_H(\eta)$。由 (11)(12) 两分量间全部差同号且绝对值大于 $3\eta$，与 (26)(25) 矛盾。有限次迭代即得结论。
+\ph{刚性}对 $d>0$，若 $X_v/X_w\to1$ 则 $T_{vw},T_{wv}\to1$。否则按第 14 节有分离极限 $1\pm h$。从两中心取固定大数 $\ell$ 条局部行。两组不交，组内比值趋于一，空缺概率比趋于一。第 15、16 节的固定组论证立即排除此情形。
+\ph{上界}必要时先转置，再取 $X_u=q$。若 $d=0$，(27) 自动成立。让 $v$ 最大化 $T_{uv}$。由 (12) 得 $X_v\ge(1-O(b))q=q-o(\eta)$，且由刚性 $T_{uv}=1+o(1)$。若 $w\ne v$ 与 $v$ 共列，则以 $R_u$ 测试 (12)，有
+\[
+ \left|1-T_{vw} T_{uv}/T_{uw}\right|
+ \le\sqrt{f_{vw}}\sqrt{1-T_{vw} H^{vw}[R_u]/T_{uw}^2}=o(\eta).
+\]
+后一根号由 (14) 趋零，指标重复时为零或 $\sqrt{f_{vw}}$。故 $T_{vw}\le1+o(\eta)$。而 $(\Pi X)_v=X_v+O(\eta q)$，由 (20) 得 $m_v\ge X_v-o(\eta)$。代入 (19) 后的乘积界，若 $X_v\ge s$ 则 $(1-X_v)/\bar g\le1+O(b^2)$，所以
+\[
+                              q=s+o(\eta). \tag{27}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{20}{一个初步的重数界}
+\ph{实部与虚拟部}对局部行 $u,w$ 和局部列 $j$，令 $t=T_{wu}$，$\lambda=G_{wj}/G_{uj}$，$y=R_u-\lambda R_w$。则 $H^{uw}(j,y)=0$。沿列 $j$ 展开 $G_u(y)$，得
+\[
+ 1-\lambda t=G_{uj}y_j+
+ \sum_{a\ne u,w\ \text{\biling{实}{real}}} L_{aj} H^{ua}(j,y)+s H^{u0}(j,y). \tag{28}
+\]
+实部和为 $O(\eta^2)$。每个贡献行 $a$ 都局部，故 $H^{ua}(j,y)=Q[e_j,y,R_w-R_a]$，由 (13) 即得。对任意局部列 $l\ne j$，转置二次型界给出 $sH^{u0}(j,l)=O(Y_j)$，因为在 $\widetilde H^{jl}$ 中以 $\widetilde R_l$ 作参考，混合坐标为 $u,0$。改变 $l$ 到另一局部列 $l'\ne j$ 的差至多 $O(\eta Y_j)$。这个差正是转置三次型在 $u,0,\widetilde R_{l'}-\widetilde R_l$ 上的值乘 $s$，用第 10 节即可。
+展开 $G_{0j}$ 并用 (19) 及二次型界，
+\[
+\begin{aligned}
+ Y_j&=\sum_{l\ne j\ \text{\biling{实}{real}}} L_{ul}\,sH^{u0}(j,l)+P_{uj},\\
+ T_{0u}&=(s+1/n) Z_{r-1}(B-u)/(p Z)\gg X_u/s,\\
+ P_{uj}&\le 2s^2 G_{uj}G_{u0}/T_{0u}\ll s^2 G_{uj}.
+\end{aligned}\tag{29}
+\]
+因为 $P_{uj}\le Y_j$，且 $y$ 在真实列之和为 $O(\eta)$，去掉 $j$ 后为 $O(\eta+M)$，所以 $sH^{u0}(j,y)=O(q(\eta+M))$。若 $d=0$ 则直接省去。
+\ph{取最大格子}设 $B_{uj}=M$。存在局部 $w$ 满足 $B_{wj}=0$，或此时 $M=1/k$ 已够。事实上若 $kM\ge2$，支撑列 $j$ 的行数小于 $k$。有分量内的支撑边通到这些行之外时，由共列步可取 $w$。否则这些行就是一个分量且全局部，第 19 节的跨分量论证也可取 $w$。由 (21) 及 $X_u-X_w=O(q\eta)$，$1-\lambda t\le O(\eta^2+q\eta+s\eta)$。在 (28) 中吸收 $O(qM)$ 得
+\[
+                              M=O(\eta^2+s\eta)=o(\eta). \tag{30}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{21}{空缺下界与虚拟行的曲率}
+沿子序列分 $s=o(\eta)$ 或 $s\ge c\eta$。前者由 (27) 已知全部空缺为 $o(\eta)$。本节设后者。记 $\Theta=Z_{r+1}(B)/Z$。数扩边次数，利用 (17) 得
+\[
+ (r+1)\Theta=\sum_{v,j}B_{vj}P_{vj}
+ =ns^2+o(ns\eta),\qquad
+ \Theta(1-X_v^+)= X_v(m_v+O(M)).
+\]
+确实协方差总误差至多 $2Mns$。乘积项中心化后，用 $\sum_v|X_v-s|\le 2n(q-s)$ 和 $|Y_j-s|\le\min(\eta,2s)$（在 $q\le3s$ 时）。第二式只数在 $v$ 扩出的边。由 (27)、$X_v^+\le X_v$、$m_v\le q$ 及 (30) 得出两种情形共用的结论
+\[
+                      X_v=s+o(\eta),\qquad Y_j=s+o(\eta). \tag{31}
+\]
+\ph{列平均中要用的虚拟行}取局部行对 $u,w$。写 $H=H^{uw}$，$G=G_u$，$t=T_{wu}$，$D=GG^\top-tH\succeq0$。仍设 $s\ge c\eta$。令 $\|y\|_D=\sqrt{D[y]}$，$d_a=G(R_a)$。则
+\[
+             d_0\asymp1,\qquad \chi_0:=\sqrt{D[R_0]}/d_0\ll\eta+\sqrt{M/s}. \tag{32}
+\]
+由 (29) 及 $d_0 T_{u0}\le1$、$T_{u0}\ge p m_u/s$ 得第一式。数 $r-1$ 匹配中在 $w$ 扩出的边，同样有
+\[
+ 1-X_w=\frac{Z_{r-1}(B-w)}{Z}\,(m_w+O(M)),\qquad
+ \frac{H[R_0]}{d_0}=\frac{s+2/n}{p}\frac{Z_{r-2}(B-u-w)}{Z_{r-1}(B-u)} .
+\]
+对后一个分式在删去 $u$ 的图中作同一扩边计算。令 $\widehat X_w$ 为该图大小 $r-1$ 下的空缺概率，则
+\[
+ 1-\widehat X_w=\frac{Z_{r-2}(B-u-w)}{Z_{r-1}(B-u)}\,(m_w+O(M)).
+\]
+条件空缺概率 $\widehat X_w$ 至多 $X_w^-$，且 $X_w^--X_w=O(M/s)$，详见下页。加权邻列均值与 $m_w$ 相差 $O(M)$。于是 $H[R_0]/d_0\ge G_w(R_0)(1-O(M/s))$。而 $|1-tG_w(R_0)/d_0|\le O(\eta)\chi_0$ 由二次型界。因而 $\chi_0^2\le O(\eta)\chi_0+O(M/s)$，即得 (32)。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{22}{相邻大小与少量空缺的处理}
+\ph{补全 (32)}记 $\Theta_-=Z/Z_{r-1}(B)$。从 $r$ 到 $r-1$，两侧空缺概率增量均非负且各自和为一。故 $\sum B_{vj} X_v Y_j$ 的变化至多 $2q+M$。由 (17) 两次的协方差误差合计为 $O(M(ns+1))$。将扩边和分别除以 $r+1,r$，用 $1/n\le M=o(s)$，得到 $|\Theta_--\Theta|=O(Ms)$。因此
+\[
+ X_w^-(m_w+O(M))=\Theta_-(1-X_w)
+ \le \Theta(1-X_w^+)+O(Ms)=X_w(m_w+O(M))+O(Ms).
+\]
+由 $m_w\sim s$ 得增量 $O(M)$。在 $r-1$ 时以 $u$ 空缺为条件，(17) 使列空缺概率的变化绝对值之和至多二，同侧的 $w$ 空缺概率不增。在删去 $u$ 的图中再从 $r-1$ 到 $r-2$，各列概率增量和仍为一，(17) 的证明对矩形图仍成立。这给出上一页所需的加权误差。
+\ph{若 $0<s=o(\eta)$}此时由 (30) 有 $M=O(\eta^2)$。固定局部列 $i$，局部行 $u,w$。由 (29) 与第 20 节的列差估计，对不同于 $i$ 的局部列 $j$，
+\[
+ sH^{u0}(i,j)=Y_i+O(\eta Y_i+s^2),\qquad sH^{u0}(i,j)\ll Y_i.
+\]
+令 $K_0=\F_{uw0}[e_i,\cdot,\cdot]$。对不同且异于 $i$ 的局部列 $j,l$ 有
+\[
+ s K_0(j,l)=Y_i+O(\eta Y_i+s^2),\quad s^2 K_0(j,0)\ll s^2,\quad
+ s^3 K_0[e_{\rm D}]\ll s^2. \tag{33}
+\]
+其中 $e_{\rm D}$ 为虚拟列上的均匀概率向量。最后一式由 $s^2 K_0(0,R_w)=P_{ui}$。取子序列使 $Y_i/s^2$ 有界或趋于无穷。若 $Y_i=O(s^2)$，第二式由 $K_0(j,R_w)=H^{u0}(i,j)$。否则 $s K_0[R_w]=sH^{u0}(i,R_w)\asymp Y_i$，因为真实列贡献为 $Y_i+O(\eta Y_i+s^2)$。用二次型界对 $j,0$ 即得第二式。
+第三、四个不同局部列 $l,l'$ 之间，$sK_0(j,l)$ 的差是列侧四次型在 $u,w,0,\widetilde R_{l'}-\widetilde R_l$ 的值乘 $s$，由第 10 节为 $O(\eta Y_i)$。按 $R_w$ 平均，真实非重复权重为 $1-O(s+M)$，由第二式得第一式。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{23}{投影后的列恒等式}
+固定局部行 $u,w$ 和局部列 $i$，沿用第 21 节的 $G,H,t,D,d_a$。记 $c=G_i$，$h=H e_i$，$K_a=\F_{uwa}[e_i,\cdot,\cdot]$。求和指标为 $a\ne u,w$ 且 $L_{ai}>0$ 的所有真实行，若 $s\ge c_0\eta$ 还包括所有虚拟行。在 $s=o(\eta)$ 的子序列上虚拟项单独处理。定义
+\[
+ \begin{aligned}
+ \chi_a&=\sqrt{D[R_a]}/d_a,\quad h_a=h^\top R_a,\quad x_a=R_a/h_a,
+ \quad E_a=hh^\top-h_a K_a,\\
+ S_0&=\sum_a L_{ai}/h_a,\qquad
+ \nu_a=L_{ai}/(h_a S_0),\quad
+ \bar x=\sum_a\nu_a x_a,\quad \bar E=\sum_a\nu_a E_a.
+ \end{aligned}
+\]
+真实项由 (14) 得 $\chi_a=O(\eta)$，虚拟项由 (32) 得 $\chi_0=o(1)$。由柯西不等式 $t h_a=c d_a(1+O(\chi_a))$。于是 $h_a\asymp1$，真实项为 $1+O(\eta)$，$S_0=1+o(1)$。由 $K_a R_a=h$，有 $E_a\succeq0$、$E_a x_a=0$。
+\ph{转移界}若 $h^\top z=0$，则
+\[
+              0\le E_a[z]\le 3 h_a^2(-H[z])/H[R_a]\ll D[z].\tag{34}
+\]
+取三次型 $Q=\F_{uwa}$，令 $P(v)=Q[(z+vR_a)^3]$，$P_1(v)=3K_a[z+vR_a]$。稳定性给出上半平面内 $\Im(P_1/P)\le0$，因为这是沿 $e_i$ 的对数导数，非负边界方向由极限处理。在实轴非极点处其导数非正。$P_1(v)=3h_a(v^2-\alpha^2)$，$\alpha^2=E_a[z]/h_a^2$。若 $\alpha>0$，在两根上可知 $P(-\alpha)\ge0\ge P(\alpha)$，共同根也成立。两式相减得 $6\alpha H[z]+2\alpha^3 H[R_a]\le0$，即 (34)。
+\par 对 $\alpha=0$ 只需 $H[z]\le0$。在第 9 节的二次型界中取 $y=e_i+\epsilon R_w$，则 $H(y,z)=\epsilon G(z)$，$H[y]\ge2\epsilon c$。除以 $\epsilon$ 后令其趋零即可。最后 $-tH[z]\le D[z]$。
+沿列 $i$ 展开并置 $E_* =sK_0$（仅漏掉虚拟项时，否则为零），得到
+\[
+ H=e_i h^\top+h e_i^\top+\sum_a L_{ai} K_a+E_* .\tag{35}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{24}{二阶消去与重数压缩}
+\ph{配对消去}对 $h^\top z=0$ 有
+\[
+ |\bar E(z,\bar x)|\ll \big(\sum_a\nu_a\chi_a^2\big)\sqrt{D[z]} .\tag{36}
+\]
+取不同 $a,l$，令 $V=x_l-x_a$，$F=h_a h_l\F_{uwal}[e_i,\cdot,\cdot,\cdot]$。由 (34) 有 $E_a[x_l]=E_a[V]\ll(\chi_l+\chi_a)^2=o(1)$。因 $F[x_l,\cdot,\cdot]=h_aK_a$，对 $h^\perp$ 内向量，(13) 在参考 $x_l$ 处的尺度可用 $\sqrt{E_a[\cdot]}$，这里 $F[x_l^3]=1-E_a[x_l]$。展开得
+\[
+ E_a(z,x_l)+E_l(z,x_a)=-F[V,V,z]
+ =O\big((\chi_l^2+\chi_a^2)\sqrt{D[z]}\big).
+\]
+乘 $\nu_a\nu_l$ 后求和即得 (36)。对任意 $y$，写 $P_i=D(e_i,y)$，$z=y-(G(y)-P_i/c)R_w/t$。则 $h^\top z=0$，$D(z,\cdot)=D(y,\cdot)$。由 (35) 及 $h^\top\bar x=1$ 得
+\[
+ tH(z,\bar x)=t z_i-tS_0\bar E(z,\bar x)+tE_*(z,\bar x).
+\]
+另一方面，$G(z)=P_i/c$，故左边等于 $P_iG(\bar x)/c-D(y,\bar x)$。代入 $z_i$ 并移项即得精确恒等式
+\[
+ \frac{G(\bar x)-L_{wi}}{c} P_i
+ =t y_i-L_{wi}G(y)+D(y,\bar x)-t S_0\bar E(z,\bar x)+t E_*(z,\bar x). \tag{37}
+\]
+左侧系数为 $1+o(1)$。这里 $\sqrt{D[\bar x]}\ll\eta+\sqrt{sM}$，且 $\sum\nu_a\chi_a^2\ll\eta^2+M$，由 (32) 或仅实项得出。若 $s=o(\eta)$，对 $y=R_u$ 有 $E_*(z,\bar x)=o(\eta^2)$。事实上 $z$ 的真实部分和为 $O(\eta)$、绝对值和有界、各项为 $O(\eta^2)$，虚拟部分均匀且总量 $O(s)$。$\bar x$ 也满足后三个条件。故用 (33)，常数项只有 $O(\eta Y_i)$，遗漏的重复列与 $i$ 只损失 $O(\eta^2Y_i)$，其余为 $O(\eta Y_i+s^2)$。
+在第 20 节最大格子及零格子处令 $y=R_u$。有 $D[y]=f_{wu}=O(\eta^2)$。要由 (37) 推出 $M=O(\eta^2)$，还需将 (21) 中的空缺差提高精度。下一节补上此步。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{25}{使一阶空缺误差抵消}
+\ph{相关性的统一界}当 $s\ge c_0\eta$ 时，$R(u,w)\ll M/s$。先将第 22 节关于相邻大小的论证平移一步，得 $0\le X_u-X_u^+\ll M$。确实 $d\to\infty$，平移后的最大空缺不增，邻列均值最多下降 $M$，仍与 $s$ 同阶。以 $u$ 空缺为条件，$r$ 到 $r+1$ 的配分函数比为 $\widehat\Theta=\Theta X_u^+/X_u$。记条件量加帽。由 (17)，$\widehat m_w=m_w+O(M)$，且 $\widehat X_w^+\le X_w^+$。在矩形图中只数从 $w$ 扩出的边，
+\[
+ \widehat X_w(m_w+O(M))=\widehat\Theta(1-\widehat X_w^+)
+ \ge(1-O(M/s))\,\Theta(1-X_w^+).
+\]
+与第 21 节比较，$\widehat X_w/X_w\ge1-O(M/s)$。从而对于局部行对，$t=T_{wu}$，由 (18)(31)
+\[
+ X_u-X_w=s(t-1)+o(\eta^2)+O(\eta\sqrt{sM}). \tag{38}
+\]
+$s=o(\eta)$ 时由 (12)(27) 直接成立，且无需最后一项。把 (38) 代入 (21)，因 $g_{ui}-t+s=O(\eta)$，得到 $P_i=G_{ui}-tG_{wi}\le O(\eta^2+\eta\sqrt{sM})$。与 (37) 结合，在最大格子和对应零格子上
+\[
+ M\ll \eta^2+\eta\sqrt{sM}+\eta M,\qquad M=O(\eta^2). \tag{39}
+\]
+用 $2xy\le x^2+y^2$ 吸收即得。故 (38) 末项为 $o(\eta^2)$。对任一局部列 $j$，由 (37) 得
+\[
+ (1+o(1))(G_{uj}-tG_{wj})
+ =t L_{uj}-L_{wj}+O(\eta\sqrt{f_{wu}})+o(\eta^2). \tag{40}
+\]
+现在固定局部参考边 $ui$，在行列两侧分别用 (40)。令 $\zeta=g_{ui}-p$，因 $g=p+O(\eta)$，得到
+\[
+ g_{vj}=p+\zeta+p(L_v+C_j)+O(\eta^2)\qquad(v,j\text{\biling{ 局部}{ local}}).\tag{41}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{26}{切割方向与空缺总量}
+固定 $\sigma\in\{1,-1\}$，令 $a_v=\sigma L_v/\eta$，$S=S(t)=\{v:a_v\ge t\}$。不再以 $t$ 表示行替换比值。令
+\[
+\begin{aligned}
+ D_S&=\sigma\sum_{v\in S}(m_v-X_v),\qquad
+ V_S=\sum_{v\in S}(m_v+X_v),\\
+ V_S^\gamma&=\sum_{v\in S,j} B_{vj}(X_v+Y_j)
+      \ind_{\{|L_v|>\gamma\ \text{\biling{或}{or}}\ |C_j|>\gamma\}},\\
+ \alpha&=\sigma\big((1-\zeta/p)Y_i-X_u\big)/\{\eta(X_u+Y_i)\}.
+\end{aligned}
+\]
+若 $d=0$ 取 $\alpha=-\infty$。对任意固定小 $\gamma>0$、固定 $\epsilon>0$ 和有界阈值 $t\ge\alpha+\epsilon$，存在与指标和阈值无关的 $c,C>0$ 使
+\[
+                  D_S+c\eta V_S+c V_S^\gamma\le C\eta . \tag{42}
+\]
+$d=0$ 时显然。先取固定大数 $K$。对 $v\in S$ 且 $|L_v|\le K\eta$，由 (31)(41) 及行和有
+\[
+                   \sum_j B_{vj} C_j=-\zeta/p-L_v+o(\eta).
+\]
+在行列两侧用 (18)，同指标时取零误差。由于 $a_v\ge\alpha+\epsilon$，有
+\[
+\begin{aligned}
+ \sigma(m_v-X_v)
+ &\le-(\epsilon-o(1))\eta(X_u+Y_i)\\
+ &\quad+C_K\eta\Big(X_u\sqrt{R(u,v)}
+                +Y_i\sum_j B_{vj}\sqrt{R(i,j)}\Big).
+\end{aligned}
+\]
+这里对列使用同侧 $R$ 的列版本。所有局部空缺概率在各自一侧与参考点之比为 $1+O_K(\eta)$。取充分小固定 $\tau>0$，用 $\sqrt z\le\tau+z/(4\tau)$，常数部分由负项吸收。余下带 $R$ 的项由 (17) 和 $\sum_v B_{vj}=1$ 求和共 $O_K(\eta)$。得到局部行所需的估计。这些行及其邻列都不贡献 $V_S^\gamma$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{27}{远端行与阈值积分}
+若 $v\in S$ 且 $|L_v|>K\eta$，其每条支撑边 $vj$ 满足 $\sigma C_j<0$。否则沿 $K\to\infty$ 的子序列，正号时 (11) 在 $ui$ 给出 $g_{vi}\ge p+\omega(\eta)$，因为 $1-T_{vu}\ge 1-1/T_{uv}$ 而空缺差为 $o(\eta)$。若 $C_j\ge0$，由列侧 (12) 有 $g_{vj}\ge(1-O(b))g_{vi}$，矛盾。负号时 (11) 在 $vj$ 给 $g_{uj}\ge p+\omega(\eta)$，而 $C_j\le0$ 意味 $T_{ji}^\col\ge1-2b^2$，同样矛盾。这里 $\omega(\eta)/\eta\to+\infty$。
+由 $\alpha$ 有上界和 (12)，取与 $K$ 无关的常数有
+\[
+ \begin{array}{lll}
+ +:& X_v\ge(1-O(\eta))X_u,&Y_j\le(1+O(\eta))Y_i\le(1+O(\eta))X_u,\\
+ -:& X_v\le(1+O(\eta))X_u,&Y_j\ge(1-O(\eta))Y_i\ge(1-O(\eta))X_u.
+ \end{array}
+\]
+若 $|L_v|>\gamma$ 或 $|C_j|>\gamma$，第 19 节刚性给相应比较固定严格间隔，故 $\sigma(Y_j-X_v)\le-c_\gamma(X_v+Y_j)$。其余只需处理 $\sigma(Y_j-X_v)>-\eta(X_v+Y_j)$ 的边。此时 $X_v/X_u,Y_j/X_v=1+O(\eta)$。若需要，交换 $u,v$ 后在 (18) 取比值 $z_0\ge1+(K-2b)\eta$。则 $z=z_0(1+O(\eta))\le2$，$z-1\ge(z_0-1)/2$，故 $R(u,v)\gg1$。由 (17)，这些行的 $X_v$ 和为 $O(1)$，每行误差 $O(\eta X_v)$。这证明 (42)。
+\ph{跨界代价}记 $c_S=\sum_{v\in S,w\notin S}\Pi_{vw}$。跨界的共列行都局部，因为 $T_{uv}/T_{uw}=1+O(\eta)$ 且跨越 $1+\sigma\eta t$。由 (22) 的等式与 (41)
+\[
+ D_S=p\eta\sum_{a_v\ge t>a_w}\Pi_{vw}(a_v-a_w)+O(\eta^2)c_S. \tag{43}
+\]
+这里的 $O(\eta^2)$ 误差按跨界权重计。具体地，(41) 中 $p+\zeta+pC_j$ 在同一列相减时消去，于是
+\[
+ \sigma(g_{vj}-g_{wj})=p\eta(a_v-a_w)+O(\eta^2).
+\]
+乘 $B_{vj}B_{wj}$ 再对 $j$ 和跨界的 $v,w$ 求和，得到 (43)。这个误差与 $|S|$ 无关，因而也可用于一侧行数很大的切割。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{28}{稀疏区间与低跨边权重}
+\ph{区间引理}设固定有界开区间 $I$ 中仅有 $O(\eta^{-2})$ 个 $a_v$（按行计），且 $I$ 的一个正长度闭子区间 $I'$ 上 $t\ge\alpha+\epsilon$。可选其中的阈值使
+\[
+                  c_S=o(\eta^{-2}),\quad V_S=o(\eta^{-1}),
+                     \quad V_S^\gamma=o(1). \tag{44}
+\]
+取 $\xi>0$ 小于 $I'$ 至端点的距离。差小于 $\xi$ 的跨界对两端均在 $I$ 内，且跨界阈值集长度至多 $\xi$。由 $\Pi$ 行和为一，它们对积分贡献 $O(\xi\eta^{-2})$。其余由 (42)(43) 得
+\[
+ \int_{I'} c_{S(t)}\,dt
+ \le C\xi\eta^{-2}+\xi^{-1}\Big(O(1)+O(\eta)\int_{I'}c_{S(t)}\,dt\Big).
+\]
+先吸收末项，乘 $\eta^2$ 取上极限，再令 $\xi\downarrow0$，得到第一项。由 $D_S\ge-O(\eta^2)c_S$ 和 (42) 得其余两项。
+\ph{每侧的局部行数}若局部行 $z$ 到阈值的距离 $|a_z-t|$ 有固定正下界，则同侧至少有 $\Omega(\eta^{-2})$ 个局部行。事实上对 $\Pi_{zy}>0$，$a_y$ 一致有界。按 $B_{zj}B_{yj}$ 对 (41) 的行差求和，利用 (31) 得
+\[
+              a_z-\sum_y\Pi_{zy}a_y=\frac{\sigma(m_z-X_z)}{p\eta}+O(\eta)=o(1).
+\]
+故 $\Pi_{z\cdot}$ 在同侧质量有正下界，且 $\Pi_{zy}\le M=O(\eta^2)$。若 $s\ge c_0\eta$，仅 $S$ 内一条这样的行就违反 (31)(44)。
+若 $s=o(\eta)$，假设两侧各有这样的行。取 $J=\{j:\sum_{v\in S}B_{vj}\ge1/2\}$，则 $B(S,J^c)+B(S^c,J)\le2c_S$。故可取局部行
+\[
+       v\in S,\quad w\notin S,\qquad B_v(J^c)+B_w(J)=o(1). \tag{45}
+\]
+由多数定义，$\sum_{j\in J}Y_j\le2V_S$，其中 $|C_j|>\gamma$ 的总量至多 $2 V_S^\gamma$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{29}{换掉一行后的三个误差}
+本节与下一节设 $s=o(\eta)$。把位置 $v$ 换为 $w$ 的拷贝，记新分布加撇号。新矩阵的列和可以改变，计数比仍为 $T_{wv}=1+O(\eta)$。有
+\[
+ \begin{array}{ll}
+ W'_{aj}=W_{aj}(1+O(\eta^2)) & (a\ne v,\ a,j\ \text{\biling{局部}{local}}),\\
+ X'_a=X_a(1+O(\eta)) & (a\ne v,\ |L_a|\le\gamma),\\
+ Y'_j=Y_j+O(\eta Y_j+P_{vj}) & (|C_j|\le\gamma),\\
+ Y'_j\ll Y_j & (\text{\biling{所有}{all}}\ j).
+ \end{array} \tag{46}
+\]
+取充分小的固定 $\gamma$。最后三式在 $d=0$ 时自动成立。先看实边。对 $a\ne v,w$，在三次型中估计 $Q[e_j,R_w-R_v,R_w-R_a]=O(\eta^2)$，再用 (40)，得
+\[
+ H^{va}(R_w,j)=G_{vj}+G_{aj}-G_{wj}+O(\eta^2)
+                 =T_{wv}G_{aj}+O(\eta^2).
+\]
+$a=w$ 时左边为 $G_{vj}$。乘以 $L_{aj}/T_{wv}$ 即得第一式。对空行，$H^{va}(R_w,0)-G_{a0}=Q[e_0,R_w,R_w-R_v]$。以 $R_a$ 作参考，(13) 给 $O(\eta)G_{a0}$。这里三行间宽度为 $O(\gamma)+O(\eta)$，由 (14) 保证参考值有正下界。小差的尺度仍为 $\eta$，因为在 $H^{vw}$ 下其平方是 $T_{vw}+T_{wv}-2$，与 $R_a$ 的混合值由 (12) 为 $O(\eta)$。$a=w$ 直接用 (12)。
+对 $|C_j|\le\gamma$，第 20 节比较 $sH^{v0}(j,l)$ 的论证同样成立。以列 $j$ 为参考，另两局部列之差仍有尺度 $\eta$，且各局部列空缺概率与 $Y_j$ 可比。故由 (29) 按 $R_v$ 平均再改为 $R_w$（重复列至多损失 $O(MY_j)$），有
+\[
+ T_{wv}Y'_j=s H^{v0}(j,R_w)=Y_j+O(\eta Y_j+P_{vj}).
+\]
+\par 对任意列，在 $H^{v0}$ 中以 $R_v$ 为参考得 $T_{wv}Y'_j\le 2Y_j T_{w0}/T_{v0}$。比值中的虚拟部分相同，真实部分都是局部列 $Y_l/s$ 的加权和，权重和为 $p$。由 (12) 两者可比。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{30}{整数守恒排除稀疏切割}
+保持 $J$ 不动，从 $S$ 中去掉换行的位置 $v$，得 $S'=S\setminus\{v\}$。用 $N(E,F)$ 表示匹配在矩形中的边数，$F_E$ 表示集合 $E$ 中空点数。分别数 $S$ 和 $J$ 中匹配的顶点数并相减，内部边抵消，故每份匹配满足
+\panel{\[
+       |S|-|J|=N(S,J^c)-N(S^c,J)+F_S-F_J. \tag{47}
+\]}
+将新匹配的 $S',J$ 版本与原式分别取期望，再作新减旧。左边恰好是 $-1$。下面给出右边的下界。
+\ph{交叉边}原交叉边所在的列都有两侧的支撑，故端点局部。除 $v$ 外，由 (46) 第一式，期望变化绝对值之和为
+\[
+            O(\eta^2)\{B(S,J^c)+B(S^c,J)\}=o(1).
+\]
+被去掉的流出边的期望至多为 $O(1)B_v(J^c)$，新增的流入边的期望至多为 $O(1)B_w(J)$，因为 $W'_{vj}=B_{wj}g_{vj}/T_{wv}$，而 $w$ 的支撑列均局部。两者由 (45) 为 $o(1)$。
+\ph{空行}只需控制减少。远端行最多损失原有的空缺概率，故由 (44)(46)
+\[
+             \E F_S-\E'F_{S'}\le X_v+O(\eta)V_S+V_S^\gamma=o(1).
+\]
+\ph{空列}只需控制增加。置 $\mu=\E F_J=o(1/\eta)$。远端列由全局列界共贡献 $o(1)$。其余列增加量至多 $O(\eta\mu)+O(\sum_{j\in J} P_{vj})$。把 $F_J$ 中心化并用 (17) 得
+\[
+ \sum_{j\in J}P_{vj}=\E I_v F_J\le X_v\mu+\sqrt{X_v\Var F_J}
+                 \le X_v\mu+\sqrt{X_v\mu}=o(1),
+\]
+因为 $X_v=o(\eta)$。所以右侧之差至少为 $-o(1)$，矛盾。综上，满足 (44) 的切割不可能在两侧都有与阈值相距固定正数的局部行。这一结论也包括 $s\ge c_0\eta$，该情形在第 28 节就已排除。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{31}{从趋零到平方根尺度}
+\ph{压缩定理}事实上
+\panel{\[
+       \max_{B_{ui}>0}|g_{ui}-p|=O(b),\qquad \max_{u,i} A_{ui}=O(1). \tag{48}
+\]}
+若不然，结合 (39) 可取 $\eta=\delta\gg b$ 且 $b/\eta\to0$。固定极端格子 $ui$，$\zeta=\sigma\eta$。可在必要时转置，使 $\sigma(Y_i-X_u)\le0$。当 $d>0$ 时第 26 节的参数满足
+\[
+ \alpha=\frac{\sigma(Y_i-X_u)}{\eta(X_u+Y_i)}
+             -\frac{Y_i}{p(X_u+Y_i)}\le -1/3
+\]
+对充分大 $k$ 成立，因为若 $Y_i/(X_u+Y_i)<1/3$ 则第一项已至多 $-1/(3\eta)$。$d=0$ 亦适用约定。按列 $i$ 的均值和 (31)，存在支撑行 $x$ 满足 $\sigma(g_{xi}-p)\le o(\eta)$。因其与 $u$ 共列，由 (41) 知 $a_x\le-1+o(1)$，而 $a_u=0$。
+因此 $(-1/4,0)$ 内任意固定非空开区间的行数乘 $\eta^2$ 必趋于无穷。否则在子序列上第 28 节可取满足 (44) 的切割，而 $u,x$ 是两侧与阈值相距固定正数的局部行，违反第 30 节。
+\par 取 $\theta=1/8$。用逐渐缩小的固定区间及对角选取，在 $a=0,-\theta$ 的 $o(1)$ 邻域中各取 $\ell=\lceil A_0/\eta^2\rceil$ 条行，第一组含 $u$。如第 16 节，两组内宽度均为 $o(\eta)$，组间为 $O(\eta)$。在第二组中取 $B_{wi}\le1/\ell$，则 $t=T_{wu}=1+\sigma\theta\eta+o(\eta)$。由 (21)(38)(39)
+\[
+ t g_{wi}-g_{ui}\ge(\theta(1-\theta)+o(1))\eta^2 .
+\]
+反之 (40) 给出上界 $(1+o(1))/\ell+O(\eta\sqrt{f_{wu}})+o(\eta^2)$。隐常数与 $A_0$ 无关，故先取 $A_0$ 足够大即可推出 $f_{wu}\ge c\eta^2$，其中 $c$ 与 $A_0$ 无关。再将 $A_0$ 取到第 12 节所需的大小即得矛盾。式 (39) 给出第二个结论。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{32}{指定列中的零格子}
+\ph{选行定理}对任意固定 $\epsilon>0$，每一行 $u$ 均有至少 $k$ 行（包括它自身）满足
+\[
+                       |T_{uv}-1|+|T_{vu}-1|\le\epsilon b. \tag{49}
+\]
+否则由 (11)(12)(48)，有固定 $\tau>0$ 和一列反例，使 $|L_v|\le\tau\eta$ 的行少于 $k=O(\eta^{-2})$ 条。由第 19 节的跨分量论证，可选局部 $x$ 使 $|L_x|>\tau\eta$。这里该论证只需窄带不能覆盖全部行，因 $n\ge k$ 确实如此。
+\par 取任一支撑列 $i$，选 $\sigma$ 使 $\alpha\le0$。若 $a_x>\tau$，在 $(\tau/4,\tau/2)$ 内取闭子区间。若 $a_x<-\tau$ 且沿子序列 $\alpha\le-c<0$，在 $(-\min(c,\tau)/2,-\min(c,\tau)/4)$ 内取闭子区间。余下情形可设 $\alpha\to0$，反转 $\sigma$ 后 $\alpha$ 仍趋于零而 $a_x>\tau$，故第一种选择仍可用。若 $d=0$，两种方向都允许，直接令 $a_x>\tau$。
+三种选择都处于稀疏带中，阈值超过 $\alpha$ 固定正数，两侧有 $u,x$。第 28 至 30 节再给出矛盾，证明 (49)。若 $A_{ui}\ge2$，第 $i$ 列至多有 $k-1$ 个正格子，取两项误差和最小的零格子对应行 $w$，得
+\panel{\[
+           A_{wi}=0,\qquad |T_{uw}-1|+|T_{wu}-1|=o(b). \tag{50}
+\]}
+为明确这里的小量，令 $e_k$ 表示先对指定列的零格子取最小、再对所有重格子取最大的误差和。由 (49)，每个固定 $\epsilon>0$ 都有 $\limsup e_k/b\le\epsilon$，因此 (50) 对重格子的一切选择一致成立。
+\ph{最后一个精度要求}下面将使用 $k(t-1)(G_{ui}-G_{uj})=o(1)$。取 $t=T_{wu}$。由 (50) 第一因子中的差为 $o(b)$，局部坐标差为 $O(b)$，故乘积得以消失。仅有两个 $O(b)$ 估计时，不能从中推出该结论。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{33}{最终交换的坐标方程}
+取 (50) 中的 $u,w,i$。写 $z=A_u-A_w$，$J$ 为这两行的支撑之并，$S=B^\top B$。令 $t=T_{wu}$，沿用 $G=G_u$ 和 $D=GG^\top-tH^{uw}$。真实列向量用零延拓，定义半正定型
+\[
+                 \mathcal M=p^2 D|_{\text{\biling{实列}{real}}},\qquad
+ \mathcal M[z]=k^2 f_{wu}=O(k),\quad
+ \mathcal M(e_j,z)=kp(G_{uj}-tG_{wj}). \tag{51}
+\]
+因为 $p z/k=R_u-R_w$ 且 $D R_w=0$。对 $j\in J$ 及下列向量 $y=z,Sz,kS(e_i-e_a)$，其中 $a\in J$，我们证明
+\[
+      \mathcal M((I-S)(e_j-e_l),y)=y_j-y_l+o(1),\quad
+      h^{uw}_{jl}=1+o(1)\quad(j,l\in J,\ j\ne l). \tag{52}
+\]
+\ph{输入的界}支撑均在固定局部范围内。对局部行 $l$，由 (14) 有 $\sqrt{D[R_l]}=O(b)$。记 $d_*=s e_{\rm D}$（$d=0$ 时取零）。若 $s=o(b)$，则 $\|d_*\|_D\le G(d_*)=X_u=o(b)$。其余情形也有 $G(d_*)=O(s)$。对 $j\in J$，每个 $S e_j$ 是按 $B_{lj}$ 对 $(R_l-d_*)/p$ 作平均。故
+\[
+ \|y\|_\infty=O(1),\quad\|y\|_1=O(k),\quad
+ \sqrt{D[y]}=O(kb),\quad |G(y)|=O(kb).
+\]
+后两界用到 $z$ 和 $k(e_i-e_a)$ 的系数和为零，所以共同虚拟部分精确抵消。对 $y=z$ 也可直接用 (51)。在 (37) 中令输入为 $y/k$，则 $P_j=O(b)$，投影向量在 $s=o(b)$ 时满足第 24 节末的全部条件，因为其真实部分和为 $O(b)$。由 (36)(39) 余项为 $O(b^3)$。计入的虚拟行在 $D(y/k,\bar x)$ 中贡献至多
+\[
+                     O(bs\chi_0)=O(b^2(s+\sqrt{s}))=o(b^2).
+\]
+对真实项，$h_l=1+O(b)$，去掉两行仅损失权重 $O(b^2)$，每项 $D(y/k,R_l)=O(b^2)$。故
+\[
+              D(y/k,\bar x)=D(y/k,p S e_j+d_*)+o(b^2). \tag{53}
+\]
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{34}{消去常数方向与能量误差}
+\ph{先相减，再归一化}在 (53) 的右侧，括号内整体的 $D$ 半范数为 $O(b)$，因为它是 $R_l$ 的凸组合。故 (37) 先给出 $P_j=O(b^2)$，左侧系数换成一只损失 $o(b^2)$。接着对 $j,l$ 相减，公共项 $D(y/k,d_*)$ 精确抵消。此项单独未必有 $o(b^2)$ 界。乘以 $k p^2$，用 $p\to1$ 及 $\|S(e_j-e_l)\|_D=O(b)$，得到 (52) 第一式。
+对 (37) 改用输入 $e_l$，$l\ne j$。由 $\|e_l\|_D=O(1)$，右边的 $D$ 项为 $O(b)$，(36) 项为 $O(b^2)$。若有遗漏的虚拟项，由 (33) 的逐项上界和投影公式，该项为 $o(1)$。故 $D(e_j,e_l)=o(1)$。以 $G_j,G_l,t\to1$ 代入定义得 (52) 第二式。
+\ph{能量}由选行有 $z_i\ge2$，选 $z_a\le-1$，$v=e_i-e_a$。对任一 $z_j>0>z_l$，(1)(50)(51)(52) 给出
+\[
+ \begin{aligned}
+ \mathcal M(e_j-e_l,z)
+ &=kt(g_{uj}-g_{wj}-g_{ul}+g_{wl})+
+       k(1-t)(g_{uj}-g_{ul})\\
+ &\le 2+o(1).
+ \end{aligned}\tag{54}
+\]
+最后一项是 $k\,o(b)O(b)=o(1)$。把正负整数单位一一配对，得 $\mathcal M[z]\le\|z\|_1+o(k)\le\|z\|_2^2+o(k)$。写
+\[
+ \rho(x,y)=\mathcal M((I-S)x,y)-x^\top y,\qquad
+ \mathcal C(x,y)=\mathcal M(Sx,Sy)+x^\top S y.
+\]
+由 (52) 及配对，$\rho(z,z),\rho(z,Sz),\rho(z,kSv)=o(k)$，$\rho(v,z)=o(1)$。由于 $S$ 对称半正定，$\mathcal C\succeq0$。直接展开
+\[
+ \mathcal C[z]=\mathcal M[z]-\|z\|_2^2-\rho(z,z)-\rho(z,Sz)=o(k).
+\]
+
+为核对最后一步，先写 $\mathcal M[z]-\|z\|_2^2-\rho(z,z)=\mathcal M(Sz,z)$。再减去 $\rho(z,Sz)$，剩下 $\mathcal M[Sz]+z^\top Sz$。所以 $\mathcal C[z]$ 非负，上界为 $o(k)$。
+
+\clearpage
+\fontsize{12.6}{22.6}\selectfont\setlength\parskip{7.7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{35}{整数矛盾与证明范围}
+因 $\|Sv\|_D=O(b)$、$S$ 的各项至多 $M=O(b^2)$，有 $\mathcal C[v]=O(1/k)$。故
+\[
+ \begin{aligned}
+ |\mathcal C(z,v)|&\le\sqrt{\mathcal C[z]\mathcal C[v]}=o(1),\\
+ \mathcal M(z,Sv)&=\mathcal C(z,v)+\rho(z,Sv)=o(1).
+ \end{aligned}
+\]
+最后回到 (52)，在 $i,a$ 两列取差。其下界和 (54) 的上界同时给出
+\panel{\[
+ 3-o(1)\le z_i-z_a+\mathcal M(Sv,z)+\rho(v,z)
+       =\mathcal M(v,z)\le 2+o(1).
+\]}
+这排除了 $p\to1$ 的反例序列。第 1、2 节排除 $p\to0$，第 3 至 7 节排除其余收敛子序列。由 $[0,1]$ 紧性得到主定理所述的统一量词。\done
+\subt{证明中的依赖关系}
+\ph{第 8 至 18 节}只用全局极小性和正则性。两组重分配分为固定组和增长组两个论证。固定组允许跨组的一个方向趋于零。两个方向同时切割利用了正格子至少有 $1/k$ 的权重。
+\ph{第 19 至 25 节}从 $o(1)$ 的支撑偏差出发建立 $M=O(\eta^2)$ 与 (40)。虚拟行只在 $s$ 与 $\eta$ 同阶或更大时纳入投影平均。较小时用 (33) 单独计算。
+\ph{第 26 至 32 节}先用守恒得到偏差尺度上的行数，再用重分配证明 (48)，最后才以 $k$ 为目标行数取指定零格子。$d=0$ 时所有涉及空缺的项都省去。
+\ph{中心的选择}式 (48) 始终以 $p$ 为中心。当 $s=O(b)$ 时，它也给出支撑上 $|g_{ui}-1|\le |g_{ui}-p|+s=O(b)$。当 $s/b\to\infty$ 时，直接以 $1$ 为中心会丢失所需精度，故在 (38) 中保留 $s(t-1)$。
+\src{证明状态。本文为独立审读稿。所有渐近结论以全局极小为前提。没有给出显式 $K$，也没有证明任意非简单矩阵都能用固定数量的行实现下降。}
+\end{document}

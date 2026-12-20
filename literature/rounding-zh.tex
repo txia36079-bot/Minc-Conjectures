@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fontspec,xcolor,eso-pic}
+\definecolor{navy}{HTML}{102D44}
+\definecolor{ink}{HTML}{192F3E}
+\definecolor{green}{HTML}{006964}
+\definecolor{fade}{HTML}{EAF5F3}
+\definecolor{grey}{HTML}{485E6F}
+\definecolor{link}{HTML}{135F90}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .3pt
+\usepackage[unicode,colorlinks,urlcolor=link,linkcolor=link,pdftitle={整数正则矩阵的积和式极小化：k 大于 n 时的文献与推论}]{hyperref}
+\pagestyle{empty}
+\AddToShipoutPictureFG{\AtPageUpperLeft{%
+\put(63,-39){\sffamily\bfseries\fontsize{9.2}{12}\selectfont\color{green}积和式\quad\textcolor{grey}{/\quad 文献核查与数学札记}}%
+\put(532,-39){\makebox(0,0)[r]{\sffamily\fontsize{9.2}{12}\selectfont\color{grey}2026 年 12 月 19 日}}%
+\put(63,-810){\sffamily\fontsize{8.6}{11}\selectfont\color{grey}蓝色文字链接到原文或书目记录\quad\textcolor{green}{/}\quad 第 3–4 页为条件推导}%
+\put(532,-810){\makebox(0,0)[r]{\sffamily\bfseries\fontsize{9}{12}\selectfont\color{navy}\thepage\quad/\quad 4}}}}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{20pt}
+\DeclareMathOperator{\per}{per}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pgt}[2]{{\sffamily\bfseries\fontsize{18.6}{25}\selectfont\color{green}#1\quad\textcolor{navy}{#2}\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\fontsize{13.2}{18}\selectfont\color{green}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{fade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\dvs}[2]{\href{https://github.com/1337isnot1337/solved-conjectures/blob/4b94981f4cbdd3033b4d039927860c0d6c0547a5/research/minc/#1.md}{#2}}
+\newcommand{\startbody}{\fontsize{11.65}{18.55}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}}
+\begin{document}
+\color{ink}\startbody
+\pgt{01}{行列和大于阶数时的取整问题}
+设 \(\mathcal A_{n,k}\) 为所有行和、列和均为 \(k\) 的 \(n\) 阶非负整数矩阵。写 \(k=an+r\)，\(0\le r<n\)。若每格均为 \(\lfloor k/n\rfloor\) 或 \(\lceil k/n\rceil\)，称矩阵均衡。下文的 \(J\) 是全一阵。
+
+\callout{在查到的公开资料中，尚未见有人明确提出“对每个 \(k>n\)，至少有一个均衡的积和式极小矩阵”，也未见大 \(k\) 时对所有 \(n<k\) 一致的取整定理。整数极小值本身早已有文献。最接近的公开证明思路见第 3–4 页。}
+\sub{整数优化问题与 Minc 第 24 猜想}
+\href{https://ir.cwi.nl/pub/9907/9907D.pdf}{Schrijver 与 Valiant（1980），第 425–426 页} 在式 (1) 定义
+\(\lambda_k(n)=\min_{A\in\mathcal A_{n,k}}\per A\)，并未限制 \(k\le n\)。其猜想涉及固定 \(k\) 的 \(\lim_{n\to\infty}\lambda_k(n)^{1/n}\)。
+\href{https://homepages.cwi.nl/~lex/files/countpms2.pdf}{Schrijver（1998），式 (5)–(6)} 用 \(p(k,n)\) 重述问题并解决了这一指数率猜想。两文均未给出一般极小矩阵的格值分类。
+
+\href{https://doi.org/10.1080/03081088308817488}{Minc（1983）} 的第 24 猜想见 \href{https://users.monash.edu.au/~iwanless/papers/permsurveyLAA.pdf\#page=15}{Cheon 与 Wanless（2005），第 328 页式 (22)} 及 \href{https://users.monash.edu.au/~iwanless/papers/Schrijminper.journalvers.pdf}{Wanless（2006），第 743 页}。它要求整数类与零一类的最小值相同，即存在零一极小者。零一类只在 \(k\le n\) 时非空。Wanless 证明的是指数率结论，没有给出逐阶相等。
+\sub{近期公开材料的范围}
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/139\#issuecomment-7059591467}{Cinna Davis 仓库的公开笔记（2026 年 11 月 21 日）} 声称，对固定的 \(\varepsilon>0\)，当 \(n\) 足够大且 \(\varepsilon n\le k\le n\)，每个极小者都是零一矩阵。其\href{https://github.com/1337isnot1337/solved-conjectures/blob/4b94981f4cbdd3033b4d039927860c0d6c0547a5/research/minc/combinatorial/minc_integrality_audit.md}{问题核对笔记}明确提到 \(k>n\) 时零一类为空，没有提出相邻整数取整版。
+
+\href{https://hexagonmath.org/2612.02252v1}{Mani 与 Mittal} 处理 \(k=n-1\)。\href{https://github.com/txia36079-bot/Minc-Conjectures/blob/main/paper/main.tex}{Tian Xia 的原稿，定理 1.1} 处理 \(n\ge k\) 且 \(k\) 足够大，并给出 \(o(k)\) 行的严格下降。把这一局部结论推广到 \(k>n\)，需要从任意不均衡矩阵出发。
+若 \(k/n\to\infty\)，则 \(n=o(k)\)，只要有全局取整定理，直接换成极小者也只需改 \(o(k)\) 行。局部下降更有内容的范围是 \(k/n\) 有界，例如 \(n<k<2n\)，此时须在只改动极少部分行的前提下改进任意不均衡阵。
+\sub{建议的英文定位}
+{\fontsize{11.5}{17.5}\selectfont\fontspec{Latin Modern Roman}Schrijver and Valiant (1980) defined the minimum over integer matrices for arbitrary order and line sum. Minc's Conjecture 24 asks for a binary minimizer in the range \(k\le n\). For \(k>n\), we ask whether the minimum is attained by a matrix with all entries in \(\{\lfloor k/n\rfloor,\lceil k/n\rceil\}\). We are unaware of an earlier explicit formulation of this rounding question. A related public research note by Davis treats the range \(\varepsilon n\le k\le n\) for large \(n\).\par}
+\par\vfill
+{\fontsize{9.65}{14.8}\selectfont\color{grey}核查范围包括 zbMATH、Crossref、Semantic Scholar 引文、DataCite、arXiv、Hexagon 和公开研究仓库，检索了整数定行列和、正则二分多重图、完美匹配与公共横截系等表述。未取得 Minc 1983 全文，原猜想依上述两处转述及\href{https://yair-lavi.com/mincs-list/conjecture-24/}{题录页}核对。未检出不构成首创性证明。\par}
+\newpage
+\pgt{02}{哪些情形可以直接从旧结果得到？}
+\sub{整除与固定阶数}
+若 \(n\mid k\)，由 van der Waerden 定理及其等号条件，唯一极小者为 \((k/n)J\)。见 \href{https://doi.org/10.1016/0001-8708(81)90044-X}{Egorychev} 和 \href{https://doi.org/10.1007/BF01163285}{Falikman}。以下固定阶数结论是本札记的直接推导。
+
+固定 \(n\ge2\)，令 \(P=J/n\)，\(d_n=n!/n^n\)，\(X=A/k-P\)。按列展开并用 \(X\) 的行和、列和均为零，可得
+\[
+ \frac{\per(P+X)}{d_n}
+ =1+\frac{n}{2(n-1)}\|X\|_{\F}^{2}+O_n(\|X\|_{\F}^{3}).
+\]
+一阶项为零，二阶项来自所有二阶子积和式之和 \(\|X\|_{\F}^{2}/2\)。均衡参照阵可取 \(aJ\) 加上 \(r\) 个不同循环移位置换阵之和，故其偏差范数为 \(O_n(k^{-1})\)。由紧性与唯一等号，极小者满足 \(X\to0\)，再由上式得到 \(\|X\|_{\F}=O_n(k^{-1})\)。
+
+对任意可行阵有恒等式
+\[
+ k^2\|X\|_{\F}^{2}=r(n-r)+\sum_{ij}(A_{ij}-a)(A_{ij}-a-1).
+\]
+和式各项非负且为偶数，不均衡时至少贡献 2。因此二次项的差压过 \(O_n(k^{-3})\) 的余项，得到 \(k\ge K(n)\) 时每个极小者都均衡。这里的推导没有给出统一阈值。
+\sub{不能去掉强版本中的大度数条件}
+取 \(n=3,k=4\)。均衡阵 \(J+I\) 与不均衡阵 \(2(J-I)\) 的积和式都是 16。下界为 \(4^3 d_3=128/9>14\)。各行和为偶数，故模 2 时全一向量在核中，行列式为零，且积和式与行列式模 2 相同，故 16 确为最小值。此例仍有均衡极小者。
+\sub{候选稿第 17 节中的两处已有依据}
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v5i1r11/pdf/\#page=5}{McKay 与 Wanless（1998），定理 5} 已分类 \(k=n-2\) 的零一极小者。对于 \(n\ge2,\ k=an+2\) 且逐格 \(A\ge aJ\)，写 \(A=aJ+C\)，以 \(Z_j(C)\) 表示重边分别计数的 \(j\) 匹配数。则
+\[
+ \per(aJ+C)=\sum_{j=0}^n a^{n-j}(n-j)!\,Z_j(C).
+\]
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r110/pdf/\#page=6}{Friedland、Krop 与 Markström（2008），式 (2.11) 及定理 2.2} 给出圈合并恒等式与逐系数极小性，故 \(a\ge1\) 时此受限类由单圈 \(C_{2n}\) 唯一取到最小值（允许行列置换）。要处理整个整数类，仍须排除含有低于 \(a\) 的格子的极小者。
+
+
+对 \(n\ge 3\)，同一恒等式还能处理 \(k=an-2,\ a\ge2\) 的受限类 \(A\le aJ\)。写 \(A=aJ-C\)，合并长 \(2b,2c\) 的两圈（\(b\le c\)），合并前减合并后等于 \(\per(aJ_m-D)\)，其中 \(m=n-2b\)，\(D\) 保留其余圈并加入长 \(2(c-b)\) 的圈。若 \(b=c\) 则略去新圈并将结果乘 2。若 \(m\ge2\)，余阵非负且行列和为 \(am-2>0\)，故差为正。空阵的积和式为 1。\(m=1\) 时差为 \(a-2\)，故 \(a=2\) 且 \(n\) 为奇数时还有两圈长 \(n-1,n+1\) 的并列情形。此处为推导，未在原文中见到这一表述。
+\newpage
+\fontsize{11.95}{19.5}\selectfont
+\pgt{03}{已有方法离全局取整还有多远？}
+\callout{以下两页是本次核查得到的条件推导，依赖公开研究笔记的分析估计，未逐项独立验证这些估计。下文的 \(k>n\) 取整推论不见于所引原文。}
+\sub{比较阵与一个统一的范数界}
+设 \(n\to\infty,\ k>n\)，\(B=A/k=P+X\)，\(F(X)=\per(B)/d_n\)，\(u=r(n-r)/k^2\)。取 \(r\) 个循环移位构造均衡比较阵，使非平凡傅里叶系数均为 \(O(\sqrt{n\log n})\)。这是从 \(n\) 个移位中均匀无放回抽取 \(r\) 个，对各频率的实部、虚部分别用 Hoeffding 界及并集界的直接推论。于是其中心化矩阵 \(X_0\) 满足
+\[
+ \|X_0\|_{\F}^2=u\le\max_{0\le t\le1}\frac{t(1-t)}{(1+t)^2}=\tfrac18,\qquad
+ \|X_0\|_{\op}=O(\sqrt{n\log n}/k)=o(1).
+\]
+由 Davis 仓库的\dvs{real-radius/hilbert_schmidt_limit}{行列式近似，式 (1)}，有 \(\log F(X_0)=u/2+o(1)\)。因此全局极小者满足 \(\log F(X)\le u/2+o(1)\)。以下只需这条上界。
+
+这里用到的近似是，对零行列和矩阵 \(Y\)，若 \(\|Y\|_{\F}\) 有界、\(\|Y\|_{\op}\le\rho<1\)，且各行、列的二范数均一致趋零，则
+\[
+ F(Y)=\det(I-Y^\top Y)^{-1/2}+o(1).
+\]
+当 \(\|Y\|_{\op}=o(1)\) 时，取对数后即为 \(\|Y\|_{\F}^2/2+o(1)\)。
+
+取 \(s=\lfloor n/3\rfloor\) 个中心化平方和最大的列。\href{https://yair-lavi.com/publications/zero-diagonal-permanent-minimum/paper.pdf}{Lavi 的引理 2.1} 给出所选列上 \(\per B\ge d_{n-s}\prod(1-B_{ij})^{1-B_{ij}}\)。以 \(1/n\) 为中心展开 \((1-t)\log(1-t)\)，二阶导数至少为 1，故
+\[
+ \log F(X)\ge\log\frac{d_{n-s}}{d_n}+s(n-1)\log(1-1/n)
+                 +\frac{s}{2n}\|X\|_{\F}^2 .
+\]
+用 Stirling 公式得 \(\limsup\|X\|_{\F}^2\le3(1/8-\log(2/3)-1/3)<0.60\)。特别地，算子范数一致小于 1。
+\sub{排除单个宏观格子}
+若 \(\max B_{ij}\ge\delta>0\)，沿用\dvs{combinatorial/positive_density_integrality}{正密度笔记中分离集中部分的论证}。分别按行、列的二范数降序排列，取子列与缓慢增长的 \(h=o(n)\)。将前 \(h\) 行列以外的行、列分别平均得到 \(P+H\)，反过来平均前 \(h\) 行、列得到 \(P+D\)。该笔记的分解及式 (1) 给出
+\[
+ F(X)=F(H)F(D)+o(1),\qquad \max_{ij}(P+D)_{ij}=o(1).
+\]
+此处的分解只用到范数控制。具体地，沿子列取逐格极限，每个固定行和列都在 \(\ell_2\) 中收敛，因为排序后第 \(t\) 行、列的范数为 \(O(t^{-1/2})\)，且每行每列的质量均为 1。由极限矩阵的格值平方可和，能选 \(h\) 使两块交叉长条的平方和趋于零。两部分的积和式渐近相乘用的是该笔记的解析估计。
+
+两次平均都是正交投影，保留了上述算子范数界。左上角的大格子保留在 \(P+H\) 中。对它所在的一列再用 Lavi 的引理，得 \(\log F(H)\ge\delta^2/2-o(1)\)。
+\newpage
+\fontsize{11.9}{20}\selectfont
+\pgt{04}{整数下界与最后一次交换}
+\sub{将零一约束改为相邻整数约束}
+令 \(W\) 为未被 \(P+D\) 的平均操作改变的右下角方块。在每个格子上用 \(x^2\ge (2a+1)x-a(a+1)\)（\(x\) 为整数），并用 \(\sum_W A_{ij}\ge (n-2h)k\)，得
+\[
+ \begin{aligned}\|D\|_{\F}^2&\ \ge\sum_W (A_{ij}/k-1/n)^2\\
+ &\ \ge\ \frac{(2a+1)(n-2h)}{k}
+ -\frac{a(a+1)(n-h)^2}{k^2}-2+\frac{(n-h)^2}{n^2}
+ =u-O(h/n).\end{aligned}
+\]
+误差对 \(a\) 一致。由\dvs{real-radius/hilbert_schmidt_limit}{行列式近似}，\(\log F(D)\ge\|D\|_{\F}^2/2-o(1)\)，与上页结合即矛盾。故 \(m=\max B_{ij}=o(1)\)。对 \(X\) 再用同一近似和第 2 页整数恒等式，
+\[
+ \log F(X)\ge\tfrac12\|X\|_{\F}^2+\tfrac14\|X\|_{\op}^4-o(1)
+ \ge u/2+\tfrac14\|X\|_{\op}^4-o(1),
+\]
+故 \(\|X\|_{\op}=o(1)\)。这里第一步用了 \(-\log(1-t)\ge t+t^2/2\)，其中 \(t\) 取 \(X\) 的奇异值的平方。
+\sub{用同列最大差取代零格}
+若 \(A\) 不均衡，取同列最大差 \(\Delta=B_{ij}-B_{pj}\ge 2/k\)。由行和相等，可取 \(q\) 使 \(b=B_{pq}-B_{iq}\ge1/k\)。令 \(L=E_{ij}+E_{pq}-E_{pj}-E_{iq}\)，则 \(A-L\) 可行。从 \(B\) 去掉这两行、两列得 \(M\)，余下坐标上置 \(v_t=B_{tq}-B_{tj}\)，\(w_s=B_{ps}-B_{is}\)。按两行展开得
+\[
+ \frac{\per(B-L/k)-\per B}{\per M/k}
+ =-\Delta-b+2/k-v^\top Cw,\qquad C_{ts}=\frac{\per M(t\mid s)}{\per M}.
+\]
+因每列均值为 \(1/n\)，所有格距均值至多 \(\Delta\)。于是 \(v,w\) 的一范数至多 2，无穷范数至多 \(2\Delta\)，二范数为 \(O(\sqrt\Delta)\)，坐标和为 \(O(\Delta)\)。
+
+用\dvs{combinatorial/diffuse_integrality}{余子式估计一节}及其依赖的\dvs{real-radius/small_operator_perturbations}{小算子范数扰动公式}。具体需要以下结论。存在正对角阵 \(S,T\)，使 \(SMT\) 双随机，其两个缩放向量距全一向量为 \(O(\sqrt m)\)（二范数）。于是 \(\per M>0\)。用 \(\widetilde C\) 表示 \(SMT\) 的余子式比矩阵，则
+\[
+ C=S\widetilde C T,\qquad
+ \widetilde C=\gamma\mathbf1\mathbf1^\top+f\mathbf1^\top+\mathbf1 g^\top+E,\qquad
+ |\gamma|=O(1),\quad \|f\|_2+\|g\|_2+\|E\|_{\op}=o(1).
+\]
+\(Sv,Tw\) 的二范数仍是 \(O(\sqrt\Delta)\)，坐标和由柯西不等式为 \(O(\Delta+\sqrt{m\Delta})=o(\sqrt\Delta)\)。逐项相乘，得 \(v^\top Cw=(Sv)^\top\widetilde C (Tw)=o(\Delta)\)。因 \(\Delta+b-2/k\ge\Delta/2\)，交换严格下降。
+
+\callout{结合固定阶数论证，这条路线有望得到大 \(k\) 时的一致全局取整。其起点是与均衡比较阵的值比较。候选稿要求任意不均衡矩阵都能改动 \(o(k)\) 行而下降，这个更强的结论仍需独立论证。}
+\end{document}

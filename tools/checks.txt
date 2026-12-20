@@ -1,0 +1,228 @@
+--- c24/quantitative/spot_checks.py ---
+p12 0.01 5 0.447897 0.252869
+p12 0.01 10 0.355649 0.22757
+p12 0.01 15 0.150951 0.127898
+p12 0.01 25 0.03355 0.032215
+p12 0.00195 5 0.0112 0.011031
+p12 0.00195 10 0.00972 0.009584
+p12 0.00195 15 0.009684 0.009549
+p20 max ratio, q, y, V0, l 0.78482115496052416012261310531004496591284908932839751657943879360 0.17387698955519259175323741029003733774456603384006724732986479393 0.93 5.7799482414030965055177492791391217568886482981577925528448946758 0.51327421781498817356533131620696314014511787493318624527502728562
+p20 min q 0.17245025706224308723494837951730144132830796838081665729864327523
+p8 0.337 0.84606327673294069809734588989680913084676572069495592650974354061
+p8 0.409 0.88134606210290804423102222598350221345744324684968019281385475361
+p8 0.465 0.92111380111444184305498394368080195646214178608860936695568043470
+p8 0.630 0.58267866132580144607493449649903446407362734208440997445298749738
+p8 0.750 0.18728842163040581471521209189812747904634578558232315866520611977
+p28 34.9085897165907461712520548950
+p28 386.494925147166710278113239750
+p5 50 0.93769802442082686441685406303695159122288374474654361572539646221 1.1058248289152072276721983921349761704683719781537823305488435418 1.1792973858489513107584316798345145408714516749025735952492345556
+p5 128 0.97338936269860084548158289413267880023210539867194688745745387453 1.0505385400293805648967478300979890249449838410648581497694491215 1.0792582909647720295670848863566631807042094979031617167315953502
+p5 1000 0.99466012020361802064356322968981271336905870618664150492500795836 1.0080917987823924263645584085471226811301087281317123052655818626 1.0135037871791067599094990700400178466085453961618285660516226900
+p5 10000 0.99947056838646354242942701782720205548134274801483827687227275171 1.0008386652597314789042423599268402554355715263261416785114606512 1.0013688215706807454901025648624178972143667514799814290616614318
+
+--- c24/cubic/check.py ---
+U a + 2*b + 2*c 2*a + b + c + u a - b - c + u
+V a + 2*b + 2*c a + 2*b + c + v -c + v
+W a + 2*b + 2*c a + b + 2*c + w -b + w
+identities ok
+
+--- c5/comparison/check.py ---
+Fano switches: 84 permanent: 24 defect E: 8
+Equation (24): 380 Equation (25): 60 Equation (31) polynomial checks: 8 fourth coefficient differences: 4
+
+--- c5/direct/check.py ---
+Fano switches: 84 permanent: 24 defect E: 8
+Equation (24): 760 Equation (25): 120
+Equation (28), trace, convolution and resolvent identities: 32 sets
+Depth 48 minimum exponent of e in remaining normalized weights: 16
+Completed q=1 paths (before splitting coefficients): [('m-1',), ('beta', 'close'), ('E', 'close', 'pair', 'close')]
+ n   k   lambda   E   per(H)   per(switched)   actual / leading term in (41)
+7 3 1 8 24 24 0.000000
+7 4 2 8 144 144 0.000000
+11 5 2 16 12105 12157 0.669773
+11 6 3 16 75510 75734 0.959721
+13 4 1 16 3852 3908 0.923727
+13 9 6 16 64803969 64839709 0.904364
+19 9 4 32 142408674153 142582570681 1.000851
+19 10 5 32 952709388762 953455297370 0.978285
+21 5 1 24 18534400 18755584 1.235735
+21 16 12 24 197180520014200832 197197350515624192 0.932273
+
+--- c5/explicit/check_bounds.py ---
+Local estimates, weighted cuts
+cut 1                         50.10849638  <  50.2
+cut 2                         0.08292959186  <  0.083
+cut 3                         0.1272349772  <  0.128
+older cut at 10^24            6.572447406  <  6.58
+Column system, truncations
+resolvent l1                  345363.6497  <  400000
+F row                         0.2317296523  <  0.24
+Z row                         0.03903629884  <  0.24
+F row                         0.0331405645  <  0.24
+Z row                         0.001164006732  <  0.24
+first excess-one factor       0.1299398366  <  0.131
+fine excess-one factor        9.127600806e-11  <  0.001
+Graph weights and comparison
+sum d >= 2                    1.587200076e+20  <  1.6e+20
+sum d >= 2                    158720000  <  160000000
+sum d >= 5                    3.088610646e+16  <  4e+16
+long, d = 2                    < .0024
+long, d = 3                    < .0001
+long, d = 4                    < .0031
+short, nonterminal            0.002486415049  <  0.0026
+short, terminal               5.246218655e-05  <  5.3e-05
+noncycles / delta             0.009139677235  <  0.01
+All listed scalar inequalities passed.
+
+--- c5/explicit/check_examples.py ---
+Fano switches: 84 permanent: 24 defect E: 8
+Column expansion (23) with F added back: 380 Equation (24): 60 Section 18 polynomial checks: 8 fourth coefficient differences: 4
+Extra mixed column (5): 150 energy identities: 8, mixed identities: 50
+
+--- c6/adjacent/identities.py ---
+exact checks: 199
+
+--- c6/extension/check_dense.py ---
+3 mean, worst prefix < or = -135704 -273437 in millionths
+4 mean, worst prefix < or = -63738 -256057 in millionths
+5 mean, worst prefix < or = -14422 -268742 in millionths
+6 mean, worst prefix < or = -5297 -169519 in millionths
+7 mean, worst prefix < or = -12719 -349956 in millionths
+8 mean, worst prefix < or = -24208 -385982 in millionths
+9 mean, worst prefix < or = -35353 -415075 in millionths
+r=10..59 checked.
+Tabulated comparisons checked.
+
+--- c6/extension/check_examples.py ---
+Cyclic transfer counts checked for n=4..14.
+Row and column bounds checked at five rational points on a 12 by 12 example.
+Swap formula counts in (22) and (23): [132, 8]
+Order 7: ((changed rows, permanent), frequency) [((0, 144), 1), ((3, 144), 14), ((4, 148), 21), ((5, 144), 42), ((6, 144), 7), ((6, 148), 35), ((7, 144), 24)]
+
+--- c6/pooling/check.py ---
+pool (0, 1, 2, 3, 4, 5, 6) count 144 mean per 1310/9
+pool (0, 1, 2, 3, 5) count 10 mean per 726/5
+pool (1, 2, 4, 5, 6) count 16 mean per 146
+signed swaps of exclusive columns 84
+weighted cycle identity n 3 edges 6 Z 648
+weighted cycle identity n 4 edges 12 Z 58296
+weighted cycle identity n 5 edges 20 Z 746056
+weighted cycle identity n 6 edges 18 Z 1637370
+k 2 n 6400000 positive margins [left, right, (22), §10a, (28) with W=1] 2.573872E+4, 3.007114E+4, 7.534118E+5, 7.476459E+3, 7.537721E+5
+k 3 n 72900000 positive margins [left, right, (22), §10a, (28) with W=1] 2.107817E+5, 2.383273E+5, 3.797563E+6, 4.065496E+4, 3.799212E+6
+k 5 n 1562500000 positive margins [left, right, (22), §10a, (28) with W=1] 2.668795E+6, 2.960773E+6, 2.973024E+7, 3.343386E+5, 2.973992E+7
+k 10 n 100000000000 positive margins [left, right, (22), §10a, (28) with W=1] 8.131428E+7, 8.921233E+7, 4.856170E+8, 5.656797E+6, 4.857157E+8
+k 100 n 100000000000000000 positive margins [left, right, (22), §10a, (28) with W=1] 7.577075E+12, 8.244347E+12, 4.983333E+12, 6.042380E+10, 4.983582E+12
+k 1000 n 100000000000000000000000 positive margins [left, right, (22), §10a, (28) with W=1] 7.513114E+17, 8.168542E+17, 4.998203E+16, 6.103307E+14, 4.998336E+16
+
+--- c6/pooling/check_identities.py ---
+exact checks: 199
+
+--- c6/pooling/assignment.py ---
+n 7 k 3 flip 0 per 24 -> 144 ratio 6561/8192 linear -3 q (0, 1, 2, 3, 4, 5, 6)
+n 7 k 3 flip 1 per 24 -> 144 ratio 6561/8192 linear -122/35 q (0, 3, 5, 2, 4, 1, 6)
+n 9 k 3 flip 0 per 45 -> 448 ratio 15309/20480 linear -1123/214 q (5, 6, 7, 8, 0, 1, 2, 3, 4)
+n 9 k 3 flip 1 per 47 -> 456 ratio 1121931/1540096 linear -235456/43493 q (7, 5, 0, 8, 2, 1, 3, 6, 4)
+n 12 k 4 flip 0 per 2436 -> 25808 ratio 108246597632/148681640625 linear -974/195 q (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1)
+n 12 k 4 flip 1 per 2496 -> 25848 ratio 2258632704/3173828125 linear -308040338/60488415 q (0, 2, 1, 5, 6, 7, 8, 9, 10, 11, 3, 4)
+n 16 k 4 flip 0 per 19970 -> 500673 ratio 1075187080495104/1523590087890625 linear -40010105/6844999 q (9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8)
+n 16 k 4 flip 1 per 20296 -> 504365 ratio 54155779506176/77423095703125 linear -27037895878339/4511739336272 q (11, 14, 0, 12, 1, 13, 15, 2, 5, 6, 4, 3, 9, 10, 7, 8)
+
+--- c6/pooling/filling.py ---
+A 0011100/0110010/0001101/1000110/0100011/1010001/1101000
+l 0 m_l 1 holes 1 to 1 min t 1/3 min t / mean t 1
+l 1 m_l 21 holes 6/7 to 6/7 min t 2/7 min t / mean t 1
+l 2 m_l 168 holes 5/7 to 5/7 min t 5/21 min t / mean t 1
+l 3 m_l 644 holes 4/7 to 4/7 min t 4/21 min t / mean t 1
+l 4 m_l 1220 holes 261/610 to 131/305 min t 304/2135 min t / mean t 304/305
+l 5 m_l 1060 holes 15/53 to 77/265 min t 74/795 min t / mean t 259/265
+l 6 m_l 344 holes 6/43 to 13/86 min t 37/903 min t / mean t 37/43
+
+--- c6/extension/check_integral.py ---
+Checking forbidden degree 3
+Checking forbidden degree 4
+Checking forbidden degree 5
+Checking forbidden degree 6
+Checking forbidden degree 7
+Checking forbidden degree 8
+n=12 r=4 k=8  lower >= 1203968/10^6, upper <= 1183269/10^6
+n=13 r=4 k=9  lower >= 1219386/10^6, upper <= 1162680/10^6
+n=14 r=4 k=10  lower >= 1207368/10^6, upper <= 1146551/10^6
+n=15 r=4 k=11  lower >= 1190847/10^6, upper <= 1133436/10^6
+n=16 r=5 k=11  lower >= 1220738/10^6, upper <= 1185904/10^6
+n=17 r=5 k=12  lower >= 1213553/10^6, upper <= 1169546/10^6
+n=18 r=5 k=13  lower >= 1200992/10^6, upper <= 1156024/10^6
+n=19 r=5 k=14  lower >= 1187824/10^6, upper <= 1144589/10^6
+n=19 r=6 k=13  lower >= 1220210/10^6, upper <= 1204002/10^6
+n=20 r=6 k=14  lower >= 1216685/10^6, upper <= 1187630/10^6
+n=21 r=6 k=15  lower >= 1207432/10^6, upper <= 1174002/10^6
+n=22 r=6 k=16  lower >= 1196640/10^6, upper <= 1162375/10^6
+n=23 r=6 k=17  lower >= 1185853/10^6, upper <= 1152287/10^6
+n=23 r=7 k=16  lower >= 1218163/10^6, upper <= 1202410/10^6
+n=24 r=7 k=17  lower >= 1211619/10^6, upper <= 1188779/10^6
+n=25 r=7 k=18  lower >= 1202958/10^6, upper <= 1177106/10^6
+n=26 r=7 k=19  lower >= 1193667/10^6, upper <= 1166923/10^6
+n=27 r=7 k=20  lower >= 1184517/10^6, upper <= 1157922/10^6
+n=26 r=8 k=18  lower >= 1218847/10^6, upper <= 1214836/10^6
+n=27 r=8 k=19  lower >= 1214552/10^6, upper <= 1201234/10^6
+n=28 r=8 k=20  lower >= 1207635/10^6, upper <= 1189577/10^6
+n=29 r=8 k=21  lower >= 1199704/10^6, upper <= 1179382/10^6
+n=30 r=8 k=22  lower >= 1191541/10^6, upper <= 1170337/10^6
+n=31 r=8 k=23  lower >= 1183552/10^6, upper <= 1162224/10^6
+
+--- partial-matchings/numerical.py ---
+Passed 36 rational arithmetic tests including (5), (10), (29), (32) quotient, (34), (37) both modes and (51)
+
+--- partial-matchings/sparse-tests.py ---
+Passed 38 rational arithmetic tests including (5), (10), (29), (32) quotient, (34), (37) both modes and (51)
+
+--- partial-matchings/check_swap.py ---
+Counter({'id': 959, 'total': 959, 'bound': 205})
+Counter({'total': 977, 'id': 972, 'bound': 223})
+
+--- rounding/small.py ---
+[1, 8, 20, 16, 2]
+[1, 8, 20, 16, 4]
+n k matrices minper nummin balancedmin
+3 3 55 6 1 1
+3 4 120 16 21 6
+3 5 231 29 6 6
+3 6 406 48 1 1
+3 7 666 79 6 6
+3 8 1035 116 6 6
+3 9 1540 162 1 1
+3 10 2211 226 6 6
+3 11 3081 299 6 6
+3 12 4186 384 1 1
+3 13 5565 493 6 6
+3 14 7260 614 6 6
+3 15 9316 750 1 1
+3 16 11781 916 6 6
+4 4 10147 24 1 1
+4 5 40176 65 24 24
+4 6 132724 130 72 72
+4 7 381424 233 24 24
+total: 611924
+
+--- rounding/cycles.py ---
+7 0 1 {(7,)}
+7 1 1 {(7,)}
+7 2 1 {(7,)}
+7 1 -1 {(3, 4)}
+7 2 -1 {(7,), (3, 4)}
+7 3 -1 {(7,)}
+7 7 -1 {(7,)}
+8 0 1 {(8,)}
+8 1 1 {(8,)}
+8 2 1 {(8,)}
+8 1 -1 {(8,), (3, 5)}
+8 2 -1 {(8,)}
+8 3 -1 {(8,)}
+8 7 -1 {(8,)}
+cases checked 39193
+
+--- scope/checks.py ---
+D(P) and the outer-product identity: 12
+(4): 36 ; (7) and (9) each: 756 ; (10): 144
+
+Completed 20 scripts. Finite computations only.

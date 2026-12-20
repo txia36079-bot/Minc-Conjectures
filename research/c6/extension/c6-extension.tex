@@ -1,0 +1,590 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,xcolor,fontspec,eso-pic,booktabs,array}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Minc 第六猜想的补匹配问题},pdfsubject={两组重分配、稠密范围和固定度数}}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .35pt
+\definecolor{navy}{HTML}{102E42}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{grey}{HTML}{4B6170}
+\definecolor{tint}{HTML}{E9F5F2}
+\definecolor{ink}{HTML}{182E3B}
+\pagestyle{empty}
+\AddToShipoutPictureFG{\AtPageUpperLeft{%
+\put(65,-40){\sffamily\bfseries\fontsize{9}{11}\selectfont\color{teal}MINC\quad 06\quad\textcolor{grey}{/ \quad 正则二分图的完美匹配}}%
+\put(530,-40){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{grey}研究笔记 \quad / \quad 供独立审读}}%
+\put(65,-810){\sffamily\fontsize{8.8}{10}\selectfont\color{grey}补匹配与严格下降 \quad / \quad 中文证明稿}%
+\put(530,-810){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{teal}\thepage}}}}
+\newcommand{\hd}[2]{
+\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\fontsize{18}{24}\selectfont\color{navy}\textcolor{teal}{#1}\hspace{.6em}#2\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\bx}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{3pt}
+\renewcommand{\baselinestretch}{1.41}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\prf}{\nobreak\hfill\ensuremath{\square}}
+\newcommand{\comp}{\mathcal{Q}}
+\newcommand{\code}[1]{\texttt{#1}}
+\pdfbookmark[1]{结论与范围}{start}
+{\sffamily\bfseries\color{navy}\fontsize{22}{28}\selectfont Minc 第六猜想的补匹配问题\par}
+{\sffamily\color{teal}\large 两组重分配、稠密范围与固定度数下的严格下降\par}
+\vspace{5pt}
+设 $\Lambda(n,k)$ 是行列和均为 $k$ 的 $n$ 阶零一矩阵的集合。以下 $1\le k<n$，
+$r=n-k$，$J$ 为全一矩阵。令
+\[
+ p(A)=\frac{\per A}{k^n},\qquad m(n,k)=\min_{A\in\Lambda(n,k)}p(A),\qquad
+ \comp(A)=\{Q:Q\text{ 是置换矩阵且 }Q\le J-A\}.
+\]
+由 Hall 定理，$\comp(A)$ 非空。C6 要求 $m(n,k)$ 随 $k$ 递减。本文研究如下更强的严格比较，保留给定极小元的每一条边。
+\bx{对任一满足 $p(A)=m(n,k)$ 的 $A$，能否找到 $Q\in\comp(A)$，使得
+\[
+                    \frac{\per(A+Q)}{(k+1)^n}<\frac{\per A}{k^n}\ ? \tag{E}
+\]
+若能，则 $m(n,k+1)\le p(A+Q)<m(n,k)$。本文给出几个范围的证明，完整问题仍未解决。}
+\sh{结论一 \quad 稠密范围}
+若 $n\ge4r$，即 $k\ge3n/4$，则每个 $A\in\Lambda(n,k)$ 和每个 $Q\in\comp(A)$ 都满足 (E)。证明只用两组系数的配对、余子式展开和一元积分。常数核对只涉及数十个给定的有理数递推，无需枚举矩阵。
+
+\sh{结论二 \quad 稠密端的全阶比较}
+对 $1\le r\le4$，任一极小元都满足 (E) 的存在性结论。因此
+\[
+             m(n,n-r+1)<m(n,n-r)\qquad(n\ge r+1,\ 1\le r\le4).
+\]
+$r=3$ 在 $n\ge12$ 直接用结论一。$r=4$ 在 $12\le n\le15$ 用匹配多项式的有理数证书。十一阶以内的数据取自 Wanless 的两张极值表，另单独处理 $(n,k)=(6,2)$。这里不需要知道十二阶八度极小元的结构。
+
+\sh{结论三 \quad 固定度数}
+$k=1,2$ 时每一阶都能显式选取 $Q$。对每个固定的 $k\ge3$，当 $n$ 充分大时，每个极小元都有符合 (E) 的 $Q$。这里的阈值依赖 $k$。第 9 至 12 节给出证明。第 13 至 15 节进一步给出\textbf{结论四}，在 $n\ge(2k)^{64k(k+1)}$ 时允许 $k$ 变化。
+
+\sh{与两组重分配的关系}
+本文的证明不依赖其他大度数渐近结论。第 1 节将 Tian Xia 在 C24 手稿中的两组行重分配限制到新增标签上。稠密证明进一步把两组取成差分的正负位置，只使用守恒与配对，不调用大度数引理。第 2 至 5 节可单独阅读。第 6 至 8 节给出小阶证书的数学依据。所有计算均附源文件，结论供独立复核。
+
+\newpage
+\hd{1}{保留原图的两组重分配}
+若像 C24 的重分配引理那样，把两组行的全部列标签放在一起重新分派，会同时移动 $A$ 中原有的边。即使每行仍有 $k+1$ 条边，结果也可能含重边。对 (E)，可以移动的只有匹配标签。
+
+\sh{一个精确的平均式}
+给定 $Q\in\comp(A)$，选不交的行组 $U,V$，置 $I=U\cup V$，$D=Q(I)$，$s=|I|$。令 $B$ 由 $A+Q$ 去掉 $I$ 中的匹配边得到。用 $M[S,T]$ 表示保留行 $S$、列 $T$ 的子矩阵，用 $M(S\mid T)$ 表示删去它们后的子矩阵。置 $Z=(J-A)[I,D]$。
+在 $Z$ 的所有完美匹配中均匀取 $R$，将其补零嵌入原矩阵。则
+\[
+ \mathbb E\,\per(B+R)=
+ \sum_{\substack{S\subseteq I,\ T\subseteq D\\ |S|=|T|}}
+ \frac{\per Z[S,T]\,\per Z[I\setminus S,D\setminus T]}{\per Z}
+ \,\per B(S\mid T). \tag{1}
+\]
+这是按选用的新增边展开的结果。事件 $R(S)=T$ 的概率正好是上式的分数，空积和式约定为 $1$。若 $Q$ 已使 $\per(A+Q)$ 最小，则左边至少为该最小值。当 $Z$ 全一时，权重化成 $\binom{s}{|S|}^{-1}$。一般情形不能删去这项支撑限制。
+
+\sh{两个度数的直接构造}
+$k=1$ 时，令新增匹配与原匹配组成一个长偶圈，得 $2/2^n<1$。$k=2$ 时，每个连通分量是偶圈，故极小元恰为一个长圈。经行列置换可写成 $A=I_n+S$，$S$ 为循环移位。$n=3$ 取 $Q=S^2$，$n\ge4$ 取 $Q=S^3$。
+
+为核对后一个构造，逐行扫描，记录当前列及后面两列中被先前行占用的位置。状态编码为三位二进制数，最低位表示当前列。选择尚未占用的位 $0,1,3$ 之一，置位后最低位必须为 $1$，再右移一位。闭合扫描对应周期排列。因 $n>3$，每个排列唯一确定这些状态。状态中 $1$ 的个数恒定，按个数分块得两个单点块和
+\[
+ M_1=\begin{pmatrix}1&0&1\\1&0&0\\0&1&0\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}0&1&0\\1&0&1\\1&0&0\end{pmatrix}.
+\]
+于是 $a_n=\per(A+Q)=2+u_n+v_n$，其中 $u_n=\operatorname{tr}M_1^n$，$v_n=\operatorname{tr}M_2^n$。
+特征多项式给出 $u_n=u_{n-1}+u_{n-3}$，$v_n=v_{n-2}+v_{n-3}$。$v_n$ 从 $n=4$ 起不减（先核对 $2,5,5,7$ 再递推），故 $a_n\le a_{n-1}+a_{n-3}$ 对 $n\ge7$ 成立。由 $a_4,a_5,a_6=9,13,17$ 和 $2/3+(2/3)^3<1$ 得 $a_n<2(3/2)^n$。
+
+\bx{选择有实质作用。$n=9$ 时同一个 $A$ 加 $S^2$ 得 $78$，加 $S^3$ 得 $45$。临界值为 $2(3/2)^9\approx76.89$。前一种失败的选择见 Wanless [1]。}
+\newpage
+\hd{2}{只改变一个删列位置时的比值}
+以下证明结论一。固定一个补匹配，重排各列使 $Q=I_n$。在 $0\le t\le1$ 上令
+\[
+ C=A+tI_n,\quad d=k+t,\quad \rho=n-d=r-t,\quad
+ P=\per C,\quad L(t)=\log(P/d^n).
+\]
+$C$ 的元素介于零和一之间，每行每列的缺额（各元素与 $1$ 的差之和）为 $\rho$。我们的目标是 $L(1)<L(0)$。以下始终假定 $n\ge4r$。
+
+\sh{余子式族}
+固定删除 $s$ 行及 $s-1$ 列，再任选一列 $b$ 删去，所得积和式记为 $M_b$。也考虑行列对调的情形。设 $m=n-s$，$s<n-2r$。每个 $m$ 阶方阵的每行每列和至少为 $m-\rho>m/2$，故由 Hall 定理有正积和式。
+定义 $D_s$ 为下式给出的统一上界，使得任一族满足 $\max_b M_b/\min_b M_b\le1+D_s$。从 $s_0=n-2r-1$ 向下递推，
+\[
+ D_{s_0}=\frac{\rho}{1+2t},\qquad
+ D_s=\min\left\{\frac{\rho}{n-s-2\rho},\
+                 \frac{s+\rho D_{s+1}}{d-s}\right\}\quad(s<s_0). \tag{2}
+\]
+
+\sh{插入一行一列}
+取不同候选列 $\ell,b$，以 $N_a$ 表示把两列都删去、再删一条剩余行 $a$ 后的积和式。按列展开，
+\[
+      M_\ell-M_b=\sum_a(C_{ab}-C_{a\ell})N_a,\qquad
+      M_b=\sum_a C_{a\ell}N_a. \tag{3}
+\]
+固定 $a$。$N_a$ 中每个正权排列 $\pi$ 都可以插入 $a\mapsto\ell$，也可改用 $a\mapsto\pi(v)$、$v\mapsto\ell$，遍历其余各行 $v$。对这个固定的 $a$，由输出中占用 $\ell$ 的行和 $a$ 所占的列，可唯一恢复输入和所选操作。由于被替换的旧边权至多为 $1$，总输出权除以输入权至少为
+\[
+ C_{a\ell}+\sum_{v\ne a} C_{a,\pi(v)}C_{v\ell}
+ \ \ge\ C_{a\ell}+m-1-2(\rho-1+C_{a\ell})\ \ge\ m-2\rho.
+\]
+这里用 $xy\ge1-(1-x)-(1-y)$，两行列缺额都已经扣除了位置 $(a,\ell)$。从而每个 $N_a\le M_b/(m-2\rho)$。式 (3) 正系数之和至多为 $\rho$，给出第一上界。
+
+\sh{再用守恒}
+式 (3) 的有符号系数之和至多为 $s$，因为两列原来的总和相等。先从所有 $N_a$ 中减去其最小值 $N_*$，再用 $N_a-N_*\le D_{s+1}N_*$，得
+\[
+ M_\ell-M_b\le(s+\rho D_{s+1})N_*,\qquad M_b\ge(d-s)N_* .
+\]
+这就证明了 (2)。转置后论证相同。固定 $r$ 时，所需 $D_s$ 随 $t$ 或 $n$ 增大均不增。对 $n$ 的比较从较小阶的 $s_0$ 开始，用第一上界再向下归纳即可。
+\newpage
+\hd{3}{两组配对保留下来的负项}
+记 $G_{ij}=\per C(i\mid j)$，单个下标表示单点集。按第 $i$ 列展开 $P$，并用 $P'=\sum_iG_{ii}$，得到
+\[
+ dP L'=dP'-nP=\sum_{i,j:\, A_{ji}=1}(G_{ii}-G_{ji}). \tag{4}
+\]
+固定右边一对 $i,j$，有 $j\ne i$。置 $h_\ell=\per C(\{i,j\}\mid\{i,\ell\})$，$\ell\ne i$。按两行展开得到
+\[
+ G_{ii}-G_{ji}=\sum_{\ell\ne i} u_\ell h_\ell,\qquad
+ u_\ell=C_{j\ell}-C_{i\ell},\qquad G_{ji}=\sum_{\ell\ne i} C_{i\ell}h_\ell. \tag{5}
+\]
+这里 $u^+=\max(u,0)$。全行差为零，去掉第 $i$ 列恰好去掉 $1-t$，所以 $\sum u_\ell=-(1-t)$。正质量 $p=\sum u_\ell^+$ 至多是 $\rho-(1-t)=r-1$，负质量 $q=p+1-t$。以下取 $t<1$。
+
+\sh{第一组配对}
+把正位置 $\ell$ 与负位置 $b$ 按质量 $u_\ell^+u_b^-/q$ 配对，其中 $x^-=\max(-x,0)$。令 $\bar h_-=\sum_b u_b^-h_b/q$。若每对均有 $h_\ell-h_b\le W h_b$，$W\ge0$，则
+\[
+                   G_{ii}-G_{ji}\le\bigl[(r-1)W-(1-t)\bigr]\bar h_- . \tag{6}
+\]
+关键在于 $-(1-t)$ 未被绝对值估计消耗。$r=1$ 时正质量为零，且 $h_j=\per(J_{n-2}-(1-t)I_{n-2})>0$（$n\ge4$），直接严格下降。设 $r\ge2$。
+
+\sh{第二组配对}
+当 $u_\ell>0>u_b$ 时，有
+\[
+                       C_{i\ell}+C_{j\ell}\le1\le C_{ib}+C_{jb}.
+\]
+在普通列两边都是 $1$。唯一可能的特殊列为 $j$，对应的和为 $t$ 或 $1+t$。令 $N_a=\per C(\{i,j,a\}\mid\{i,\ell,b\})$，$a\notin\{i,j\}$，再按列展开，
+\[
+ h_\ell-h_b=\sum_a v_a N_a,\qquad v_a=C_{ab}-C_{a\ell},\qquad
+ h_b=\sum_a C_{a\ell}N_a. \tag{7}
+\]
+两列在删行前总和相同。因此 $\sum v_a\le0$，$\sum v_a^+\le\rho-2+C_{i\ell}+C_{j\ell}\le r-1-t$，且 $\sum_a C_{a\ell}\ge k-1$。减去 $\min N_a$ 得到第一个可用值
+\[
+                  W_1=\frac{(r-1-t)D_3}{k-1}. \tag{8}
+\]
+若 $r=2$，则 $n\ge8$、$D_3\le2$、$k\ge6$，有 $W_1\le2(1-t)/5$，由 (4) 至 (6) 即得严格下降。以下设 $r\ge3$，此时 $D_2,D_3,D_4$ 均已定义。
+
+\newpage
+\hd{4}{第三次展开与端点积分}
+将 (7) 中 $v_a>0$ 的质量全部配给 $v_c<0$ 的位置，各负位置接受量不超过 $v_c^-$，记配对质量为 $\pi_{ac}$。于是 $h_\ell-h_b\le\sum\pi_{ac}(N_a-N_c)$。令 $D=\{i,\ell,b\}$，$s_a=\sum_{z\in D}C_{az}$。对每对 $a,c$ 再展开一次，记 $T_z=\per C(\{i,j,a,c\}\mid D\cup\{z\})$，则
+\[
+ N_a-N_c=\sum_{z\notin D}(C_{cz}-C_{az})T_z,\qquad
+ N_c=\sum_{z\notin D} C_{az}T_z.
+\]
+因 $C_{ab}>C_{a\ell}$，得 $s_a\le2+t$，正系数之和至多 $\rho-3+s_a\le r-1$。系数总和为 $s_a-s_c$。逐个检查 $a,c$ 是否等于 $\ell$ 可得
+\[
+ s_a-s_c\le 1+\delta_{ac},\qquad
+ \delta_{ac}=t\,\one_{a=\ell}+(1-t)\one_{c=\ell},\qquad
+ \sum\pi_{ac}\delta_{ac}\le t(1-t).
+\]
+确实，$C_{ab}+C_{a\ell}\le1+t\one_{a=\ell}$，$C_{cb}+C_{c\ell}\ge1-(1-t)\one_{c=\ell}$。索引 $\ell$ 只能在一侧出现，相应质量至多 $1-t$ 或 $t$。由 (2) 和 $d-s_a\ge k-2$，
+\[
+ N_a-N_c\le[1+\delta_{ac}+(r-1)D_4]\min_z T_z,\qquad
+ \min_zT_z\le\frac{N_c}{k-2}\le\frac{(1+D_3)h_b}{(k-2)(k-1)}.
+\]
+最后一个因子 $1+D_3$ 用于把特定的 $N_c$ 与加权平均比较。求和可在 (6) 中使用 $W=\min(W_1,W_2)$，其中
+\[
+ W_2=\frac{(1+D_3)\{(r-1-t)[1+(r-1)D_4]+t(1-t)\}}{(k-2)(k-1)}. \tag{9}
+\]
+
+\sh{从逐对比较到对数导数}
+记 $Z=(r-1)W$，$B=1+D_2$，$u=Z-1+t$，$g=\max(u/B,Bu)$。由 (5)，$G_{ji}/k$ 与 $\bar h_-$ 均为同一族的加权平均。故 (6) 右边不超过 $gG_{ji}/k$。又 $\sum_{A_{ji}=1}G_{ji}=nP-tP'=P(nk/d-tL')$。代入 (4)，整理后得
+\[
+             L'\le\frac{ng}{d^2(1+tg/(dk))}\le\frac{ng}{d^2}. \tag{10}
+\]
+$g\ge-1$ 保证分母为正，第二个不等式对两种符号都成立。
+
+\bx{只要找到 $g$ 的上界 $G(t)$，使 $\int_0^xG(t)\,\dd t$ 对所有 $0<x\le1$ 都严格为负，分部积分并利用 $d^{-2}$ 递减，即得 $L(1)<L(0)$。允许靠近 $1$ 时导数为正。}
+\newpage
+\hd{5}{常数核对及全阶的两条推论}
+固定 $r\ge3$。$Z,B$ 随 $n,t$ 增大均不增。对 (9) 只须注意花括号等于
+$(r-1)[1+(r-1)D_4]-t(r-1)D_4-t^2$，其 $D_4$ 系数非负。对固定 $u$，$\max(u/B,Bu)$ 随 $B\ge1$ 增大而不减。故统一上界可在 $n=4r$ 计算。
+
+\sh{常数上界}
+先取 $n=4r,t=0$ 得 $Z_0,B_0$，将 $g$ 中的 $Z,B$ 换为这两个常数。若
+\[
+                                Z_0(1+B_0)<1, \tag{11}
+\]
+则此上界先负后正，积分为 $\{B_0 Z_0^2-(1-Z_0)^2/B_0\}/2<0$，满足 (10) 后的条件。
+
+当 $r\ge60$，设 $a=\lfloor r/2\rfloor$。有 $D_a\le2/3$。对 $s<a$ 用 $rD_s\le(2/5)(s+rD_{s+1})$ 迭代得
+\[
+ rD_s\le\frac{2s}3+\frac49+\left(\frac25\right)^{a-s}\frac{2r}3.
+\]
+末项可用 $a=30,r=61$ 上界，因为每当 $a$ 增一时，该项在一对相邻整数上的最大值递减。于是 $rD_2<2,\ rD_3<5/2,\ rD_4<16/5$。以 (9) 代入，
+\[
+ Z_0(1+B_0)\le(1+5/(2r))\frac{4.2}{9}(2+2/r)<1.
+\]
+对 $10\le r\le59$，从 $D_{2r-1}=r$ 开始用 (2) 递推，(11) 左边均小于 $999/1000$。
+
+\sh{分段上界}
+当 $3\le r\le9$，对 $i=0,\dots,31$ 在 $n=4r,t=i/32$ 计算 $Z_i,B_i$。令 $u_i=Z_i-1+(i+1)/32$，$G_i=\max(u_i/B_i,B_i u_i)$。在对应小段上 $g\le G_i$。以下给出 $10^6$ 倍的向上取整值，$S_j=\sum_{i=0}^{j-1}G_i$。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$r$ &3&4&5&6&7&8&9\\ \midrule
+$S_{32}/32$&$-135704$&$-63738$&$-14422$&$-5297$&$-12719$&$-24208$&$-35353$\\
+$\max_{1\le j\le32}S_j$&$-273437$&$-256057$&$-268742$&$-169519$&$-349956$&$-385982$&$-415075$\\\bottomrule
+\end{tabular}
+\end{center}
+所有前缀积分均为负。见 \code{check\_dense.py}。结论一证毕。\prf
+
+\sh{全阶比较的拼接}
+$r=3$ 在 $n\ge12$、$r=4$ 在 $n\ge16$ 已证。对 $1\le r\le4$ 且 $n<4r$ 的十一阶以内各例，[1] 表 1、2 给出的起始度数的最小值与下一度数的最大值在归一化后已严格分离，唯一例外 $(6,2)$ 由第 1 节解决。$r=1,2$ 的各阶由此也已覆盖。脚本逐项列出数据。$r=4$ 余下的四个阶数由后面三节处理。
+\newpage
+\hd{6}{小阶补充所需的匹配多项式}
+本节和后两节独立处理小阶的缺口。令 $X=J-A$，视为 $r$ 正则二分图，$m_j(X)$ 为大小 $j$ 的匹配数。定义
+\[
+ F_X(x)=\sum_{j=0}^n(-1)^j m_j(X)x^{n-j}.\]
+对禁边作容斥得到
+\[
+ \per A=\sum_{j=0}^n(-1)^j m_j(X)(n-j)!
+        =\int_0^\infty e^{-x}F_X(x)\,\dd x . \tag{12}
+\]
+我们将用到
+$F_X(x)=\prod_{i=1}^n(x-\lambda_i)$ 及以下界，$r\ge3$，
+\[
+ 0\le\lambda_i\le R=4(r-1),\qquad
+ K_j\le \frac1n\sum_i\lambda_i^j\le T_j\quad(j\ge0). \tag{13}
+\]
+其中 $K_j$ 是 $K_{r,r}$ 对应的根的 $j$ 次幂平均，$T_j$ 是无限 $r$ 正则树从根出发长度 $2j$ 的闭游走数。
+
+\sh{路径树证明}
+一般图 $H$ 的匹配多项式为 $\mu_H(z)=\sum_j(-1)^j m_j(H)z^{|H|-2j}$，$|H|$ 指顶点数。按顶点 $v$ 的覆盖情形分类，并对未覆盖顶点计数，分别得
+\[
+ \frac{\mu_H}{\mu_{H-v}}=z-\sum_{w\sim v}\frac{\mu_{H-v-w}}{\mu_{H-v}},\qquad
+ \mu_H'=\sum_v\mu_{H-v}.
+\]
+在以 $v$ 为起点的简单路径树上，每次延伸一条边而不重复顶点。按上述递推或对树的邻接矩阵 $D$ 作 Schur 补，
+$\mu_{H-v}/\mu_H=[(zI-D)^{-1}]_{\varnothing,\varnothing}$，根为零步路径。各树的谱位于 $[-2\sqrt{r-1},2\sqrt{r-1}]$，因为对每条父子边使用 $2|xy|\le x^2/\sqrt{r-1}+\sqrt{r-1}\,y^2$，再按顶点求和即可。
+
+因此 $\mu'_H/\mu_H$ 的所有极点均在该实区间。对 $H=X$ 有 $\mu_X(z)=F_X(z^2)$，从而得到根界。将两边在无穷远处展开，$z^{-2j-1}$ 的系数表明 $\sum_i\lambda_i^j/n$ 等于以均匀根开始的路径树闭游走数的平均。
+
+在深度 $h$，对侧已访问的顶点至多为 $\lceil h/2\rceil$，故至少有 $r-\lceil h/2\rceil$ 个子节点。$K_{r,r}$ 每一步都达到此下界。上界树在根有 $r$ 个子节点，之后各有 $r-1$ 个。对闭游走数比较即得 (13)。其中
+\[
+ F_{K_{r,r}}(x)=\sum_{j=0}^r(-1)^j\binom rj^2 j!\,x^{r-j},\qquad
+ T_0=1,\quad T_j=r\sum_{i=0}^{j-1}\frac{\binom{2i}i}{i+1}(r-1)^iT_{j-1-i}.
+\]
+$K_j$ 用 Newton 恒等式求出。$T_j$ 的递推按第一次回到根的时刻分解，离根后的往返深度序列由 Catalan 数计数。
+
+\newpage
+\hd{7}{把积分分成两个区间}
+在 $x>R$，将对数展开并应用 (13)，有
+\[
+ \log x-\sum_{j\ge1}\frac{T_j}{jx^j}
+ \ \le\ \frac1n\log F_X(x)\
+ \le\ \frac1r\log F_{K_{r,r}}(x).
+\]
+令 $w=(\sqrt x+\sqrt{x-R})^2/4$，$g_r(x)=w(w/(w-1))^{r-2}$。左端恰为 $\log g_r(x)$。事实上，由前页的递推和 Catalan 生成函数，
+\[
+ x=\frac{(w+r-1)^2}{w},\qquad \sum_{j\ge0}T_j x^{-j}
+ =\frac{w+r-1}{w-1}=\frac{\dd\log g_r(x)}{\dd\log x}.
+\]
+再核对 $g_r(x)/x\to1$ 即可。取极限可包含 $x=R$。故
+\[
+         g_r(x)^n\le F_X(x)\le F_{K_{r,r}}(x)^{n/r},\qquad x\ge R. \tag{14}
+\]
+两边随 $x$ 递增。为下界可以略去 $[96,\infty)$，为上界可以用
+$\int_{96}^\infty e^{-x}x^n\,\dd x\le e^{-96}96^n/(1-n/96)$，适用于 $n<96$。这来自 $\log(x/96)\le x/96-1$。
+
+\sh{根所在区间的绝对值}
+在 $[0,R]$ 要控制正负两种符号。取 $T=2048$，$S=4096$，将 $x$ 区间分成 $T$ 等份。对第 $i$ 段（$i$ 从零起算），记 $a=(2i+1)S/(2T)$。对根 $y=\lambda/R$ 和夹住 $y$ 的两个网格点 $u/S$，均有
+\[
+          \log|x-\lambda|\le
+          \log\left(\frac R S\left[|u-a|+\frac{S}{2T}+1\right]\right)=:L_u .
+\]
+左侧为 $-\infty$ 时约定不变。任选试探多项式 $f(y)=\sum_{j=0}^D c_j y^j$。令
+\[
+ \Delta=\max_{0\le u\le S}\{L_u-f(u/S)\},\qquad
+ E=\frac1{8S^2}\sum_{j=2}^D j(j-1)c_j^+.
+\]
+对两个相邻节点线性插值，弦与函数之差至多为 $E$，因为 $f''\le\sum_j j(j-1)c_j^+$。故 $\log|x-\lambda|\le f(y)+\Delta+E$。再对根取平均，由 (13)
+\[
+ \frac1n\log|F_X(x)|\le B_i=
+ \Delta+E+\sum_{j=0}^D \frac{c_j^+T_j-c_j^-K_j}{R^j}. \tag{15}
+\]
+于是每小段的绝对积分至多 $(R/T)\exp(nB_i-iR/T)$。系数表只决定此界的松紧，任何系数都可用。脚本对每段重新计算 $\Delta$，完全不依赖寻找系数时的数值精度。
+
+\newpage
+\hd{8}{有理数证书与十二阶的比较}
+对 (12) 的下界，若 $(Rq/T)^j\ge nT_j$ 对某个 $1\le j\le40$ 成立，由 (13) 知最大根不超过 $Rq/T$。故小区间只须从总下界中减去前 $q$ 段的绝对积分上界，其后到 $R$ 之间为非负。取满足条件的最小 $q$，无解则取 $q=T$。对上界始终加上全部 $T$ 段的绝对积分上界。
+
+\sh{可复算的取整方向}
+\code{check\_integral.py} 只使用 Python 标准库。对 (14) 在 $[R,96]$ 以 $1/1024$ 为步长。每段 $[a,b]$ 上的下界取 $e^{-b}g_r(a)^n$，上界取 $e^{-a}F_{K_{r,r}}(b)^{n/r}$，再乘以步长。$w$ 用整数平方根向下取整，因 $w\ge r-1$ 且 $g_r$ 对 $w$ 递增而合法。上界的 $r$ 次根通过整数幂比较向上取整。两者使用 $10^{-11}$ 的网格。
+
+令 $N=2^{60}$。对脚本出现的每个有理数 $z$，核对 $|z|<N$，使用
+\[
+               (1+z/N)^N\le e^z\le (1-z/N)^{-N}.
+\]
+逐次平方均以 $10^{-86}$ 为单位向相应方向舍入。对 (15) 所用的每个 $\log(p/q)$，先借十进制函数建议有理上界 $b$，再核对 $e^b$ 的有理下界是否大于等于 $p/q$。由此最终验证只依赖整数和有理数比较。
+
+\sh{四个比较}
+为便于阅读，将两个值同时除以 $n!/n^n$。记 $H(A)=p(A)/(n!/n^n)$。下表中 $A\in\Lambda(n,n-4)$，$B\in\Lambda(n,n-3)$，二者可独立选择。
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}\toprule
+$n$ & 度数变化 & $H(A)$ 的下界 & $H(B)$ 的上界 & 保证的差值\\\midrule
+12 & $8\to9$ &1.203968&1.183269&0.020699\\
+13 & $9\to10$&1.219386&1.162680&0.056706\\
+14 & $10\to11$&1.207368&1.146551&0.060817\\
+15 & $11\to12$&1.190847&1.133436&0.057411\\\bottomrule
+\end{tabular}
+\end{center}
+例如十二阶的保证差值为 $0.020699$，故上界的舍入误差不会改变符号。取 $B=A+Q$ 就得 (E)。与第 5 节合并即证结论二。\prf
+
+\bx{\textbf{额外覆盖}\quad 脚本加上 \code{extended} 参数还验证了 $r=5$ 的 $16\le n\le19$，$r=6$ 的 $19\le n\le23$，$r=7$ 的 $23\le n\le27$，$r=8$ 的 $26\le n\le31$。结合 $n\ge4r$，这四条线从 $16,19,23,26$ 阶起分别成立，更低的未覆盖阶数需要另证。}
+\newpage
+\hd{9}{固定度数下的局部增益}
+本节起固定 $k\ge3$，$n\to\infty$。记 $b_d=(1-1/d)^{d-1}$，$b_1=1$。先说明为什么极小元满足
+\[
+                    (kb_k)^n\le\per A\le n^{O_k(1)}(kb_k)^n. \tag{16}
+\]
+这里仅需多项式精度。下一节将给出局部增强式。
+
+\sh{容量不等式}
+对 $m$ 元 $m$ 次非负系数齐次多项式 $f$，置 $\capc(f)=\inf_{x_i>0} f(x)/\prod_i x_i$。若所有变量实部为正时 $f$ 不为零，称之为稳定。对稳定 $f$，若一个变量次数至多为 $d$，取该变量一次项系数后容量至少为 $b_d\capc(f)$ [2]。
+
+为完整起见，固定其余正变量，所得一元多项式 $h(t)$ 的根均为非正实数。这由齐次性转到上半平面、实边界取极限以及实系数共轭性得到。若 $h(0)>0$，把一次因子补到 $d$ 个，均值不等式给出
+\[
+ h(t)\le h(0)\left(1+\frac{t h'(0)}{d h(0)}\right)^d,\qquad
+ h'(0)\ge b_d\inf_{t>0} h(t)/t.
+\]
+后一式由优化右端得出。零常数项或次数至多一时直接取极限即可。再对其余变量取下确界。微分及在零处特化保持稳定性或得到零多项式，可由 Gauss--Lucas 与 Hurwitz 定理推出。故取遍所有一次项可逐步相乘。
+
+对 $f=\prod_j\sum_{i\sim j}x_i$，容量为 $k^n$，由均值不等式及取全一向量即知。依次取各变量一次项，得到 (16) 左端；每步用剩余变量数作为次数界，还给出 $d$ 正则图的下界 $d^n n!/n^n$。
+
+\sh{极小值的上界}
+令 $M$ 为 $k$ 个独立均匀置换矩阵之和。已取 $j$ 个且不重叠时，由上一段，新置换避开它们的概率至少为 $(1-j/n)^n$，总成功概率对固定 $k$ 有正常数下界。按每个排列在各置换中选取的边数 $a_i$ 分类，有
+\[
+ \mathbb E\,\per M=(n!)^2
+ \sum_{\substack{a_i\ge0\\ \sum_{i=1}^k a_i=n}}
+ \prod_{i=1}^k \frac{(n-a_i)!}{n!\,a_i!}.
+\]
+令 $x_i=a_i/n$，$f_0(x)=(1-x)\log(1-x)-x\log x$，端点连续延拓。Stirling 公式给出含前因子的每一项对数为 $n\sum_i f_0(x_i)+O_k(\log n)$。对 $x<y,\ x+y\le1$，有 $x(1-x)\le y(1-y)$，故 $f_0'(x)\ge f_0'(y)$，两两平均不减总和。最大值在均匀向量取得，等于 $\log(kb_k)$。求和并条件化到无重边事件即得 (16) 右端。
+
+\newpage
+\hd{10}{从两组列的权重到短圈个数}
+取行集 $S$，$s=|S|$，$d_j=|S\cap N(j)|$，$c_j=d_j/k$，$a_j=1-c_j$。以下仅用 $d_j\le2<k$ 的情形。令 $F(z)=\sum_\pi\prod_{i\in S}z_{\pi(i)}$，对从 $S$ 沿图边到列的所有单射求和。若对一切 $z_j>0$ 有
+\[
+             F(z)\ge g\,(k b_k)^s\prod_j a_j^{-a_j}z_j^{c_j},
+       \quad\text{则}\quad \per A\ge g\,(kb_k)^n. \tag{17}
+\]
+事实上，从上页的乘积中先取 $S$ 内变量的一次项，所得多项式为
+$F((1/L_j)_j)\prod_j L_j$，其中 $L_j=\sum_{i\sim j,i\notin S}x_i$。用
+$L_j\ge k a_j\prod_{i\sim j,i\notin S} x_i^{1/(k a_j)}$，得到容量至少为 $g\,k^n b_k^s$。再按上页取剩余一次项即可。不同行组若列邻域不交，单射可以独立选择，故其 $g$ 可以相乘。
+
+\sh{共享两列以上的行对}
+选两行，设共有 $a$ 列，另各有 $k-a$ 个私有列。$\log F(e^x)-\sum c_jx_j$ 为凸函数，对行对的对称群平均，取下确界时可令私有列权为 $1$，共享列权为 $z$。这是因为两类列各为一个轨道，且共同缩放不影响比值。记
+\[
+ D(a)=\min_{z>0}\frac{(k-a+az)^2-az^2}{k^2z^{2a/k}},\qquad
+ \gamma=\frac{(k-1)^2}{k(k-2)}
+              \left(\frac{k-2}{k-1}\right)^{2/k}.
+\]
+直接代入 $a_j$ 得 $b_k^2\prod_j a_j^{-a_j}=\gamma^a$。我们证明 $D(a)>\gamma^a$ 对 $2\le a\le k$ 成立。
+
+对实参数 $1\le a<k$，极小点 $z=1+u$ 满足
+\[
+                 (k-2)u+(a-1)u^2=1,\qquad u>0.
+\]
+求导即得该方程。因 $u\in(-1,0]$ 时左边至多为 $\max(0,a-k+1)<1$，正根唯一，且目标函数在两端发散，故确为极小点。在该点有 $u(k+au)=(1+u)^2$，分子化成 $k(k+au)$。由驻点条件对参数求导，
+\[
+ \frac{\dd}{\dd a}\frac{\log D(a)}a
+       =\frac{a u/k-\log(1+a u/k)}{a^2}>0.
+\]
+又 $D(1)=\gamma$，在 $a=k$ 时目标值恒为 $(k-1)/k$，与左极限相同。于是每个含四圈的行对在 (17) 中贡献 $g=D(a)/\gamma^a>1$。$k$ 固定时，这些增益具有大于 $1$ 的统一下界。
+\bx{以 $k=3$ 为例，两行共用两列时 $u=(\sqrt5-1)/2$。由于每组的增益严格大于一，若能挑出 $m$ 个列邻域不交的这种行对，(16)、(17) 就会迫使 $m\log g=O(\log n)$。这正是极小性约束在稀疏证明中的用处。}
+
+\newpage
+\hd{11}{选择补匹配并比较极限}
+\sh{更长的圈}
+对 $h\ge3$，先看一个长 $2h$ 的简单圈，其 $h$ 行中每行有两个相邻共享列及 $k-2$ 个私有列，除此以外没有共享。仍可按对称性取两组列权 $z,1$。此时
+\[
+ F(z)=\lambda_+^h+\lambda_-^h,\qquad
+ \lambda_\pm^2-(k-2+2z)\lambda_\pm+z^2=0,\quad \lambda_+>\lambda_->0.
+\]
+确实，对相邻两行同时选择公共列的冲突作容斥，可同时出现的冲突是 $h$ 圈上的匹配，每条冲突权为 $-z^2$，未覆盖点权为 $k-2+2z$。这也等于矩阵
+$\left(\begin{smallmatrix}k-2+2z&-z^2\\1&0\end{smallmatrix}\right)$ 的 $h$ 次幂的迹。
+
+令 $v=z/\lambda_+\in(0,1)$，则 $\lambda_+=(k-2)/(1-v)^2$。代入求导得
+$\min\lambda_+/(k z^{2/k})=\gamma$，在 $v=1/(k-1)$ 取得。又 $b_k^h\prod a_j^{-a_j}=\gamma^h$。由于 $\lambda_-^h>0$ 且比值在 $z\to0,\infty$ 时发散，(17) 中可取仅依赖 $k,h$ 的 $g>1$。
+
+\sh{由局部增益控制圈数}
+固定圈长，度数有界，贪心选取列邻域互不相交的行组，每次只会排除 $O_{k,h}(1)$ 个候选圈。由 (16)、(17) 可选出的行组至多 $O_{k,h}(\log n)$ 个。先对四圈使用第 10 节，再按长度归纳。若长 $2h$ 的圈不满足本页的共享条件，则有弦或额外的两步共邻路径，沿较短的圈弧闭合可得更短的圈。每个较短圈附近只涉及有界多个给定长度的圈。故每个固定长度的圈总数均为 $O_{k,h}(\log n)$。
+
+\sh{重分配两条新增边}
+在 $\comp(A)$ 中按长度从小到大，使 $A+Q$ 中含至少一条新增边的各长度圈数依字典序最小。固定 $L$，若其中最短的圈长 $g\le L$，选圈上一条新增边 $uv$。当 $n$ 足够大时，存在另一新增边 $xy$，其两个端点距 $\{u,v\}$ 均大于 $L$，其中 $u,x$ 在同侧。将这两条边改为 $uy,xv$。
+
+新圈若只用一条交叉边，长度大于 $L$。若两条都用，去掉它们后要么有路径跨越两片远邻域，要么分别连接 $u,v$ 与 $x,y$。后者每条路径至少长 $g-1$，否则加回旧边得到更短的含新增边的圈。因此没有产生长度至多 $g$ 的新圈，却破坏了所选圈，矛盾。故对每个固定圈长，扩张图中仍只有 $O_{k,h}(\log n)$ 个圈。
+\bx{这里可以同时处理每一个固定的 $L$。匹配 $Q$ 从一开始就按所有长度的圈数向量选取，无须随 $L$ 改选。两个端点的半径 $L$ 邻域合计至多含 $2[1+(k+1)\sum_{i=0}^{L-1} k^i]$ 个顶点。只要 $n$ 大于这个数，就存在所需的远处匹配边。}
+\newpage
+\hd{12}{用路径树给扩张图作上界}
+令 $Y=A+Q$，$d=k+1$，$R=4(d-1)$。现在把第 6 节的 $F_Y$ 用在图 $Y$ 自身。其根为 $\lambda_i>0$，由常数项可知 $\per Y=\prod_i\lambda_i$。对整数 $H\ge1$，
+\[
+ \frac1n\log\per Y\le\log R-\sum_{j=1}^H\frac{c_j(Y)}j,\qquad
+ c_j(Y)=\frac1n\sum_i(1-\lambda_i/R)^j. \tag{18}
+\]
+这是把 $\log(1-u)$ 的级数截断。令 $c_j$ 为将 $c_j(Y)$ 中各次根矩换成 $d$ 正则树的 $T_i$ 所得的数，即 $c_j=\sum_{i=0}^j\binom ji(-1/R)^i T_i$。
+
+\sh{有限半径的损失}
+令 $\eta_H$ 为 $Y$ 中半径 $H$ 的邻域含圈的顶点比例。对 $j\le H$，第 6 节的证明给出
+$c_j(Y)\ge (1-\eta_H)c_j$。事实上，按根取平均时，每个根的贡献都是路径树上 $(I-D^2/R)^j$ 的根对角元，位于 $[0,1]$，其中 $D$ 为树的邻接矩阵。好根处的长度至多 $2H$ 的闭游走计数与正则树相同。取正则树的充分深有限截断还可知 $1=c_0\ge c_1\ge\cdots\ge0$。对固定 $H$，第 11 节说明 $\eta_H=O_{k,H}(\log n/n)$。
+
+\sh{求和}
+令 $\alpha=d/(2(d-1))$，$\beta=1-\alpha$。由第 6 节的生成函数和二项变换，
+\[
+ C(z)=\sum_{j\ge0}c_jz^j
+ =\frac{1}{\alpha\sqrt{1-z}+\beta(1-z)} \quad(0\le z<1).
+\]
+具体地，向 $\sum T_i s^i=(1-2ds/(1+\sqrt{1-Rs}))^{-1}$ 代入 $s=-z/(R(1-z))$ 再除以 $1-z$，即得形式幂级数恒等式。用 $v=\sqrt{1-z}$ 积分，
+\[
+ \sum_{j\ge1}\frac{c_j}j
+ =\int_0^1\frac{C(z)-1}{z}\,\dd z
+ =2\int_0^1\frac{1+\beta v}{(1+v)(\alpha+\beta v)}\,\dd v
+ =\log\frac{R}{d b_d}.
+\]
+由 (18) 先令 $n\to\infty$，再令 $H\to\infty$，得
+\[
+ \limsup_{n\to\infty}\frac{\log p(Y)}n\le\log b_{k+1}<\log b_k\le
+ \liminf_{n\to\infty}\frac{\log p(A)}n.
+\]
+严格性来自 $b_d$ 随 $d$ 严格递减。可对任意极小元序列这样选取 $Q$，因此阈值只依赖 $k$。结论三证毕。\prf
+
+\bx{亦可只用有限量核对。由 $c_{s-1}s(1-e^{-1})\le C(1-1/s)\le2\sqrt s$ 得 $c_{s-1}\le4/\sqrt s$，故 $\sum_{j>H}c_j/j\le8/\sqrt H$。只要
+$\eta_H\sum_{j=1}^H1/j+8/\sqrt H<\log(b_k/b_{k+1})$，就能推出 (E)。这个条件在中间度数会很弱。}
+\newpage
+\hd{13}{允许度数增长的一个显式范围}
+可以把固定度数的论证定量化。以下给出一个便于核对的充分条件。它的数值很大，作用是说明如何让补匹配的构造随 $k$ 一起变化。
+\bx{\textbf{结论四}\quad 对 $k\ge3$，若 $n\ge(2k)^{64k(k+1)}$，从任意给定的 $k$ 度极小元出发，第 11 节所选的 $Q$ 均满足 (E)。}
+
+\sh{第一步 \quad 显式的极小值上界}
+第 9 节的随机置换证明在 $n\ge2k$ 时给出
+\[
+             \log\frac{\per A}{(kb_k)^n}\le U:=k^2+3k\log(n+1).
+\]
+的确，$\log(1-j/n)\ge-2j/n$，故成功概率至少 $e^{-k^2}$。又
+$0\le\log(a!)-a\log a+a\le 1+\log(n+1)$ 对 $0\le a\le n$ 成立，约定 $0\log0=0$。每个求和项只有 $k$ 个正指数的阶乘 $(n-a_i)!$，其余阶乘指数非正。加上至多 $(n+1)^k$ 项的计数即得此界。
+
+\sh{第二步 \quad 每个局部增益}
+以下称第 10 节的四圈行对及第 11 节只有规定共享列的圈为可用的圈。对长 $2h\le2H$ 的任一可用圈，(17) 中均可取
+\[
+                          \log g\ge\tfrac12(2k)^{-2H}. \tag{19}
+\]
+对四圈，$u\ge1/(k-1)$，$x=a u/k\le1$，故 $x-\log(1+x)\ge x^2/4$。第 10 节的导数至少 $1/(4k^4)$。从 $1$ 积分至 $a\ge2$，再乘以 $a$，得 $\log g\ge1/(2k^4)$。
+
+对较长圈，记 $v_*=1/(k-1)$。若 $v\ge v_*/2$，因 $\lambda_-/\lambda_+=v^2$，第二个特征值带来的增益为 $\log(1+v^{2h})\ge v^{2h}/2$，足以推出 (19)。若 $v<v_*/2$，单由第一个特征值即有
+\[
+ \log\frac{\lambda_+}{k z^{2/k}\gamma}\ge
+ \frac2k\left[\log 2-(k-2)\log\left(1+\frac{1}{2(k-2)}\right)\right]
+ \ge\frac2k(\log 2-1/2).
+\]
+第一步在 $v_*/2$ 取值，用到目标函数在 $(0,v_*]$ 递减。以上对所有 $z>0$ 成立。
+
+\sh{第三步 \quad 只选一次互不相交的行组}
+在 $A$ 中取一个按包含关系极大的可用圈族，要求圈长至多 $2H$ 且各圈的行集有互不相交的列邻域。对不同长度一起使用 (17) 与 (19)，圈数至多为 $2(2k)^{2H}U$。任一长至多 $2H$ 的圈都能找到一个行集包含于原圈行集的可用圈。若原圈不合要求，就沿弦或额外共邻列缩短，直至满足要求或达到四圈，缩短时无需增加新行。
+
+\newpage
+\hd{14}{对数在零点附近的多项式上界}
+设 $d=k+1$，$R=4(d-1)$，$Y=A+Q$。若 $Q$ 没有参与长至多 $2H$ 的圈，$Y$ 中任何半径 $H$ 的含圈邻域都包含 $A$ 的一个长至多 $2H$ 的圈。这可由广度优先树加一条非树边得到，二分性排除了奇数长度。由上页的极大性，其中有一行与所选圈族中的一行共享列，因此中心距所选行至多 $H+2$。每个这样的球至多有 $d^{H+3}$ 个顶点，于是
+\[
+               \eta_H\le\frac{H d^{H+3}(2k)^{2H}U}{n}.\tag{20}
+\]
+
+\sh{树上根的分布}
+令 $\omega(\dd y)=\dd y/(\pi\sqrt{y(1-y)})$ 为 $[0,1]$ 上的反正弦分布。仍用第 12 节的 $\alpha,\beta$。定义
+\[
+ \nu(\dd y)=\frac{\alpha(1-y)}{\beta^2+(\alpha^2-\beta^2)(1-y)}\,\omega(\dd y)
+       \le 2\omega(\dd y).
+\]
+对 $0\le z<1$，用 $\int (1-zy)^{-1}\dd\omega=(1-z)^{-1/2}$ 和部分分式分解，可得
+$\int[1-z(1-y)]^{-1}\dd\nu=C(z)$。前一个积分可由 $y=(1+\cos\theta)/2$ 直接求出。因此 $\nu$ 是概率分布，$\int(1-y)^j\dd\nu=c_j$，且由第 12 节
+$\int\log y\,\dd\nu=\log(db_d/R)$。
+
+\sh{切比雪夫节点上的 Hermite 插值}
+取 $m\ge1$，令 $P_m$ 为次数至多 $2m-1$ 的多项式，在
+$y_i=(1+\cos((2i-1)\pi/(2m)))/2$，$1\le i\le m$，与 $\log y$ 的函数值和一阶导数一致。因 $\log y$ 的 $2m$ 阶导数为负，Hermite 余项给出 $P_m(y)\ge\log y$ 对 $0<y\le1$ 成立。
+
+对次数小于 $2m$ 的多项式，关于 $\omega$ 的积分等于这 $m$ 个节点的等权平均。将多项式写成 $\cos(j\theta)$ 的线性组合即可验证。由切比雪夫多项式 $\mathcal{T}_m(2y-1)$ 的常数项与首项，$\prod_i y_i=2^{1-2m}$。又 $\int\log y\,\dd\omega=-2\log2$，故
+\[
+          \int(P_m-\log y)\,\dd\omega=\frac{\log2}{m},\qquad
+          \int P_m\,\dd\nu\le\log(db_d/R)+\frac{2\log2}{m}.
+\]
+最后，$\int |P_m|\dd\omega\le(2+1/m)\log 2$。余弦展开的各非恒定系数绝对值至多为该积分的两倍，故 $\|P_m\|_\infty\le(4m-1)(2+1/m)\log2<9m$。
+
+\newpage
+\hd{15}{代回显式参数}
+取 $H=2m$。用第 12 节按根取平均的论证，对每个好根，$P_m(D^2/R)$ 的根对角元都等于 $\int P_m\dd\nu$。坏根处此对角元与该积分之差至多为 $18m$，因为路径树邻接矩阵的谱满足第 6 节的区间界。因此
+\[
+ \begin{aligned}
+ \frac1n\log\per Y
+ &\le\log R+\frac1n\sum_i P_m(\lambda_i/R)\\
+ &\le\log(db_d)+\frac{2\log2}{m}+18m\eta_H.
+ \end{aligned} \tag{21}
+\]
+这里用到了长度至多 $2H$ 的闭游走，所有这些游走在树上的深度都不超过 $H$。
+
+\sh{具体选择}
+置 $m=8k(k+1)$，$H=16k(k+1)$，$B=2k$，$n_0=B^{4H}$。当 $n\ge n_0$ 时，
+\[
+ n>2\left(1+(k+1)\sum_{i=0}^{2H-1} k^i\right),
+\]
+所以第 11 节的匹配交换排除了所有含新增边且长至多 $2H$ 的圈，(20) 可用。$U/n$ 随 $n$ 递减，而 $\log(n_0+1)\le5H\log B\le5Hk$。这给出
+\[
+ \eta_H\le16H^2 k^2 B^{3-H},\qquad
+ 9m^2\eta_H\le36H^4 k^2 B^{3-H}<1 .
+\]
+最后一步只需 $H\ge192$，$B\ge6$，$k^2\le H$，由 $36H^5<6^{H-3}$ 立即得到。
+
+\sh{比较的余量}
+由 $\log b_k=-1+\sum_{j\ge1} k^{-j}/(j(j+1))$ 可知
+\[
+ \frac{2\log2}{m}+18m\eta_H
+ <\frac4m=\frac{1}{2k(k+1)}\le \log(b_k/b_{k+1}).
+\]
+于是 (21) 与 $\per A\ge(k b_k)^n$ 合并即得 (E)。结论四证毕。\prf
+
+\bx{\textbf{这个界的用途}\quad 条件允许 $k^2\log(2k)=o(\log n)$。若只比较两个度数的全局最小值，已有稀疏渐近结果可覆盖更宽的范围。这里额外保证可以对给定的任一极小元保留所有旧边，在它的补图里选出所需的完美匹配。}
+
+\newpage
+\renewcommand{\baselinestretch}{1.25}\normalsize
+\setlength{\parskip}{4pt}
+\hd{16}{中间度数还缺的比较}
+固定一个 $k$ 度极小元 $A$。在其所有补匹配中选使 $\per(A+Q)$ 最小的 $Q$，记 $B=A+Q$。对给定行对 $i,j$，写 $H_M$ 为删去这两行与给定两列后的积和式矩阵，对角元置零。把两行视为列向量，置 $d_{ij}=A_i-A_j$。
+
+\sh{原矩阵的极小性}
+若 $a$ 为第 $i$ 行独有的列，$b$ 为第 $j$ 行独有的列，则可以交换这两个位置上的边。直接展开得到
+\[
+                  d_{ij}^{\mathsf T} H_A(e_a-e_b)+2(H_A)_{ab}\ge0 . \tag{22}
+\]
+这是在原矩阵的零一支撑约束下作两行重分配。若放宽为任意整数重分配，其所有输出未必还在原极小化类中。
+
+\sh{补匹配的极小性}
+若 $x=Q(i)$、$y=Q(j)$ 且 $A_{iy}=A_{jx}=0$，可将两个新增标签交换。由于积和式关于这两行是对称双线性型，两条新增边同时被使用的项相消，留下
+\[
+                       d_{ij}^{\mathsf T}H_B(e_x-e_y)\ge0. \tag{23}
+\]
+分组版本正是 (1) 对极小补匹配给出的约束。与原来两组行混洗相比，这次保留了每条旧边，但允许参与交换的行对也变少了。
+
+\sh{两边交换可能完全不可用}
+令 $S$ 为七阶循环移位，取 $A=S+S^2+S^4$ 和 $Q=I_7$。由 [1] 的表 1 以及 $\per A=24$、$\per(A+I_7)=144$，两者均达到各自度数的最小值。由于模 $7$ 的每对非零相反数中恰有一个属于 $\{1,2,4\}$，任意 $i\ne j$ 都有 $A_{ij}+A_{ji}=1$。因此 (23) 没有可用的行对。恰好改动三条新增边的合法方案有 $14$ 个，改后积和式仍全部等于 $144$。这些数可用随附的 \code{check\_examples.py} 复算。这个例子满足 (E)，但局部交换没有产生严格不等式。
+
+\bx{\textbf{具体的缺口}\quad 将 $Q$ 排成对角后，(23) 只涉及 $A_{ij}=A_{ji}=0$ 的行对，而 (4) 恰好对 $A_{ji}=1$ 的行对求和。两者不相交。还须控制从可交换行对到这些行对的误差，并把端点的余子式信息传到积分中。第 2 节的插入估计在 $n\le2r$ 时已经没有正分母。第 15 节的稀疏估计也不覆盖 $n=k^2$。}
+
+\sh{资料与复核}\par
+\begingroup\small
+[1] I. M. Wanless, \href{https://doi.org/10.1080/03081080600562670}{On Minc’s sixth conjecture}, Linear and Multilinear Algebra 55 (2007), 57--63，尤其第 61 至 63 页及表 1、2。
+
+[2] L. Gurvits, \href{https://arxiv.org/abs/0711.3496}{Van der Waerden/Schrijver--Valiant like conjectures and stable homogeneous polynomials}, Theorem 2.4。第 9 节给出本文所需的容量论证。
+
+[3] M. Abért, P. Csikvári, P. E. Frenkel and G. Kun, \href{https://arxiv.org/abs/1405.3271}{Matchings in Benjamini--Schramm convergent graph sequences}, Theorem 1.5。第 12 节另给出所需上界的有限截断。
+
+[4] \href{https://yair-lavi.com/mincs-list/conjecture-6/}{Minc’s list, Conjecture 6}。补匹配全局平均的公式也见
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/61e39ad32dc826584a2c1756d94a1054076c1936/research/minc/combinatorial/c6_complement_average_checkpoint.md}{Complement matching averages for Minc’s sixth conjecture} 的式 (2)。本文不主张该恒等式的优先权。
+
+[5] Tian Xia, Minc’s Conjecture 24 for Large Degrees，作者提供的手稿，第 3、4 节。本文借鉴其中的守恒和配对思想，不使用其大度数定理。
+\endgroup
+\end{document}

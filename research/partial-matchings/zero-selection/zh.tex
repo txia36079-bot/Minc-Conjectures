@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23.5mm,bottom=21mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fontspec,xcolor,bm}
+\definecolor{deep}{HTML}{102D44}
+\definecolor{ink}{HTML}{1D2B36}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{faint}{HTML}{EAF5F3}
+\definecolor{muted}{HTML}{4A5E69}
+\definecolor{alt}{HTML}{99472A}
+\newif\ifzh
+\zhtrue
+\ifzh
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .4pt
+\else
+\setmainfont{Latin Modern Roman}
+\setsansfont{Liberation Sans}
+\fi
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\jot{3pt}
+\setlength\emergencystretch{25pt}
+\newcommand\pagehead[2]{\noindent{\sffamily\bfseries\fontsize{17.6}{23.0}\selectfont\textcolor{accent}{#1}\hspace{.65em}\textcolor{deep}{#2}}\par\vspace{2pt}}
+\newcommand\booktitle[1]{{\bfseries\fontsize{23.5}{30}\selectfont\textcolor{deep}{#1}\par}\vspace{3pt}}
+\newcommand\ph[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\enspace\ignorespaces}
+\newcommand\subt[1]{\par\vspace{2pt}{\sffamily\bfseries\color{deep}\fontsize{12.3}{16}\selectfont#1}\par\nobreak}
+\newcommand\panel[1]{\par\vspace{3pt}\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{faint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}\color{deep}#1\end{minipage}}\par\endgroup\vspace{2pt}}
+\newcommand\src[1]{{\small\color{muted}#1}}
+\newcommand\F{\mathcal F}
+\newcommand\E{\mathbb E}
+\newcommand\Pp{\mathbb P}
+\newcommand\ind{\mathbf 1}
+\newcommand\per{\operatorname{per}}
+\newcommand\Var{\operatorname{Var}}
+\newcommand\supp{\operatorname{supp}}
+\newcommand\abs[1]{\left|#1\right|}
+\newcommand\eps{\varepsilon}
+\newcommand\col{\mathrm{c}}
+\newcommand\dd{\mathrm{d}}
+\newcommand\done{\hfill\textcolor{accent}{$\blacksquare$}}
+\newcommand\eqn[1]{\tag{#1}}
+\begin{document}
+\color{ink}
+\raggedbottom
+\fontsize{11.9}{21.2}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\booktitle{部分匹配中的零格子选择}
+{\sffamily\bfseries\color{accent}利用一次行替换与切割上的整数守恒}
+\ph{摘要}给定一个重边所在的列，我们希望在这一列内找到一个零格子，使两个方向的行替换比值与 $1$ 的差都是 $o(k^{-1/2})$。在支撑上的归一化一阶余子式接近 $1$、重数有界的条件下，我们证明一个更强的结论。每一行在这个尺度内都有至少 $k$ 行近邻，计入自身。核心步骤是先找到一个跨边总权重为 $o(k)$ 的切割，再换掉其中一行。所选行数与列数之差恰好减少一个单位，而匹配恒等式右侧的期望至多减少 $o(1)$。
+\subt{设定与主定理}
+设 $A$ 为 $n\times n$ 非负整数矩阵，所有行和、列和均为 $k$。记 $Z=\sigma_r(A)$ 为所有 $r$ 阶子矩阵的积和式之和，也就是按边重数计的 $r$ 匹配数。记 $A-v-j$ 为删除行 $v$ 和列 $j$ 所得矩阵。设
+\[
+ b=k^{-1/2},\quad d=n-r,\quad s=d/n,\quad p=1-s,\quad
+ g_{vj}=k\,\sigma_{r-1}(A-v-j)/Z .
+\]
+\panel{\textbf{定理 1.} 考虑 $k\to\infty$、$n\ge k$、$d\ge1$、$s=o(b)$ 的任意序列。设 $A$ 在上述整数矩阵中最小化 $\sigma_r$，并且
+\[
+ \max_{vj} A_{vj}=O(1),\qquad
+ \max_{A_{vj}>0}|g_{vj}-1|=O(b). \eqn{H}
+\]
+对每个固定 $\epsilon>0$，充分大的 $k$ 下，每一行 $u$ 均满足
+\[
+ \#\{w:\ |T_{uw}-1|+|T_{wu}-1|\le\epsilon b\}\ \ge k .\eqn{1}
+\]
+这里 $T_{uw}$ 是把第 $w$ 行换成第 $u$ 行后 $\sigma_r$ 与原值的比。}
+\ph{推论}若 $A_{ui}\ge2$，第 $i$ 列至多有 $k-1$ 个正格子。由 (1) 取该列中使两项误差之和最小的零格子 $A_{wi}$，即得
+\[
+ A_{wi}=0,\qquad |T_{uw}-1|+|T_{wu}-1|=o(b).
+\]
+\src{范围说明。本文从 (H) 出发，特别适用于 $1\le d\le Cn\log k/k$。证明允许 $d=1$，不预设未匹配概率的一致性。支撑压缩本身和最终排除重边的论证均在本文范围之外。}
+
+\clearpage
+\fontsize{11.9}{19.8}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{01}{增广矩阵与交换式}
+记 $B=A/k$，$J_{a,c}$ 为全一矩阵。向真实的行和列各添加 $d$ 个虚拟顶点，得到
+\[
+ M=\begin{pmatrix}pB&J_{n,d}/n\\ J_{d,n}/n&0\end{pmatrix},
+ \qquad \per M=(d!)^2 n^{-2d}(p/k)^r Z .
+\]
+这是双随机矩阵。每个 $r$ 匹配都以相同的因子延拓为增广矩阵的完美匹配。记 $R_v$ 为增广行。将指定行留空，填入向量后计算积和式并除以 $\per M$，所得对称多线性型按留空行命名。一行时记 $G_v$，两行时记 $H^{vw}$，三行时记 $Q$。向量 $e_j$ 简记为坐标 $j$。虚拟行或列用 $0$ 表示，具体位置任取。含虚拟行时也用 $T_{vw}=G_w(R_v)$。记 $H[x]=H(x,x)$，$Q[x^3]=Q(x,x,x)$。
+\ph{边际概率}取按重数均匀的 $r$ 匹配。用 $X_v$ 表示顶点 $v$ 未匹配的概率，$P_{vj}$ 表示行 $v$ 与列 $j$ 同时未匹配的概率。直接展开得
+\begin{align*}
+ G_{vj}&=g_{vj}/p,\quad G_{v0}=X_v/s,\quad G_{0j}=X_j/s,\quad
+ s^2 H^{v0}(j,0)=P_{vj},\\
+ W_{vj}&=B_{vj}g_{vj},\qquad
+ \sum_j W_{vj}=1-X_v,\qquad \sum_v W_{vj}=1-X_j,\\
+ T_{vw}&=G_w(R_v)=X_w+\sum_j B_{vj}g_{wj},\qquad T_{vv}=1. \eqn{2}
+\end{align*}
+$W_{vj}$ 是匹配使用该格子的概率。真实顶点的 $X_v$ 皆正，因为任意 $h$ 行向其邻列送出 $hk$ 个单位，满足 Hall 条件，故可从一份完美匹配中删边。类似地 $g_{vj}>0$。行、列互换时用 $T^\col$ 表示列替换比值。下文“邻接”均指 $A_{vj}>0$。
+\ph{交换}若 $A_{vj}A_{wl}>0$，将这两格各减一、另两角各加一。取 $v\ne w$，用多线性及 $H^{vw}(j,j)=0$，由极小性得
+\[
+ g_{vj}+g_{wl}-g_{vl}-g_{wj}\le 2(p^2/k) H^{vw}(j,l).
+\]
+先以 $B_{wl}$ 对 $l$ 平均，再以 $B_{vj}$ 对 $j$ 平均，可得
+\begin{align*}
+ g_{vj}-g_{wj}&\le T_{wv}-1+X_w-X_v+2g_{vj}/k\qquad(A_{vj}>0),\\
+ T_{vw}+T_{wv}&\ge2-2b^2. \eqn{3}
+\end{align*}
+第一步用 $\sum_l B_{wl}H^{vw}(j,l)\le G_{vj}/p$。由 (H) 和 (2) 已有 $q:=\max X_v=O(b)$，两行共用一列时由 (3) 及下页 (4) 得到 $T_{vw},T_{wv}=1+O(b)$。
+
+\src{完美匹配的存在性也可直接看出。若最大匹配漏掉一行，从该行沿非匹配边到列、再沿匹配边回到行。没有增广路时，每个可达列都匹配到一个可达行，起始行却未匹配，故可达行数严格大于其邻列数，矛盾。}
+
+\clearpage
+\fontsize{11.55}{18.75}\selectfont\setlength\parskip{6pt}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{02}{二次型与三次型的局部估计}
+\ph{符号型}上述型的对角多项式正比于对 $\prod_j x_j$ 沿固定行求方向导数所得的多项式。实稳定指所有变量虚部为正时多项式不为零。非负方向求导保此性质，证明见下页。故对任一二次型 $H$，任意满足 $H[y]>0$ 的向量 $y$ 的 $H$ 正交补上该型非正。特别地，
+\[
+ H(y,\cdot)^2-H[y]H[\cdot]\succeq0,\qquad
+ H(x,z)H[y]\le 2H(x,y)H(z,y)\quad(x,y,z\ge0).
+\]
+第二式由第一式的柯西不等式得出。对 $H^{vw}$ 取 $y=R_v$，令 $t=T_{vw}$，再用 (3)，得
+\[
+ 0\le f_{vw}=1-tT_{wv}\le(t-1)^2+2tb^2,\qquad
+ \left|1-t\,G_{vj}/G_{wj}\right|\le\sqrt{f_{vw}}. \eqn{4}
+\]
+坐标 $j$ 可为虚拟列，也可将两个坐标值换成在同一非负向量上的取值。因此 $T_{vw}=1+O(b)$ 蕴含所有坐标比为 $1+O(b)$，反向替换比值也如此。有限条这种关系可以串联。
+\subt{三行估计}
+对三条不同的真实行，若六个替换比值与 $1$ 相差至多 $\lambda\ge b$，则每个 $V_a=Q[R_a^3]$ 都是 $1+O(\lambda)$。事实上，签名不等式给出 $V_a\le T_{ac}^2/T_{bc}$。将三行中的整数单位均匀打乱再分为三行，极小性给出
+\[
+ 6+3\sum_{a\ne c}T_{ac}+\sum_a V_a\ge27-O(b^2).
+\]
+这是因为每项使用 $h\le3$ 个真实列时，期望相对均值行的修正为 $(3k)^h/(3k)_h=1+O(b^2)$，其中 $(x)_h=x(x-1)\cdots(x-h+1)$。配合上界即得结论。
+取参考行 $R_a$，置 $J=Q[R_a,\cdot,\cdot]$，$L=J[R_a]>0$。实根性和极化给出
+\[
+ |Q[x,y,z]|\le C L\,\|x\|_a\|y\|_a\|z\|_a,\qquad
+ \|x\|_a=\frac{|J(R_a,x)|+\sqrt{J(R_a,x)^2-LJ[x]}}{L}. \eqn{5}
+\]
+沿 $R_a$ 分解后，在正交补上，$Q[(tR_a+x)^3]$ 的判别式给出 $|Q[x^3]|\le2(-J[x])^{3/2}/\sqrt L$。把各方向分别缩放到单位长度再极化，零长度取极限。若 $\lambda$ 充分小，$\|R_t\|_a=O(1)$。当另两行 $v,w$ 相互为 $1+O(b)$ 时，$\|R_v-R_w\|_a=O(b)$。确实 $J[R_v-R_w]=T_{vw}+T_{wv}-2=O(b^2)$，而 $J(R_a,R_v-R_w)=O(b)$ 由 (4) 在 $R_a$ 上取值得到。又 $\|e_j\|_a\ll G_{vj}$，可用 $J[R_w]\asymp1$ 的签名界比较 $J(R_a,e_j)$ 与 $J(R_w,e_j)$。
+
+\ph{同一参考下的两个差}若三行全都局部（六个比值均为 $1+O(b)$），则每个差在任意同一参考下皆为 $O(b)$。事实上 (3)(4) 给出 $T_{ac}+T_{ca}=2+O(b^2)$。所以三个 $V_a$ 之和至少为 $3-O(b^2)$。对六个有序上界 $T_{ac}^2/T_{vc}$ 求和，用 $x^2/y=2x-y+(x-y)^2/y$ 得总和 $6+O(b^2)$。故每项非负余量都是 $O(b^2)$，特别地 $J(R_a,R_v)^2-LJ[R_v]=O(b^2)$。连同 $L-J(R_a,R_v)=O(b)$ 即得结论。
+
+\clearpage
+\fontsize{12.15}{21.15}\selectfont\setlength\parskip{7.2pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{03}{未匹配概率相近时的刚性}
+\ph{引理 2}若两行满足 $X_v/X_w\to1$，则 $T_{vw},T_{wv}\to1$。列侧同理。
+\ph{证明}对虚拟坐标使用 (4)。两比值有界，且在极限中 $T_{vw}+T_{wv}=2$，因为 $(1-t)^2\le1-tT_{wv}+o(1)$，而较大的比值至少为 $1-o(1)$。若结论失败，沿子序列可将两比值定向为 $1+h,1-h$，其中 $0<h\le1$ 固定。
+下一节将证明，可先把 $h$ 降至任意小的固定正数范围。每个中心取一个支撑列。由 (H)，该列含有 $\Omega(k)$ 条真实行，它们与中心的双向比值均为 $1+O(b)$。从两侧各取固定的 $\ell$ 行。两组不交，否则 (4) 将两个中心联系起来。所有虚拟坐标比趋于 $1$。在任一跨组比值中先用 (4) 改变第二个指标，再用反向比值及极限和为 $2$ 改变第一个指标。因此组内比值都趋于 $1$，组间比值趋于上述两个常数。
+\subt{有限个位置的极限}
+设 $V$ 为这 $2\ell$ 个选定行之和，$P(x)$ 为对坐标之积沿未选行求导后再除以 $\per M$ 的多项式。对选定指标集 $I$ 构造
+\[
+ D(t)=\left.\prod_{j\in I}(\partial_{R_j}+t)P(x)\right|_{x=V}
+ =\sum_{S\subseteq I}\frac{t^{|S|}}{|S|!}\,\F_S[V^{|S|}].\eqn{6}
+\]
+这里 $\F_S$ 只留出 $S$ 中的位置，$\F_\varnothing=1$。选取这些位置的 $t$ 后，余式是 $|S|$ 次齐次式。沿 $V$ 求 $|S|$ 次导数得到它在 $V$ 处取值的 $|S|!$ 倍。$D(-t)$ 实稳定，因为 $\partial_R-t$ 保持稳定性，在上半平面中对数导数的虚部非正，而 $t$ 的虚部为正。最后在实向量处取极限。于是 $D(t)=\prod(1+\lambda_j t)$，$\lambda_j\ge0$，且 $\sum\lambda_j=D'(0)=O_\ell(1)$。系数非负，故任意选定向量的混合插入都一致有界。
+因而可取所有这些系数的共同极限。将各选定行当作独立标签，极限型仍满足签名与实根性质，这是稳定性在非负线性代换和系数极限下的封闭性。
+
+\ph{稳定性细节}若 $P$ 实稳定且系数非负，在虚部为正的点 $x$ 处，$P(x+zR)$ 对正方向 $R$ 的全部根严格在下半平面。对数导数是根所对应倒数项之和，故在 $z=0$ 虚部严格为负（非常数情形）。一般非负方向由正方向逼近。系数收敛时稳定性保留或极限恒零，可在假定的内部零点处沿复直线取小圆，用一元多项式根的连续性说明。齐次型沿实向量加正方向所得切片因实系数只有实根。特别地，$H[x+t y]$ 的判别式给出第 2 节的半正定式。
+
+\clearpage
+\fontsize{12.15}{22.25}\selectfont\setlength\parskip{7.2pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{04}{从任意间隙降到小间隙}
+\ph{为什么总能找到中间水平}设 $T_{vw}\to1+h$。取相对于 $h$ 充分小的常数 $\alpha>0$。若没有 $t$ 满足 $1+\alpha\le T_{vt}\le1+2\alpha$，则行分为非空两部 $L,U$，分别低于和高于这一区间。对 $x\in U,y\in L$，由 (4) 在 $R_v$ 上取值，
+\[
+ \frac{1+2\alpha}{1+\alpha}\le\frac{T_{vx}}{T_{vy}}
+ \le\frac{1+\sqrt{(T_{xy}-1)^2+2b^2 T_{xy}}}{T_{xy}} .
+\]
+故 $T_{xy}\le1-c_\alpha$，$T_{yx}\ge1+c_\alpha/2$。两部不能共用支撑列。因 $B$ 双随机，这给出两个互不连接的平衡块。然而对任意两个互不连接的平衡块，行集记为 $L,U$、列集记为 $L',U'$，有
+\[
+ \frac{\sum_{x\in U,y\in L}(T_{xy}-T_{yx})}{|U||L|}
+ =\frac{\sum_{y\in L}X_y}{|L|}-\frac{\sum_{x\in U}X_x}{|U|}. \eqn{7}
+\]
+事实上，(2) 中两个交叉 $g$ 和相等。每个 $(r-1)$ 匹配在每个块内留下的空行数与空列数相同，故两次都计入两个块的空行数之积，乘以 $k/Z$。右侧为 $O(b)$，矛盾。
+取这样的 $t$。由 (4)，$G_t/G_v=1+O(\alpha)$ 逐坐标成立，所以 $T_{wt}\le1-h/2$。对 $z=T_{ab}\ge1$，由 (4) 有 $X_b/X_a\ge z/(1+\sqrt{f_{ab}})\ge z/(z+b\sqrt{2z})\ge1-\sqrt{2}b$。应用于 $v,t$ 和 $t,w$，可得 $X_t/X_v\to1$。沿子序列以 $v,t$ 取代 $v,w$，新间隙属于 $[\alpha,2\alpha]$。
+\subt{极限中的组内平均}
+取前页的极限型。若 $X,Y$ 为同组行，$Z'$ 为任意第三行，令 $D=X-Y$。二次型 $Q[Z',\cdot,\cdot]$ 在 $X,Y$ 上的三个值都是 $1$，因此 $D$ 属于其核。三行估计保证 $Q[(Z')^3]\ge1/2$，因为新间隙很小。在 (5) 中以 $Z'$ 为参考得 $Q[D,D,V]=0$，对每个标签 $V$ 成立。
+把 $X,Y$ 都换成均值，目标值及所有一次替换值均不变。两位置都保留时变化为 $Q[D,D,V]/4$，其中一个位置留空时使用核关系。若供体改变，则用同组比值相等。下一页说明何以可重复此步。
+
+\ph{核的使用}例如第三行改为 $V$ 后，平均前后之差的绝对值是 $|Q[D,D,V]|/4$。若把第一位置改为 $V$，第二位置由 $Y$ 改为均值，差是 $Q[Z',V,D]/2=0$。两位置互相替换时，直接用三个初始配对都为 $1$。故此论证同时保持归一化值、组内比值和组间比值。
+
+\clearpage
+\fontsize{11.95}{20.2}\selectfont\setlength\parskip{7pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{05}{整数采样与两组平均}
+\ph{重复平均的依据}在选定的有限个位置，任一双随机混合都能由整数分配在期望中逼近。具体地，将混合矩阵写成置换矩阵的凸组合。可在其正支撑上用 Hall 条件找置换，减去其最小权重并迭代。把组合系数取整为分母 $k$ 的数，使和仍为 $1$，得到整数配额 $m_{it}$，表示来源行 $t$ 给位置 $i$ 的单位数。每个来源行独立随机分配。
+对一个积和式单项中取自同一来源的 $h$ 个不同真实列，系数为 $\prod_i m_{it}/(k)_h$，至多是独立均值展开相应项的 $1+O_\ell(1/k)$ 倍。虚拟条目不变。极小性及有界系数遂保证极限型在每个双随机混合上均至少为 $1$。故在保值的两行平均之后，三行估计仍成立。循环遍历组内各对并取平均。每一步使系数向量的平方范数之和减少两向量距离平方的一半。故每步变化趋零，每轮起点的任一极限在组内均相等。由组内总和不变，极限只能是各组均值。
+\ph{两组混合}令 $F_j$ 是放入 $j$ 行第一种均值和 $2\ell-j$ 行第二种均值的值，取方向使 $F_\ell=1$、$F_{\ell\pm1}=1\pm h$，这里 $h$ 已缩小。将两均值记作 $U,V$，则 $\F_I[(zU+V)^{2\ell}]$ 由稳定性和非负性只有非正实根。展开得 $C(z)=\sum_j\binom{2\ell}j F_jz^j$。令 $x=\ell(1+h)/(\ell+1)$，将 $C(z/x)$ 归一化为概率生成函数。分解为一次因子后，它是独立伯努利变量之和 $N$ 的生成函数，概率 $f_j$ 满足
+\[
+ f_\ell=f_{\ell+1},\qquad L=f_{\ell-1}/f_\ell\le1-h^2 .
+\]
+对参数 $a$ 的一项，记总数为 $\ell-1,\ell,\ell+1$ 时它成功的条件概率为 $u,v,w$。删去该项后的分布对数凹，故 $u\le v\le w$（逐次卷积一次伯努利分布即保对数凹）。由
+\[
+ (1-a)v=aL(1-u),\quad (1-a)w=a(1-v)
+\]
+得 $v\le a\le w$，$(1-L)a(1-a)\le(1-L)w(1-u)\le w-u$。求和得 $\ell\le\mathbb EN\le\ell+1$，$\Var N\le2/h^2$。由切比雪夫不等式知众数质量 $f_\ell\gg_h1$，且 $\mathbb E x^{N-\ell}=O_h(1)$，因为在 $0\le t\le\log x$ 上每项对数矩母函数二阶导数为 $a(1-a)e^t/(1-a+ae^t)^2\le 2a(1-a)$。于是
+\[
+ 4^{-\ell} C(1)=4^{-\ell}\binom{2\ell}\ell\,\E x^{N-\ell}/f_\ell
+ =O_h(\ell^{-1/2}).
+\]
+这里 $4^{-\ell}\binom{2\ell}\ell=\prod_{j=1}^{\ell}(1-1/(2j))\le (\ell+1)^{-1/2}$。充分大的固定 $\ell$ 使全体平均的值小于 $1$，矛盾。引理 2 得证。\done
+
+\src{细节。若删项后的质量序列为 $p_j$，则条件胜算正比于 $p_{j-1}/p_j$。将 $(1-a)p_j+ap_{j-1}$ 代入对数凹性，交叉项为 $a(1-a)(p_jp_{j-1}-p_{j-2}p_{j+1})\ge0$。上文还用了 $(1-L)w(1-u)=(w-v)(1-u)+v(v-u)$。确定性项直接成立。}
+
+\clearpage
+\fontsize{12.15}{22.25}\selectfont\setlength\parskip{7.2pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{06}{两类空点估计}
+\ph{同侧空点}以 $I_x$ 表示顶点 $x$ 未匹配的指示变量。同侧不同顶点的 $I_x,I_y$ 负相关。可取两份独立匹配，固定去掉颜色后的并图。仅出现在一份匹配中的边组成交替路和偶圈。偶长路的方向独立等可能，奇长路中各有一半由一种颜色多占一边。两个同侧端点若在同一路上则空缺状态相反，若分属两条奇长路则是无放回抽样，其余非确定情形独立。等价地，对 $(I_x-I'_x)(I_y-I'_y)$ 先取条件期望即得结论。
+\[
+ \begin{gathered} R(x,y)=1-\frac{\E I_x I_y}{X_x X_y}\quad(x\ne y),\quad R(x,x)=0,\quad 0\le R(x,y)\le1,\\
+ \sum_y X_y R(x,y)=1-X_x,\quad
+ \Var\sum_{y\in J}I_y\le\sum_{y\in J}X_y .\end{gathered} \eqn{8}
+\]
+其中的求和恒等式来自同侧恰有 $d$ 个空点。将 (4) 中的坐标换成虚拟列上均匀向量，并保留柯西不等式中的第二个因子，可得
+\[
+ \left(1-T_{xy}\frac{X_x}{X_y}\right)^2\le
+ f_{xy}\left(1-T_{xy}\frac{\E I_xI_y}{X_y^2}\right)\qquad(x\ne y). \eqn{9}
+\]
+此处 $s^2 H^{xy}[e_D]=\E I_xI_y$，其中 $e_D$ 是虚拟列上的均匀概率向量。和中保留重复虚拟列对应的零项，故 $d=1$ 时仍成立。若 $T_{xy}=1+O(b)$，令 $e=1-T_{xy}X_x/X_y$。由 $e^2\le Cb^2(R(x,y)+|e|)$ 得
+\[
+ X_y=X_x\left(T_{xy}+O(b^2+b\sqrt{R(x,y)})\right). \eqn{10}
+\]
+\ph{异侧空点}对矩形矩阵也记 $Z_j(D)=\sigma_j(D)$，取 $Z_0(D)=1$，简写 $Z_j=Z_j(A)$。同样的着色论证给出
+\[
+ \frac{Z_{r-1}(A-v)}{Z_{r-1}}\ge X_v,\qquad
+ Z_{r-1}(A-v-j)Z_r\ge Z_{r-1}(A-v)Z_r(A-j). \eqn{11}
+\]
+这次两种颜色的匹配大小为 $r-1,r$，故奇长路中大匹配占优的多一条，先得第一式。再要求 $v$ 在小匹配中空缺。如果这固定了一条奇长路，其余奇长路两色数相同。若列 $j$ 是同一路的另一端，它也在小匹配中空缺。否则它在小匹配中空缺的机会至少同样大。按未着色的并求和即得第二式。
+
+\clearpage
+\fontsize{12}{20.35}\selectfont\setlength\parskip{7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{07}{最大空点概率与局部坐标}
+置 $\bar g=n^{-2}\sum_{v,j}g_{vj}$。对 (3) 全局平均给出 $\bar g\ge p-b^2$。计数 $(r-1)$ 匹配留下的空点对，得到
+\[
+ \bar g=\frac{k(d+1)^2 Z_{r-1}}{n^2 Z},\qquad
+ T_{0v}=\frac{k(d+1)Z_{r-1}(A-v)}{np Z}\gg X_v/s .
+\]
+依次使用 (11) 的第二式与第一式，得到
+\[
+ g_{vj}\ge \frac{k Z_{r-1}(A-v)}{Z} X_j
+ \ge \frac{k Z_{r-1}}{Z}X_v X_j
+ =\bar g\left(\frac d{d+1}\right)^2\frac{X_v X_j}{s^2}.
+\]
+这里 $d/(d+1)\ge1/2$。按 $B_{vj}$ 求和，再在 $H^{v0}$ 中以 $R_0$ 作参考，用 $H^{v0}(j,0)\le 2G_{vj}G_{v0}/T_{0v}$，分别得到
+\[
+ X_v\sum_j B_{vj} X_j\ll s^2,\qquad
+ P_{vj}\ll s^2 G_{vj}. \eqn{12}
+\]
+\ph{引理 3}有 $q=o(b)$。取 $u$ 使 $X_u=q$，必要时转置。令 $v$ 最大化 $T_{uv}$。因 $T_{uv}\ge1$，(4) 保证 $X_v/q\to1$，引理 2 遂给出 $T_{uv}=1+o(1)$。若 $w\ne v$ 与 $v$ 共用一列，$T_{vw}=1+O(b)$，故 $T_{uw}=1+o(1)$。在 $H^{vw}$ 的签名不等式中用 $R_v$ 作参考，得
+\[
+ \left|1-\frac{T_{vw}T_{uv}}{T_{uw}}\right|
+ \le\sqrt{f_{vw}}\sqrt{1-\frac{T_{vw}H^{vw}[R_u]}{T_{uw}^2}}=o(b).
+\]
+末项用三行估计。若 $u=v$ 或 $u=w$，第二个根号分别为 $0$ 或 $\sqrt{f_{vw}}$。由极大性 $T_{vw}\le1+o(b)$。在 (3) 中对有共同支撑的 $v,w$ 取反向交换，得 $g_{wj}-g_{vj}\le o(b)$，这里 $|X_v-X_w|=O(bq)$。按 $B_{vj}B_{wj}$ 求和得 $X_v-\sum B_{vj}X_j\le o(b)$。代入 (12) 和 $s=o(b)$ 即得结论。\done
+\ph{局部性}固定一条支撑边 $ui$。记 $L_v=T_{uv}-1$，$C_j=T^\col_{ij}-1$。称 $L_v=O(b)$ 的行为局部行，列同理。所有常数均可依赖固定的局部宽度系数。若 $v$ 局部且 $vj$ 为边，则 $j$ 也局部。确实 $g_{uj},g_{vi}=1+O(b)$ 来自 (4)，对 $ui,vj$ 分别做列侧的 (3)，即可控制两个列替换比值。反向结论同理。对局部行和局部列，$g_{vj}=1+O(b)$，无须格子为正。
+
+\ph{常数约定}只要局部宽度系数固定，(4) 允许更换参考行。以 $v,w$ 局部为例，$G_v/G_w=1+O(b)$ 逐坐标成立，故对 $R_v$ 取值即得 $T_{vw}=1+O(b)$。后面只需沿固定步数的邻接关系传递这一性质。所有 $o(\cdot)$ 均对当前固定常数下所选的指标一致。
+
+\clearpage
+\fontsize{11.9}{20.8}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{08}{虚拟列的校正与局部斜率}
+固定充分小的常数 $\gamma>0$。若 $|C_j|\le\gamma$，则 $j$ 和任何局部列之间的双向比值均为 $1+O(\gamma)+O(b)$，由 (3)(4) 可知。行侧相同。取 $\gamma$ 足够小使第 2 节的三行估计可用。
+\ph{引理 4}若 $a,l$ 分别是局部行、局部列，$j\ne l$，$|C_j|\le\gamma$，则
+\[
+ s H^{a0}(j,l)=X_j+O(bX_j+P_{aj}).\eqn{13}
+\]
+\ph{证明}以 $\widetilde H$ 表示转置后的型。求 $G_{0j}$ 时沿真实行 $a$ 展开，得
+\[
+ X_j/s=\sum_{\substack{t\ {\rm real}\\t\ne j}}M_{at}\widetilde H^{jt}(a,0)
+                      +P_{aj}/s .
+\]
+和中出现的 $t$ 均为局部列。若 $t\ne l$，将 $j,t,l$ 留空，差 $\widetilde H^{jt}(a,0)-\widetilde H^{jl}(a,0)$ 是在三次型中插入转置行差 $\widetilde R_l-\widetilde R_t$ 与坐标 $a,0$。以 $j$ 作参考，(5) 把它控制在 $O(b)G_{al}G_{0l}=O(bX_j/s)$ 内。实系数之和为 $p-M_{aj}=1+O(b)$。用 $\widetilde H^{jl}(a,0)=H^{a0}(j,l)$ 即得 (13)。\done
+将 (13) 对局部行 $c$ 的权重求和，略去 $l=j$ 的零项，并补入虚拟列的贡献 $P_{aj}$，得到
+\[
+ sH^{a0}(j,R_c)=X_j+O(bX_j+P_{aj}). \eqn{14}
+\]
+\ph{引理 5}对局部行 $a,c$ 以及局部列 $j$，有
+\[
+ G_{aj}=T_{ca}G_{cj}+O(b^2),\qquad
+ g_{vj}=g_{ui}+L_v+C_j+O(b^2)\quad(v,j\text{ local}). \eqn{15}
+\]
+\ph{证明}取 $a\ne c$，$\lambda=G_{cj}/G_{aj}=1+O(b)$，$y=R_a-\lambda R_c$。于是 $H^{ac}(j,y)=0$。沿列 $j$ 展开 $G_a(y)$ 得
+\[
+ 1-\lambda T_{ca}=G_{aj}y_j+
+ \sum_{t\ne a,c\ {\rm real}} M_{tj}H^{at}(j,y)+sH^{a0}(j,y).
+\]
+首项是 $O(b^2)$，由 (12)(14) 和 $q=o(b)$，末项是 $o(b^2)$。中间每一项中的 $H^{at}(j,y)$ 等于 $Q[e_j,y,R_c-R_t]$，因为减去的是零。三行都局部，两个行差在 (5) 中均为 $O(b)$，故得第一式。再按行、列各用一次，并利用局部 $g_{vj}=1+O(b)$，即得第二式。\done
+
+\clearpage
+\fontsize{12.15}{20.85}\selectfont\setlength\parskip{7.2pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{09}{一次换行的三个误差}
+将局部行 $v$ 换成另一局部行 $w$ 的拷贝，原位置仍记为 $v$。新矩阵上的匹配概率加撇号。新矩阵的列和可能改变，归一化常数之比仍恰为 $T_{wv}=1+O(b)$，因为增广计数公式无需正则性。
+\ph{引理 6}在未动的局部行 $t$ 与局部列 $j$ 之间，有
+\[
+ W'_{tj}=W_{tj}(1+O(b^2)). \eqn{16}
+\]
+对 $t\ne v$ 且 $|L_t|\le\gamma$ 的行，以及 $|C_j|\le\gamma$ 的列，分别有
+\[
+ X'_t=X_t(1+O(b)),\qquad
+ X'_j=X_j+O(bX_j+P_{vj}).\eqn{17}
+\]
+任何真实列均有 $X'_j\ll X_j$。被换行满足 $W'_{vj}=B_{wj}g_{vj}/T_{wv}$。
+\subt{实边的一阶项为什么消失}
+对 $t\ne v,w$，在 $v,t,w$ 的三次型中，用 (5) 控制 $Q[e_j,R_w-R_v,R_w-R_t]$，再用 (15)，得到
+\begin{align*}
+ H^{vt}(R_w,j)
+ &=G_{vj}+G_{tj}-G_{wj}+O(b^2)\\
+ &=T_{wv}G_{tj}+O(b^2).
+\end{align*}
+最后一等式用 $(T_{wv}-1)(G_{wj}-G_{tj})=O(b^2)$。若 $t=w$，左侧就是 $G_{vj}$。乘以 $M_{tj}/T_{wv}$ 得 (16)，其中 $G_{tj}$ 有正下界。
+\subt{空点的误差}
+对行 $t$，比较 $H^{vt}(R_w,0)$ 与 $G_{t0}$。当 $t\ne w$ 时两者之差为 $Q[e_0,R_w,R_w-R_v]$。以 $t$ 作参考，由 (5) 及 (4) 的 $G_{w0}\asymp G_{t0}$ 得 $O(b)G_{t0}$。当 $t=w$ 时直接用 (4)。列侧由 $T_{wv}X'_j=sH^{v0}(j,R_w)$ 和 (14) 得出。
+对任意列，签名界给出 $T_{wv}X'_j\le 2X_j T_{w0}/T_{v0}$。两比值 $T_{w0},T_{v0}$ 的虚拟部分相等，真实部分均为局部列 $X_l/s$ 的加权和，权重之和为 $p$。这些 $X_l$ 由 (4) 彼此可比。故得全局列界。\done
+
+\ph{所需精度}若切割的跨边总权重是 $o(k)$，(16) 中的 $b^2=1/k$ 正好使加总误差趋于零。若只知道坐标比相差 $O(b)$，同一估计会要求跨边总权重为 $o(\sqrt{k})$。下面的阈值求积只需给出前一种界。
+
+\clearpage
+\fontsize{11.9}{20.55}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{10}{切割方向与局部未匹配质量}
+现在固定行 $u$ 及其任一支撑列 $i$。后面的切割始终在行侧进行。设
+\[
+ \zeta=g_{ui}-1,\quad m_v=\sum_j B_{vj}X_j,\quad
+ \sigma\in\{-1,1\},\qquad \sigma\big((1-\zeta)X_i-X_u\big)\le0 .
+\]
+取 $a_v=\sigma L_v/b$，$S(t)=\{v:a_v\ge t\}$。预先固定 $\epsilon>0$，记 $I_+=[\epsilon/4,\epsilon/2]$。定义
+\begin{align*}
+ D(S)&=\sigma\sum_{v\in S}(m_v-X_v),\qquad M(S)=\sum_{v\in S}(m_v+X_v),\\
+ D_\gamma(S)&=\sum_{v\in S,j} B_{vj}(X_v+X_j)
+ \ind_{\{|L_v|>\gamma\ \mathrm{or}\ |C_j|>\gamma\}} .
+\end{align*}
+\panel{\textbf{引理 7.} 对所有 $t\in I_+$ 及 $S=S(t)$，存在与 $n,k,t$ 无关的 $c>0,C<\infty$，使得
+\[
+             D(S)+cb M(S)+cD_\gamma(S)\le Cb . \eqn{18}
+\]
+常数可以依赖 $\epsilon,\gamma$ 及 (H) 的常数。此估计的作用是同时控制切割内的空点和远离参考行、列的空点。}
+\ph{局部部分}固定充分大的 $K$，先处理 $v\in S$ 且 $|L_v|\le Kb$。其所有支撑列均局部。将 (15) 按 $B_{vj}$ 平均，得
+\[
+ \sum_j B_{vj}C_j=-\zeta-L_v-X_v+O_K(b^2)=-\zeta-L_v+o(b).
+\]
+将 (10) 分别用于 $u,v$ 和 $i,j$，再用 $\sigma$ 的选择及 $\sigma L_v\ge\epsilon b/4$，可得
+\begin{align*}
+ \sigma(m_v-X_v)
+ &\le -\tfrac{\epsilon}{4}b(X_i+X_u)+o(b)(X_i+X_u)\\
+ &\quad+C_K b\left(X_u\sqrt{R(u,v)}+
+             X_i\sum_j B_{vj}\sqrt{R(i,j)}\right).
+\end{align*}
+这里 $X_v/X_u=1+O_K(b)$，$X_j/X_i=1+O_K(b)$。用 $\sqrt z\le \tau+z/(4\tau)$，先取 $\tau$ 足够小，再对 $v$ 求和。由 (8) 和 $\sum_v B_{vj}=1$，含 $R$ 的总误差为 $O_K(b)$。负主项留下 $-cb\sum (m_v+X_v)$。本部分没有 $D_\gamma$ 贡献。
+
+\clearpage
+\fontsize{12.15}{21.85}\selectfont\setlength\parskip{8.2pt}
+\setlength\abovedisplayskip{12.0pt}\setlength\belowdisplayskip{12.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{11}{远端质量与坏行的总量}
+\ph{远端部分}若 $v\in S$ 且 $|L_v|>Kb$，每条支撑边 $vj$ 均满足 $\sigma C_j<0$，只要 $K$ 充分大。说明如下。若某序列上 $\sigma L_v/b\to\infty$，取 $\sigma=+1$ 时，在 $ui$ 应用 (3) 得
+\[
+ g_{vi}\ge g_{ui}+1-T_{vu}-O(q+b^2)=1+\omega(b).
+\]
+这里 $\omega(b)$ 表示正量除以 $b$ 后趋于无穷。若 $C_j\ge0$，列侧 (4) 蕴含 $g_{vj}\ge(1-O(b))g_{vi}$，与 (H) 矛盾。取 $\sigma=-1$ 时，在 $vj$ 反向应用 (3) 得 $g_{uj}\ge 1+\omega(b)$。若 $C_j\le0$，由 $T^\col_{ji}\ge1-2b^2$ 又有 $g_{ui}\ge(1-O(b))g_{uj}$，同样矛盾。
+因此由 (4) 及 $\sigma$ 的定义可得常数与 $K$ 无关的单侧比较
+\[
+ \begin{array}{lll}
+ \sigma=+1:& X_v\ge(1-O(b))X_u,&X_j\le(1+O(b))X_i\le(1+O(b))X_u,\\
+ \sigma=-1:& X_v\le(1+O(b))X_u,&X_j\ge(1-O(b))X_i\ge(1-O(b))X_u.
+ \end{array} \eqn{19}
+\]
+若 $|L_v|>\gamma$ 或 $|C_j|>\gamma$，对应的第一步比较由引理 2 有一致的严格间隔。例如 $T_{uv}\ge1+\gamma$ 时 $X_v/X_u\ge1+c_\gamma$，否则可取趋于 $1$ 的子序列。故这些边满足 $\sigma(X_j-X_v)\le-c_\gamma(X_v+X_j)$。
+\ph{其余远端边}只需考虑 $\sigma(X_j-X_v)>-b(X_v+X_j)$ 的边。由 (19) 可得 $X_v/X_u=1+O(b)$、$X_j/X_v=1+O(b)$。对这些行 $R(u,v)$ 有正的统一下界。确实，令 $t=T_{uv}$、$y=tX_u/X_v$，由 (9) 得
+\[
+ (1-y)^2\le \big((1-t)^2+2tb^2\big)(1-y+yR(u,v)).
+\]
+当 $t$ 很小时，宜反向应用这个不等式。若 $t<1$，令 $t'=T_{vu}\ge1+(K-2b)b$，并交换 $u,v$。于是可设 $t\ge1+(K-2b)b$。又 $y\le2$，故 $t\le 2+O(b)$。增大 $K$ 可使 $y-1\ge(t-1)/2$，从而 $R(u,v)\gg1$。
+由 (8) 这些行的 $\sum X_v=O(1)$。坏边上的误差为 $O(b)X_v$，按 $B_{vj}$ 加权共 $O(b)$。与局部估计合并即证 (18)。\done
+
+\ph{误差的来源}在 (19) 中，两个参考概率 $X_i$ 和 $X_u$ 的比值事先未必接近。只有在坏边上还满足反向的近似比较，才能把 $X_v$ 与 $X_u$ 夹在相对宽度 $O(b)$ 的区间内。这里用的是同侧总量 (8)，所以常数不含矩阵阶数 $n$。
+
+\clearpage
+\fontsize{12.15}{22.65}\selectfont\setlength\parskip{8.2pt}
+\setlength\abovedisplayskip{12.0pt}\setlength\belowdisplayskip{12.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{12}{从稀疏区间提取两个切割}
+\ph{反设}若定理失败，由 (3)(4)，缩小一个固定的 $\epsilon>0$ 后，可沿子序列取到行 $u$ 满足
+\[
+                  \#\{v:|a_v|\le\epsilon\}<k . \eqn{20}
+\]
+事实上，若 $|T_{uv}-1|\le\epsilon b$，反向误差至多为 $\epsilon b+O_\epsilon(b^2)$。用第 10 节的符号，置 $\Pi=BB^\top$，$c(S)=\sum_{v\in S,w\notin S}\Pi_{vw}$。直接展开得
+\[
+ D(S)=\sigma\sum_{v\in S,w\notin S,j}B_{vj}B_{wj}(g_{vj}-g_{wj}).
+\]
+令 $I_-=-I_+$。若 $t\in I_+\cup I_-$，跨过切割且 $\Pi_{vw}>0$ 的两行都局部。确实，共用一列使 $T_{uv}/T_{uw}=1+O(b)$，二者又分处 $1+\sigma bt$ 两边。由 (15)，
+\[
+ D(S(t))=b\sum_{a_v\ge t>a_w}\Pi_{vw}(a_v-a_w)+O(b^2)c(S(t)).\eqn{21}
+\]
+在 $I_+$ 上由 (18) 有 $D\le Cb$。在 $I_-$ 上与任一正阈值比较，变化只涉及 (20) 的行，每项绝对值至多 $2q$。故两区间上 $D/b\le C+2kq/b=o(k)$。两个区间分别求积。
+\ph{短距离与长距离}固定 $0<\xi<\epsilon/4$。若 $a_v-a_w<\xi$，两端都在 (20) 中，能穿过的阈值长度小于 $\xi$，故对 $\int_I c(S(t))\,dt$ 至多贡献 $\xi k$。其余行对用 (21) 控制，故
+\[
+ \int_I c(S(t))\,dt
+ \le \xi k+\xi^{-1}\left(o(k)+O(b)\int_I c(S(t))\,dt\right).
+\]
+先固定 $\xi$ 吸收最后一项，取上极限后令 $\xi\downarrow0$。故可各选一个阈值 $t_\pm\in I_\pm$，使 $S_\pm=S(t_\pm)$ 满足
+\[
+ c(S_\pm)=o(k),\qquad M(S_\pm)=o(1/b),\qquad D_\gamma(S_\pm)=o(1).\eqn{22}
+\]
+后两项的理由如下。由 (21)，$D(S_+)\ge-O(b^2)c(S_+)=-o(1)$，代入 (18) 即可。从 $S_+$ 变到 $S_-$，新增行均局部，邻列亦局部，增加的质量至多 $2kq=o(1/b)$，远端质量不变。
+
+\clearpage
+\fontsize{12.15}{19.75}\selectfont\setlength\parskip{7.2pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{13}{选择权重集中在各自一侧的两行}
+\ph{区间外仍有局部行}存在一行 $x$ 满足 $\epsilon<|a_x|\le H$，其中 $H$ 是充分大的固定常数。否则，因共列行的坐标比为 $1+O(b)$，从 $|a|\le\epsilon$ 出发不能一步到达 $|a|>H$。因此 $u$ 所在连通分量的所有行都在 (20) 内，分量大小小于 $k\le n$。此处连通指二分支撑图的连通性。
+取包含区间外行的另一个分量。沿共列的每一步，$\log T_{uv}$ 的变化是 $O(b)$，故第二分量的各行均在同一侧。若 $T_{uv}>1+Hb$，则 $T_{vu}\le (1+Hb)^{-1}$。若 $T_{uv}<1-Hb$，则 $T_{vu}\ge1+Hb-2b^2$。把 $T_{vu}$ 的第二指标换为第一分量中的任一行，至多乘上 $1+O_\epsilon(b)$。取 $H$ 充分大，由 (3)(4) 得两分量间所有正反向替换比值之差同号，绝对值至少 $cb$。这与 (7) 的右边至多为 $2q=o(b)$ 矛盾。
+\ph{选取切割}若 $a_x>\epsilon$ 取 $S=S_+$，否则取 $S=S_-$。两侧各有一个局部行（$u$ 或 $x$），到阈值的距离至少 $\epsilon/4$。设 $h_j=\sum_{t\in S}B_{tj}$，并固定列集
+\[
+ J=\{j:h_j\ge1/2\},\qquad
+ B(S,J^c)+B(S^c,J)=\sum_j\min(h_j,1-h_j)\le2c(S)=o(k).
+ \eqn{23}
+\]
+这里 $B(E,F)$ 表示子矩阵元素之和。由 (22) 还得 $\sum_{j\in J}X_j=o(1/b)$ 且 $\sum_{j\in J,\ |C_j|>\gamma}X_j=o(1)$，因为 $h_j\ge1/2$。
+\ph{挑选行}对上述每个局部行 $z$，$\Pi_{zy}>0$ 时 $a_y$ 一致有界。把 (15) 的行差按 $B_{zj}B_{yj}$ 求和，得
+\[
+ a_z-\sum_y \Pi_{zy}a_y=\sigma(m_z-X_z)/b+O(b)=o(1).
+\]
+因而 $\Pi_{z\cdot}$ 至少有固定正质量留在本侧，否则其均值与 $a_z$ 相差至少 $\epsilon/4-o(1)$。由 (H)，$\Pi_{zy}\le\max B_{tj}=O(1/k)$。两侧分别至少有 $\Omega(k)$ 个局部行可选。再用 (23) 取到
+\[
+       v\in S,\quad w\notin S,\qquad B_v(J^c)+B_w(J)=o(1).
+       \eqn{24}
+\]
+
+\src{图中左侧为替换前，右侧为替换后。红色虚线表示总权重为 $o(1)$ 的去向。位置 $v$ 从 $S$ 移出后，使用行 $w$ 的权重，列集 $J$ 保持不变。}
+
+\clearpage
+\fontsize{11.9}{21.05}\selectfont\setlength\parskip{7.5pt}
+\setlength\abovedisplayskip{11.0pt}\setlength\belowdisplayskip{11.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{14}{用整数守恒完成证明}
+用 (24) 的 $w$ 替换 $v$。比较时保留原列集 $J$，将行集改为 $S'=S\setminus\{v\}$，故复制的行在新切割的外侧。用 $N(E,F)$ 表示匹配在矩形 $E\times F$ 中的边数，$F_E$ 表示 $E$ 中的空点数。每一份匹配都满足
+\panel{\[
+ |S|-|J|=N(S,J^c)-N(S^c,J)+F_S-F_J .\eqn{25}
+\]}
+分别计算 $S$ 和 $J$ 中匹配的顶点数，相减时内部边 $N(S,J)$ 抵消，即得 (25)。对新匹配用 $S',J$ 写同一恒等式。分别按对应的概率分布取期望。下面把四项变化逐一控制。只需证明右侧不能减少一个单位。
+\ph{两类交叉边}不涉及位置 $v$ 的交叉边都在混合列中，因而其端点均局部。由 (16)(23) 及 (H)，两类未动交叉边的期望变化绝对值之和为
+\[
+ O(b^2)\{B(S,J^c)+B(S^c,J)\}=o(1).
+\]
+旧行 $v$ 的流出质量至多为 $O(1)B_v(J^c)$。新位置的流入质量由引理 6 至多为 $O(1)B_w(J)$，因为 $w$ 的支撑列都是局部列。两者均为 $o(1)$，这正是 (24) 的用途。
+\ph{空行项}只需限制其减少量。由 (17)(22)，去掉的行贡献 $X_v$，远端行最多损失其原有概率，故
+\[
+ \E F_S-\E' F_{S'}\le X_v+O(b) M(S)+D_\gamma(S)=o(1).
+\]
+\ph{空列项}只需限制其增加量。令 $\mu=\E F_J=o(1/b)$。远端列由引理 6 的全局列界共贡献 $o(1)$。其余列由 (17) 得到的误差至多为 $O(b\mu)+O(\sum_{j\in J}P_{vj})$。将 $F_J$ 写成 $\mu+(F_J-\mu)$，利用 (8) 及柯西不等式得
+\[
+ \sum_{j\in J}P_{vj}=\E[I_v F_J]
+ \le X_v\mu+\sqrt{X_v\Var F_J}
+ \le X_v\mu+\sqrt{X_v\mu}=o(1).
+\]
+最后一步用了 $X_v\le q=o(b)$。于是新右侧减去原右侧至少为 $-o(1)$，但左侧之差精确等于 $-1$。矛盾排除了 (20)，从而证明定理 1 及其指定列推论。\done
+\end{document}

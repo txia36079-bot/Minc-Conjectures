@@ -1,0 +1,2 @@
+D(P) and the outer-product identity: 12
+(4): 36 ; (7) and (9) each: 756 ; (10): 144

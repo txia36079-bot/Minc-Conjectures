@@ -1,0 +1,699 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,xcolor,fontspec,eso-pic}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Minc 第五猜想的显式度数界},pdfsubject={定量估计与数值核查}}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .35pt
+\definecolor{navy}{HTML}{102E42}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{grey}{HTML}{4B6170}
+\definecolor{tint}{HTML}{E9F5F2}
+\definecolor{ink}{HTML}{182E3B}
+\pagestyle{empty}
+\AddToShipoutPictureFG{\AtPageUpperLeft{%
+\put(65,-40){\sffamily\bfseries\fontsize{9}{11}\selectfont\color{teal}MINC\quad 05\quad\textcolor{grey}{/ \quad 定量研究稿}}%
+\put(530,-40){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{grey}研究笔记 \quad / \quad 供独立审读}}%
+\put(65,-810){\sffamily\fontsize{8.8}{10}\selectfont\color{grey}Ryser 设计猜想 \quad / \quad 常数核查}%
+\put(530,-810){\makebox(0,0)[rb]{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{teal}\thepage}}}}
+\newcommand{\hd}[2]{\ifnum\value{page}>0\relax\fi
+\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\fontsize{18}{25}\selectfont\color{navy}\textcolor{teal}{#1}\hspace{.6em}#2\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\bx}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\yy}{\bm y}
+\newcommand{\zz}{\bm z}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{3pt}
+\renewcommand{\baselinestretch}{1.47}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6.7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6.7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dx}{\mathcal L}
+\newcommand{\Frob}{\mathrm F}
+
+
+
+
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\bt}{\mathsf b}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\nxt}[2]{\newpage\hd{#1}{#2}}
+\pdfbookmark[1]{结论与依赖}{start}
+{\sffamily\bfseries\color{navy}\fontsize{22}{29}\selectfont Minc 第五猜想的显式度数界\par}
+{\sffamily\color{teal}\large 从局部能量到连通图余项的定量推导\par}
+\vspace{6pt}
+记 $\Lambda(n,k)$ 为行列和均为 $k$ 的 $n$ 阶零一矩阵。设 $0<\lambda<k<n$ 且存在 $H\in\Lambda(n,k)$ 满足 $HH^\top=M_0=(k-\lambda)I+\lambda J$，$J$ 是全一矩阵。称这样的 $H$ 为设计。由 $\lambda(n-1)=k(k-1)$ 有 $n\le k^2$。Ryser 猜想要求至少一个设计使积和式最小。
+
+\bx{\textbf{待独立核查的定量命题}\quad 以第 1 节的输入为前提，若
+\[
+                         k\ge 10^{23},
+\]
+则 $\Lambda(n,k)$ 上每个积和式全局极小元都是设计。门槛对 $\lambda=1$ 的射影平面也适用。本稿没有证明这个数接近最优值。}
+\sh{这个数的含义}
+这是一个使大度数结论成立的候选充分条件，给出最小可用阈值的上界。它不要求不同设计有相同的积和式，也没有处理门槛以下全部参数。七阶 Fano 平面有同值的非设计极小元，故刚性结论不能原样延伸到所有阶。
+
+\sh{证明安排}
+令 $A$ 是一个非设计极小元，$B=A/k$。前半部分只研究 $A$，用混合项估计和加权切割推出统一谱隙。后半部分把 $A$ 和 $H$ 的积和式对数相减。令
+\[
+ E=\norm{AA^\top-M_0}_{\Frob}^2,\qquad \delta=E/k^4.
+\]
+四环给出 $\delta/4$。先把误差压到能迫使谱范数下降，再把它压到 $\delta$ 的一个小比例，推出 $\per A>\per H$。
+
+\sh{核查边界}
+这是有条件的研究稿。第 1 节明确列出对 Xia 手稿的依赖，第 7 节处理额外参考行，第 13 至 15 节追踪对数截断，第 19 至 23 节完成相对误差比较。本稿不复核该手稿的数值证明，也没有完成独立同行审读或形式化。随附脚本检查数值主界及参数间的余量。它不能检查推导是否遗漏了项。
+
+\nxt{1}{输入与局部坐标}
+\sh{从 C24 使用的输入}
+本稿采用 Xia 的 C24 定量稿 [1] 所提出的以下两个断言。当 $k\ge10^{16}$，非负整数类的全局极小元均为零一矩阵，且在其支撑上 $|p_{vi}-1|\le70b$，其中 $b=k^{-1/2}$，$p_{vi}=\per B(v\mid i)/\per B$，$B(v\mid i)$ 删去行 $v$ 和列 $i$。因此零一极小元也是整数类的全局极小元。若这两条输入另有阈值 $K_*$，则本稿门槛取 $\max(K_*,10^{23})$。
+
+\sh{记号}
+把行看作列向量，记 $P=BB^\top$，$S=B^\top B$。$F_I$ 是将行集 $I$ 留空、填入所给向量后的积和式除以 $\per B$，它对自由参数对称且多线性。写 $T_{uv}=p_v^\top B_u$，$g_{vw}^2=1-T_{vw}T_{wv}$。固定 $v\ne w$，令
+\[
+ p=p_v,\ d_t=T_{tv},\ d=d_w,\ z=B_v-B_w,\quad M=pp^\top-dF_{vw}.
+\]
+$F_{vw}$ 在此也表示二阶形式的矩阵。由 [2] 第 2 节的符号性、交换与严格 Hall 条件，$p$ 逐格正，$M\succeq0$，$M B_w=0$，$M z=p-dp_w$，$\norm{z}_M=g_{vw}$。另有
+\begin{align}
+ 2-2b^2-d\le T_{vw}\le1/d,\quad
+ |1-dp_{wi}/p_{vi}|\le g_{vw}\le\sqrt{(d-1)^2+2db^2}, \tag{1}\\
+ k(p_{vi}-p_{wi}-p_{vj}+p_{wj})\le 2F_{vw}(e_i,e_j)
+ \quad(A_{vi}A_{wj}=1,\ i\ne j). \tag{2}
+\end{align}
+共享一列时由 (2) 分别在另一列平均，两方向的 $T$ 与一相差至多 $141b$。具体地 $p_{vi}+1\le T_{wv}+p_{wi}+2p_{vi}/k$。$B_{vi}p_{vi}$ 组成双随机矩阵。
+
+\sh{三行比较}
+置 $C=B_w/d,\ X_t=B_t/d_t,\ q_t=X_t-C$。则 $p^\top C=1$，$p^\top q_t=0$。三个不同指标之间的六个 $T$ 与一相差至多 $3\cdot10^{-5}$ 时，使用 [1] 第 3、4 页 (3)、(5)，其中补二次型由三次型冻结第 $t$ 行得到，故
+\[
+ \norm{q_t}_M^2=1-dF_{vw}(B_t,B_t)/d_t^2,\qquad
+ \norm{q_t}_M\le1.0001\,g_{wt}. \tag{3}
+\]
+若 $t=v,w$ 则直接用 $g_{vw},0$。这也是下文改变自由位时使用的局部几何。
+
+\nxt{2}{局部列展开与二阶校正}
+给定列集 $J_0$，下文 $j\in J_0$。取 $1.42b\le s\le290b$，假设对 $v,w$ 和这些列的所有支撑行 $t$ 有
+\[
+ |p_j-1|\le s,\quad |d_t-1|\le s,\quad \norm{q_t}_M\le s.
+ \tag{4}
+\]
+还要求在单列 $j$ 对行对 $(v,t)$ 重作 (4) 时成立，$t$ 遍历该列支撑行且 $t\ne v$。后者只用于估计列的总权。以下令 $f=1.00001$，$\mu_t=B_{tj}/d_t$，$\Lambda_j=\sum_t\mu_t$。故 $b^2\le .5s^2$，$p_j,d_t$ 及其倒数均不超过 $1+2s$。
+
+\sh{归一化}
+对不含 $v,w$ 的额外自由行集 $I$，置 $P_I=d(\prod_{a\in I} d_a) F_{\{v,w\}\cup I}$，$H_0=P_\varnothing=pp^\top-M$。$P_{I+a}(X_a,\cdot)=P_I$。下式中 $D$ 是 $1+|I|$ 个方向的列表，$|I|\le2$，$\sum'$ 略去 $v,w,I$。
+\begin{align}
+ \lambda_I P_I(e_j,D)
+ &= P_I(C,D)-\sum_l D_{lj}P_I(e_j,C,D_{\hat l})
+       +\sum_t'\mu_tP_{I+t}(e_j,q_t,D),\tag{5}\\
+ \lambda_I&= C_j+\sum_t'\mu_t=\Lambda_j-\mu_v-\sum_{t\in I}\mu_t.\notag
+\end{align}
+这是 [1] 第 27 页的列展开，按第 $j$ 列展开 $P_I(C,D)$，冻结行 $t$ 使用该列时把 $C$ 写成 $X_t-q_t$ 即得。
+
+\sh{张量界与列权}
+在 $p^\perp$ 上写 $|D|=\norm{D}_M$。$P_I$ 的 $\ell$ 个有符号方向槽的界是其范数之积乘以下常数，其余槽填 $C$。若另有一个 $e_j$，用第二行。
+\[
+ (1.01,.01,1.01,3.1,10,35),\qquad(1.04,1.04,4.2,13.2,46).
+ \tag{6}
+\]
+沿用 [1] 第 27 页实根与极化证明。更换参考行的六次总代价至多 $210((1+s)^5-1)<.002$。插入 $e_j$ 时用 $e_j=p_j C+e_j^\circ$，$|e_j^\circ|=p_j$。此处张量的额外自由行均来自 (4) 的行集。
+
+\nxt{3}{列权误差和线性余项}
+在 (5) 取 $I=\varnothing$，$D=q_v$，得到
+\[
+ |p_j-dp_{wj}|=|M(e_j,q_v)|\le5s^2.
+ \tag{7}
+\]
+确实 $|(q_v)_j|\le f b^2$，且 $\Lambda_j,\lambda_I^{-1}\le f$ 由粗界可知。右边常数至多 $f(.5 f^2+4.2f)$。对 $(v,t)$ 同样应用 (7)，由列平均 $\sum B_{tj}p_{tj}=1$ 可得
+\[
+ |\Lambda_j-1/p_j|\le 5.1s^2,\quad |\lambda_I^{-1}-p_j|\le8s^2,\quad
+ \Gamma_j:=p_j/\lambda_\varnothing,\quad |\Gamma_j-p_j^2|\le9s^2.
+ \tag{8}
+\]
+具体地，将 $|p_j/d_t-p_{tj}|\le 5s^2/d_t$ 乘以 $B_{tj}$ 后求和。这里至多删三个 $\mu$，各至多 $fb^2$。令 $\Gamma$ 为相应对角阵，列集外取零，$S_*=\sum_t X_t X_t^\top$，$U=S_*\Gamma$。定义
+\[
+ \rho(x,D)=M(x-Ux,D)-x^\top\Gamma D,\qquad D^\circ=D-Cp^\top D .
+\]
+\sh{一次展开}
+由 (5) 对 $I=\varnothing$ 直接得 $|H_0(e_j,q_t)|\le 5s^2$，再用收缩，
+$|P_t(e_j,C,q_a)|\le10s^2$。对 $D\in p^\perp$，
+\[
+ |P_t(e_j,q_t,D)-p_j H_0(q_t,D)|
+ \le 20s^2 |D|+11s^2|D_j| .
+ \tag{9}
+\]
+在 (5) 用 $I=\{t\}$，将 $q_t$ 所在槽的下标 $t$ 固定。第一项 $P_t(C,q_t,D)$ 收缩后多出三次项 $3.1s^2|D|$。两坐标项分别至多 $.5 f(4.2)s^2|D|$ 及 $10s^2|D_j|$，末项至多 $13.2 f s^2|D|$，另有换系数误差 $8s^3|D|$。代回二阶，补回缺的 $v$ 行花费至多 $.51s^3|D|$，$w$ 行为零。故
+\[
+ |\rho(e_j,D)|\le21s^2|D|+12s^2|D_j| . \tag{10}
+\]
+对一般方向将右边中的 $D$ 换成 $D^\circ$，另加 $\Gamma_j C_j|p^\top D|$。特别 $j\ne l$ 都在列集时，取 $D=e_l^\circ$，用 $|M(q_t,e_l)|\le5s^2$ 得 $|M(e_j,e_l)|\le28s^2$。
+
+\nxt{4}{二次展开和整行投影}
+下面假设 $J_0$ 含 $v,w$ 的支撑，$|d-1|\le30s^2$。置
+\[
+ y=q_v=z+(d-1)C,\quad L_j=p_j^2\sum_t\mu_t q_t,\quad
+ h^2s^4=\norm{Uz}_M^2+z^\top\Gamma S_*\Gamma z .
+\]
+故 $|L_j|\le f^3s$。对 (4) 的任意两个方向 $q,r$，即 $q_a$ 的任意两项，及额外自由行 $t$，有
+\[
+ |P_t(e_j,q,r)-p_jP_t(C,q,r)-P_t(L_j,q,r)|\le85s^4 . \tag{11}
+\]
+这里沿用 [1] 第 28 页的二次展开，重新计算常数。先用 (5) 展开 $P_{ta}(e_j,q_a,q,r)$，把它换成 $p_jP_t(q_a,q,r)$。用权重 $\mu_a$ 加总绝对误差，以 $s^4$ 为单位，依次有
+\[
+ f^4(8\cdot3.1s+10+3\cdot .5\cdot4.2+46)<62.4.
+\]
+四项分别来自逆系数、$C=X_a-q_a$、三个坐标项和五次项。再用 (5) 展开 $P_t(e_j,q,r)$。总误差系数至多
+\[
+ 62.4f+8\cdot1.01+10f^2+40s<85.
+\]
+末项覆盖换系数及恢复略去的 $v,t$ 两行。这里 $P_t(e_j,C,q)$ 的界是 $10s^2$。整个估计不要求额外自由行 $t$ 支撑当前列。
+
+\sh{整行投影}
+按 $y_j$ 求和，$\sum_j y_jp_j=0$。另有
+\[
+ \sum_j y_jL_j=(S_*\operatorname{diag}_{J_0}(p_j^2)y)^\circ,\qquad
+ \left|\sum_j y_jL_j\right|\le(h+.001)s^2 .
+\]
+因为 $| (S_*e_j)^\circ |\le fs$，改动 $y-z$ 和对角系数最多花费 $50f^4s^3$。用 $\norm y_1\le 1+f$，得到
+\[
+ |P_t(y,q,r)|\le(3.1h+171)s^4.
+\]
+因此在 (11) 取 $q=q_t,r=y$，再以 $P_t(C,q_t,y)=H_0(q_t,y)-P_t(q_t,q_t,y)$ 消去参考槽，绝对误差至多 $(6.3h+428)s^4$，因为 $L_j$ 的组合系数绝对值之和至多 $f^3$。这一步避免了直接用三次型界会损失的因子 $k^{1/2}$。
+
+\nxt{5}{闭合每对行的能量}
+把上一页最后一式代入二阶 (5)，恢复 $v$ 的加权项，并扣除 $y-z$。所得
+\[
+ |\rho(e_j,z)|\le(460+7h)s^4. \tag{12}
+\]
+确实两项附加代价分别至多 $f^3 b^2 s^2$ 和 $30 f^3 b^2 s^2$。再看 $Uz$。由 Cauchy--Schwarz 及 (8)，
+\[
+ \norm{Uz}_\infty\le f b h s^2,\qquad
+ |p^\top Uz|\le |p^\top z|+2\max_j|\Gamma_j\Lambda_j-p_j|\le60s^2.
+\]
+此处 $p^\top S_*e_j=\Lambda_j$，且 $\Lambda_j-\lambda_\varnothing=\mu_v$。由 (10) 及其投影版，
+$|\rho(e_j,Uz)|\le (60+22h)s^4$。
+
+\sh{配对交换}
+把 $z$ 的正负坐标配对。对一对 $j,l$，由 (8)、(10) 的非对角结论，
+\[
+ 2dF_{vw}(e_j,e_l)=2p_jp_l-2M(e_j,e_l)
+ \le\Gamma_j+\Gamma_l+74s^2 .
+\]
+用 $M(z,z)=(d-1)^2+d(2-d-T_{vw})$ 与 (2)，至多 $k$ 对，每对乘 $k^{-2}$。于是
+$M(z,z)-z^\top\Gamma z\le (d-1)^2+37s^4$。将 $\rho(z,z)$ 与 $\rho(z,Uz)$ 相加可得精确恒等式
+\[
+ h^2s^4=M(z,z)-z^\top\Gamma z-\rho(z,z)-\rho(z,Uz).
+\]
+因此 $h^2\le(|d-1|/s^2)^2+1077+58h$。当 $|d-1|\le30s^2$ 时 $h<84$，当 $|d-1|\le1.5s^2$ 时 $h<74$。
+
+\sh{去掉权重}
+前一情形下 $\norm{B\Gamma z}_2\le(1+s)h s^2$，因为 $z^\top\Gamma S_*\Gamma z$ 是逐行除以 $d_t$ 后的平方和。又 $\norm{\Gamma-I}_{\op}$ 在列集内至多 $2.01s$，每一列 $B$ 的二范数为 $b$，故
+\[
+                  \norm{P_v-P_w}_2=\norm{Bz}_2\le90s^2. \tag{13}
+\]
+这里的结论只直接控制 $Uz$ 的能量。由于 $U$ 未必关于 $M$ 自伴，单个坐标上的 $M(Ue_j,z)$ 要另行处理。第 7 节会同时用到两个方向的余项。
+
+\nxt{6}{修正水平值与切割的偏差}
+固定参考行 $u$，写 $t_v=T_{uv}-1$，$a_v=t_v-P_{uv}$。考虑 $a_v\ge x>a_w$ 且 $i$ 是共享列。分三轮使用下表。每轮开始的全局限制由上一轮给出。
+\begin{center}\begin{tabular}{cccc}
+\hline
+轮次 & 已知限制 & 阈值所在区间 & $s$\\\hline
+1 & 支撑上偏差 $\le70b$ & $[-60b,60b]$ & $145b$\\
+2 & $\max |T-1|\le61b$ & $[-.09b,.09b]$ & $62b$\\
+3 & $\max |T-1|\le.1b$ & $[-2b^2,2b^2]$ & $1.5b$\\\hline
+\end{tabular}\end{center}
+\sh{局部假设的检查}
+下文 $|T-1|$ 指各有向重叠与一的绝对差。第一轮在共享列上用 (7) 只需 $v,w$ 与该列支撑行，彼此的有向偏差至多 $141b$，故满足 (4)。由 (1) 所有列上 $p_w/p_v$ 与一相差至多 $284b$，反向也一样。按 $B_u$ 平均，再用跨越条件可知 $|t_v|,|t_w|\le350b$。由 (1)、(3)，
+$|M(B_u,z)|=|T_{uv}-dT_{uw}|\le 355b\,g_{vw}$。
+后两轮对任意列和行对用 (4)。先以 (1) 和列平均得 $|p_{vj}-1|\le125b$，在 (5) 二阶带入 $q_v$ 可先得 $|p_{vj}-dp_{wj}|\le5s^2$，因为此步仅需 $p_{vj}\le f$，(6) 仍成立。再以列平均得 $|p_{vj}-1|\le \max|T-1|(1+125b)+5s^2<s$。式 (3) 保证全部 $q_t$ 的界。
+
+\sh{大间距}
+令 $\Delta=a_v-a_w$。精确地
+\[
+ p_{vi}-p_{wi}-\Delta
+ =M(e_i-B_u,z)+(d-1)(p_{wi}-T_{uw})+P_{uv}-P_{uw}.
+\]
+第一轮各项绝对值之和至多 $5s^2+355b(142b)+141b(420b)+b^2<11s^2$。后两轮用 $|M(B_u,z)|\le(1+s)s^2$，其余同理。故 $\Delta\ge24s^2$ 时，左侧所比较的 $p$ 差至少为 $\Delta/2$。
+
+\nxt{7}{小间距和单列混合项}
+若 $\Delta<24s^2$，则 $|t_v-t_w|\le24s^2+b^2$。第一轮此时 $|t_v|,|t_w|\le60.01b$，由 (1) 与 $u$ 的逐格比值偏差至多 $121b$。将比值对 $B_w$ 平均并用 $|T_{wu}-1|\le60.02b$，得 $|d-1|\le183b$，$|M(B_u,z)|\le 62b(184b)$。后两轮直接用 (3)。于是
+\[
+ |d-1|\le (|t_v-t_w|+|M(B_u,z)|)/T_{uw}\le30s^2 .
+\]
+同一推论对区间内距离至多 $s^2$ 的任意两行也成立，无须共享列。
+
+\sh{只对参考行的列放宽定标}
+先取 $J_0=\supp B_v\cup\supp B_w$。第一轮 $v,w$ 之间逐格比值偏差至多 $1.42b$，支撑其中一列的行与二者的有向偏差均至多 $143b$，用 (3) 即有 (4)，含换行的要求。因此第 5 节的 $h<84$ 和 (13) 均用原来的 $s$。
+
+把 $\supp B_u$ 加到列集中时，第一轮才改用 $2s$。新增列的支撑行与 $v,w$ 的有向偏差至多 $264b$，由 $141b$ 与 $121b$ 的逐格比较合成，新增列的 $|p_j-1|\le192b$。后两轮始终用 $s$。由于 $z$ 在新增部分为零，$Uz$ 和 $h^2s^4$ 不变。每个坐标的 (10) 只要求该列的局部界，因而在原有列仍用小尺度。
+
+\sh{单列混合项}
+写 $V=e_i-B_u$，$\mathcal C(x,y)=M(Ux,Uy)+x^\top\Gamma S_*\Gamma y$。定义给出
+\[
+ M(V,z)-V^\top\Gamma z=\rho(V,z)+\mathcal C(z,V)+\rho(z,UV).
+\]
+第一轮 $Ue_i$ 与 $UB_u$ 的 $M$ 范数各至多 $f^3s$ 和 $2f^3s$。因 $(S_*)_{jj}\le f^2 b^2$，得 $\norm{UV}_M\le3.01s$ 和 $\sqrt{\mathcal C(V,V)}\le3.4s$。又 $\norm{UV}_\infty\le1.01s^2$，$|p^\top UV|\le |p^\top V|+120s^2\le2.1s$。将 $UV$ 投影到 $p^\perp$，其 $M$ 范数不变，坐标上界增至 $1.01s^2+2.1fsb^2$。在 $z$ 的支撑列上用 (10)，得 $|\rho(z,UV)|\le132s^3$，由 (12) 得 $|\rho(V,z)|\le34000s^4$。后两轮相应常数可取 $2.01,2.46,89,2100$。
+
+因 $V^\top z=P_{uw}-P_{uv}$，$|V^\top(\Gamma-I)z|\le2.01s^3$，$|p_{wi}-T_{uw}|\le2s$，
+\[
+ p_{vi}-p_{wi}\ge \tfrac12(\Delta-\gamma),\qquad
+ \gamma=1200s^3\text{（第一轮）或 }760s^3\text{（其余）}. \tag{14}
+\]
+两误差系数分别小于 $84(3.4)+132+1+2.01+60<600$ 和 $84(2.46)+89+1+2.01+60<380$。
+
+\nxt{8}{按距离加权的切割}
+由 $B$ 和 $(B_{vi}p_{vi})$ 双随机，对集合 $\{v:a_v\ge x\}$ 求和并消去内部的反对称项，(14) 给出
+\[
+ \sum_{a_v\ge x>a_w} P_{vw}(a_v-a_w-\gamma)\le0. \tag{15}
+\]
+设 $I$ 是表中区间和水平值极差区间的交，长度为 $L$。每个内点都被一对间距 $\le\gamma$ 的行跨越，因为严格 Hall 条件保证有跨边。
+
+\sh{在任意中心附近找一行}
+对 $c\in I$ 令 $w(x)=\exp(-|x-c|/\gamma)$。把 (15) 乘 $w(x)$ 后在 $I$ 上积分。令端点权重 $W_v=w(a_v)$。一条负边，间距 $q\gamma$，绝对贡献至多
+$\gamma^2 P_{vw} q(1-q)\exp(q)(W_v+W_w)/2$，故负部总量至多 $.35\gamma^2\sum_v W_v$。一条间距至少 $10\gamma$ 的边，从每个距 $I$ 边界至少 $5\gamma$ 的端点向内取长 $5\gamma$ 的线段，两段不重叠。每个这样的端点给出的正贡献至少 $9(1-\exp(-5))\gamma^2 W_vP_{vw}$。
+
+取 $R=2.2\gamma\log k$，要求 $c$ 距边界至少 $R+10\gamma$。此时 $\sum_v W_v\ge\exp(-1)$，而 $|a_v-c|>R$ 的总权至多 $k^{-.2}$。因此有 $v$ 满足 $|a_v-c|\le R$，且 $P_v$ 给 $[c-R-10\gamma,c+R+10\gamma]$ 内的行至少 $.95$ 的质量。这里用 $.35/[9(1-\exp(-5))(1-\exp(1) k^{-.2})]<.05$。
+
+\sh{相邻中心的容量限制}
+在每一段长度正好等于中心间隔的完整小区间取其中点。即依次取间隔 $2(R+11\gamma)$ 的中心，从左端内移 $R+11\gamma$ 开始。相邻所选行的间距不超过 $4R+22\gamma<s^2$。相应集合互不相交，质量差至少 $.90$。由 (13) 和 Cauchy--Schwarz，每个集合必须含至少 $(.90/(90s^2))^2$ 行。若无中心或只有一个中心，则区间长不足两倍中心间隔。因此
+\[
+ L\le 3(2.2\log k+11)\,\gamma\,90^2\, k^2 s^4 .\tag{16}
+\]
+这里在计数中先放宽到 $n\le k^2$。中心数至多 $\max(1,10^4 k^2s^4)$，剩余长度不到一个间隔，因 $k^2s^4\ge1$，可合并为 (16)。
+
+\nxt{9}{三轮切割后的全局界}
+将 $s=145b,62b,1.5b$ 依次代入 (16)，在 $k=10^{23}$ 得 $L<50.2b,\, .083b,\, .128b^2$。各比值随 $k$ 递减。因为 $a_u=-b^2$，第一轮就有全部 $|t_v|<61b$，第二轮有全部 $|t_v|<.1b$，最后 $|a_v+b^2|<.128 b^2$。这里每轮结论对所有参考行同时成立。特别
+\[
+ \max|T-1|\le 2b^2,\qquad\max|p_{vi}-1|\le 14b^2. \tag{17}
+\]
+第二式对第三轮的 (7) 作列平均。此后取 $J_0$ 为所有列，$s=1.42b$，则 (3)、(4) 成立，$|d-1|\le1.5s^2$。第 5 节给出 $h<74$。
+
+\sh{任意行对的平滑方向}
+现在 $|\Gamma_j-1|\le50 b^2$，$|d_t^{-2}-1|\le5 b^2$。因 $S e_j=\sum_t B_{tj}B_t$，$\norm{B_t}_M=d_t|q_t|\le fs$，有 $\norm{(U-S)e_j}_M\le60 b^2s$。由第 5 节，
+\[
+ \norm{Bz}_2\le150 b^2,\qquad \norm{Sz}_M\le150 b^2 .
+\]
+第一式用 $\norm{B(\Gamma-I)z}_2\le100b^3$。把第一式对另一行平均，并把论证应用于转置，记 $J_*=J/n$，得到
+\[
+ \max_j\{\norm{(P-J_*)e_j}_2,\norm{(S-J_*)e_j}_2\}\le160 b^2 .\tag{18}
+\]
+第二式还要换自由位。写 $D=Sz$，则 $D$ 是行差的绝对凸组合，故任一 $|p_i^\top D|\le4b^2$。每次把二阶形式的一个自由位置换为 $t$，差等于三阶形式在一个行差和两个 $D$ 上的值，符号无关。由 (6)，将 $D=D^\circ+C p^\top D$ 和行差按同一参考分解，若旧范数 $\le160 b^2$，代价至多 $10^6 b^5$。因新旧 $d$ 均满足 (17)，重新指定一对自由行最多改两次，因此
+\[
+              \norm{S(B_i-B_j)}_{M^{vw}}\le160 b^2 \quad(i,j;\ v\ne w).\tag{19}
+\]
+具体地每次范数平方增加不足 $34b^4$，这里只需注意 $p^\top D$ 可变化，而 $d F_{vw}(D,D)$ 的变化已由三阶展开控制。$M^{vw}$ 表示由 $v,w$ 定义的 $M$。
+
+\nxt{10}{特征向量检验给出谱隙}
+取 $S q=\theta q$，$q\perp\one$，$\norm q_2=1$，只需考虑 $\theta\ge .999$。由 (18)，$\norm q_\infty\le161 b^2$。又
+\[
+ q=\theta^{-2} S B^\top(Bq),\quad \one^\top Bq=0,\quad \norm{Bq}_1\le\sqrt n\le k .
+\]
+把零和系数正负配对，行差系数和至多 $k/2$。由 (17)、(19)，$|p^\top q|\le 2.1$，$\norm q_M\le81$。令 $D=q^\circ$，则 $|D|\le81$，$\norm{D}_\infty\le164 b^2$。
+
+\sh{把二次展开用于一个大方向}
+为避免把同一个字母用于两个含义，本节的特征向量写作 $q$，而 $q_a=X_a-C$ 始终带下标。在 (11) 以 $q_a,D$ 代替两个小方向，误差可取 $10^4s^3$。详言之，内层展开中的换系数、四次、三项坐标、五次贡献，以 $s^3$ 为单位，合计至多
+\[
+ f^4\big(8\cdot3.1\cdot81s+810+4.2(81+82s)+46\cdot81\big)<4900 .
+\]
+外层再加 $8(1.01)81$、坐标项 $.5(4.2)81+820s$ 及恢复权重 $40(81)s$，仍在预算内。对每个 $q_l$，按 $(q_l)_j$ 求和时主项消失，且
+\[
+ \left|\sum_j(q_l)_j L_j\right|\le90s^2 .
+\]
+确实该向量为 $(S_*\operatorname{diag}(p_j^2)q_l)^\circ$。由 (19)，$S(B_l-B_w)$ 的 $M$ 范数至多 $160b^2$。将 $q_l$ 换回行差并去掉权重的总误差至多 $120b^2s$，由 (17) 及 $\norm{B_t}_M\le fs$。因此 $|P_t(q_l,q_a,D)|\le5\cdot10^4s^3$。在 (11) 的主项中把 $P_t(C,q_t,D)$ 写成 $H_0(q_t,D)-P_t(q_t,q_t,D)$。后项和 $P_t(L_j,q_t,D)$ 分别由刚才的界及 $f^3$ 倍的同一界控制。代回 (5) 并用 $\norm{(U-S)e_j}_M\le60 b^2s$，得
+\[
+ |M((I-S)e_j,D)-D_j|\le 10^6 s^3.
+\]
+按 $q_j$ 求和，因 $|q^\top C|\le162b^2$，有 $|(1-\theta)M(q,q)-1|\le 10^6 k s^3+341b^2<.001$。故
+\[
+                  \norm{B-J_*}_\op^2\le 1-1/8000 . \tag{20}
+\]
+设计矩阵 $H/k$ 直接由设计方程满足 (18)、(20)。
+
+\nxt{11}{两种精度的对数截断}
+本节起 $B$ 可取 $A/k$ 或 $H/k$，重新用 $C=J_*+tX$ 表示路径，$X=B-J_*$。令 $R=C^\top C=J_*+t^2(S-J_*)$，$F_I$ 改用当前矩阵且除以当前积和式。置
+\[
+ L(t)=\log\frac{\per C}{n!/n^n},\qquad Y=tL',\qquad
+ \|f\|_*=\sum_l |[t^l]f|\,r_0^l .
+\]
+两档参数如下。第二档只在两个矩阵都满足增强的谱界后使用。$\log$ 为自然对数。
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+前提 & $r_0$ & $m$ & 截断目标误差\\\hline
+(20) & $1+1/40000$ & $\lceil90000\log k\rceil$ & $10^{-12}$\\
+$\norm X_\op\le .5$ & $1.1$ & $\lceil80\log k\rceil$ & $k^{-5}$\\\hline
+\end{tabular}
+\end{center}
+\sh{固定方向}
+记 $\mathcal D$ 为行差 $B_v-B_w$ 的绝对凸包，$x,y\in\mathcal D$。则 $\norm x_1\le 2$，$\norm x_\infty\le b^2$，$\norm x_2^2\le 2b^2$，$\norm{Bx}_2\le160b^2$。在零和空间写
+\[
+ W x=(I-R)^{-1}x=\sum_{j\ge0}t^{2j} S^jx,\quad
+ \sum_c\|(Wx)_c\|_*\le Q:=400000,\qquad
+ \|\langle W x,y\rangle\|_*\le2.01b^2 . \tag{21}
+\]
+对 $j\ge1$，$S^jx=B^\top P^{j-1}Bx$，故一范数至多 $\min(2,160\norm X_\op^{2j-2})$，内积至多 $160^2 b^4\norm X_\op^{2j-2}$。第一档将一范数和在 $j=36000$ 后切换成几何级数，第二档直接用几何级数。
+
+\sh{为什么分两档}
+第一档只要推出 $\norm X_\op\le.5$，无须把很小的相对差算准。第二档增大半径，所需的系数数目反而变少。两档都只需证明
+\[
+ \left|L(1)-\sum_{l=1}^m\frac{[t^l]Y}{l}\right|
+ \le\text{表中相应的误差}. \tag{22}
+\]
+没有假定真实对数在复单位圆内无奇点。
+
+\nxt{12}{把列方程按主项和余项分开}
+给定 $|I|=r$，$a\in I$，$\yy=(y_1,\ldots,y_{r-1})$ 各项在 $\mathcal D$ 中。简写 $F_r$ 为全部槽填普通方向，$G_{r,c}=F_I(e_c,\yy)$，$F_0=1$。定义
+\[
+ m_c=\sum_{s\notin I} C_{sc},\quad V=\sum_{s\notin I} C_{sc}C_s,\quad
+ \beta=\sum_{s\notin I} C_{sc}^2,\quad b_{sa}=B_s-B_a .
+\]
+按列 $c$ 展开 $F_I(V,\yy)$ 得
+\begin{align*}
+ F_I(V,\yy)&=(m_c^2+\beta)G_{r,c}
+ +\sum_h y_{h,c}F_I(e_c,V,\yy_{\hat h})+\mathcal E,\\
+ \mathcal E&=\tfrac12\sum_{\substack{s,l\notin I\\s\ne l}}
+ C_{sc}C_{lc} t^2 F_{I+s+l}(e_c,b_{sl},b_{sl},\yy).
+\end{align*}
+$V$ 使用该列给出 $\beta$ 项。冻结行 $l$ 使用该列时，把 $V$ 中的 $C_s$ 写成 $C_l+(C_s-C_l)$。前项收缩给 $m_c^2$，后项把 $(s,l)$ 和 $(l,s)$ 配对给 $\mathcal E$。令
+\begin{align*}
+ T_{I,c}={}&(m_c-1)F_{I-a}(\yy)+(1-m_c^2-\beta)G_{r,c}\\
+ &-\sum_{s\in I}C_{sc}F_I(t b_{sa},\yy)-\mathcal E\\
+ &-\sum_h y_{h,c}\left[m_c F_{I-a}(e_c,\yy_{\hat h})
+       +\sum_{s\notin I}C_{sc}F_I(e_c,t b_{sa},\yy_{\hat h})\right].
+\end{align*}
+利用 $V=m_c C_a+(Re_c-C_a)-\sum_{s\in I} C_{sc}t b_{sa}$，得
+\begin{align}
+ Z_{r,c}:=G_{r,c}-F_{I-a}(\yy)&=F_I(Re_c-C_a,\yy)+T_{I,c},\tag{23}\\
+ F_I(x,\yy)&=\sum_c (Wx)_c\,T_{I,c}.\tag{24}
+\end{align}
+第二式按 $Wx$ 坐标求和，使用 $(I-R)Wx=x$。各个自由集预先选定一个收缩位。令 $T'_{I,c}$ 从 $T_{I,c}$ 中减去 $-\sum_h y_{h,c}F_{I-a-a'}(\yy_{\hat h})$，其中 $a'$ 为 $I-a$ 的收缩位。$r=1$ 时该和为空。这个被抽出的主项不再损失因子 $Q$，因为 (24) 可用 (21) 的内积界。
+
+\nxt{13}{在有限系数系统中证明收缩}
+取 $a_r=(16b)^r\sqrt{r!}$，$u=10^{-5}$。以 $a_r,u a_{r-1}$ 分别除 $F_r,Z_{r,c}$，对各普通槽的生成行差取最大值。凡遇 $G_{r,c}$，写成 $F_{r-1}+Z_{r,c}$。若缩放后各输入大小至多一，$\norm{G_{r,c}}_*\le (1+u)a_{r-1}$。常数 $F_0$ 在计算行和时也算一个输入。
+
+\sh{逐项的绝对行和}
+$\sum_s\|C_{sc}\|_*\le1+2r_0$，$\|C_{sc}\|_*\le(1+r_0)b^2$，$Re_c-C_a=\sum_s C_{sc}t b_{sa}$。先看第一档，此时
+\[
+ \frac{\|T'_{I,c}\|_*}{a_{r-1}}
+ \le 1200(r+1)b^2+\frac{u\sqrt r\,b}{15}. \tag{25}
+\]
+前三个普通系数项合计至多 $15(r+1)b^2$，因为 $m_c-1$ 的界是 $2.01rb^2$，$\beta$ 的界是 $6.04b^2$。含 $y_{h,c}$ 的部分在抽去主项后至多
+\[
+ (r-1)b^2\left[\frac{u+2.1rb^2(1+u)}{16b\sqrt{r-1}}+3.02\right],
+\]
+$r=1$ 时取零。余项 $\mathcal E$ 的贡献至多 $4.53(1+u)256 b^2\sqrt{r(r+1)}$。第二档可将 (25) 的 $1200$ 换成 $1650$，其余同样计算。
+
+令 $D_r$ 为 (25) 相应的右端。每个自由集的收缩位与列指标 $c$ 无关，所以可以先对主项的 $c$ 求和。两行缩放后的绝对行和界依次是
+\[
+ \frac{2.01}{256}+\frac{Q D_r}{16b\sqrt r},\qquad
+ \frac{(3.53\cdot16+1/16)b\sqrt r+D_r}{u}.
+\]
+两档在 $r\le m+1$ 均小于 $.24$。第一项使用 $(r-1)a_{r-2}/a_r\le1/(256b^2)$。
+
+\sh{形式系数只需有限多行}
+从 $F_1$ 的 $m$ 次截断出发，唯一的升阶项来自 $\mathcal E$，含 $t^2$，每次升两阶。故只需 $r+\text{所需次数}\le m+1$ 的有限系统。截断不增大绝对行和。以 $F_0=1$ 固定，收缩给出唯一解，缩放范数至多一。原点处分母非零，真实形式系数满足同一方程。
+
+\nxt{14}{实路径上只需固定阶的实根估计}
+暂时假设所有普通生成方向 $x$ 满足
+\[
+ |F_i(x)|\le b,\qquad |F_{ij}(x,x)|\le4b^2,\qquad |F_i(e_c)|\le2 .\tag{26}
+\]
+$t=0$ 时成立，因为二阶对角值为 $-n\norm x_2^2/(n-1)$。路径上矩阵双随机，故积和式正。
+
+\sh{控制两百零二阶以内的张量}
+以 $x/b$ 或 $e_c$ 为有符号方向，其他槽可填任一当前行。若有 $\ell$ 个有符号方向，绝对界可取
+\[
+ 1.01,\quad 2.1,\quad 10,\quad (5\sqrt{\ell})^\ell\quad(\ell\ge3)
+\]
+分别对应 $\ell=0,1,2,\ell\ge3$。全是参考槽时下界为 $.99$。这里给出归纳细节。先让全部参考槽填同一当前行。二阶以一个自由行 $w$ 为参考，$F_{ij}[w,w]$ 与一相差不超过 $b$。由符号性，交叉值至多 $8.1$，因为同向时普通方向的负对角界为四，单位方向的对角为零，斜率分别至多一、二。
+
+高阶先以自由位 $a$ 的当前行 $w$ 作参考。至少有一个参考槽时，收缩后归结到前一阶。全有符号槽时，设 $p_0=F_I[w^r]$，$L_1,L_2$ 为换一、二槽后的值除以 $p_0$。对单个方向 $y$，多项式 $F_I[(tw+y)^r]/p_0$ 的实根平方和为
+\[
+ r L_1(y)^2+r(r-1)(L_1(y)^2-L_2(y,y)).
+\]
+除以 $r$ 后至多 $r(2L_1^2-L_2)$，括号内为半正定型，在各生成方向上小于 $20$。用根的平方平均界定常数项的绝对值，再用 [1] 第 3 页的实 Hilbert 空间极化，混合值至多 $1.01(\sqrt{20r})^r$。
+
+更换共同参考行只需要展开行差 $t b_{ij}$。相邻两级所列界的比值至多 $150$，以所列界为单位，每次更换全体参考槽的损失至多 $(1+150b)^{202}-1$。两百零二次的累计损失小于 $10^{-4}$，落在上面各项的余量内。具体可从各阶首次出现时的初始界 $1\pm 2b,\,2+10b,\,8.1,\,1.01(\sqrt{20\ell})^\ell$ 开始，以所列宽界的 $10^{-4}$ 作每项的总增量预算。以下只需要共同参考行的情形。
+
+\nxt{15}{闭合实路径与截断误差}
+\sh{回到低阶}
+第 14 节应用到 (23)、(24) 的前两阶。实路径上 $\sum C_{sc}=1$，每个条目至多 $b^2$。$r=1$ 时 $|T_{I,c}|\le400b^2$，余项 $\mathcal E$ 至多 $(5\sqrt3)^3 b^2/2$。因此 $|F_i(x)|\le1.6\cdot10^8 b^2$，$|F_i(e_c)-1|\le2\cdot10^8 b^2$。$r=2$ 时
+\[
+ |T_{I,c}+y_c|\le10^4 b^3 .
+\]
+其中四阶项至多 $5000b^3$，$|1-m_c^2-\beta|\cdot|G_{2,c}|\le50b^3$，含 $y_c$ 的当前行差项至多 $(5\sqrt3)^3 b^3$。其余项由上面的一阶改进及 $|F_{ij}(x,y)|\le10b^2$ 直接界定。故 $|F_{ij}(x,y)|\le2.01b^2+10^4 Q b^3<3b^2$。三项均严格改进 (26)，由连续性成立到 $t=1$。
+
+\sh{同时控制真实值和系数}
+将 (23)、(24) 在 $r\le200$ 处封闭，把越过 200 阶的输入置零。由第 13 节，该系统在 $\|\cdot\|_*$ 中有唯一解，缩放范数至多一。比较它与真实值，分别用实轴一致范数和第 13 节的截断系数范数。在 201、202 阶，两种范数下真实边界值经缩放都至多 $10^8$。对实轴这由上一页和 $r!\ge(r/\exp(1))^r$ 得到，对系数用有限系统。
+
+在 $r\le200$ 范围，升阶边的缩放绝对行和至多 $\alpha=10^9 b$，由 $\mathcal E$ 在两档至多 $6.2(1+u)256b^2\sqrt{r(r+1)}$ 得到。按相邻两阶分层，把第 $r$ 阶的误差再除以 $(2\alpha)^{\lceil(201-r)/2\rceil}$。同阶和降阶的行和仍至多 $.24$，升阶至多 $.5$。故第一阶的缩放误差在两种意义下均至多 $10^8(2\alpha)^{100}$。
+
+最后 $Y=t\sum_i F_i(X_i)$，$X_i$ 是行差的平均。封闭系统的近似对数导数含因子 $t$，以 $r_0^{-m}$ 乘去掉该因子后的加权系数和，便控制了被舍去的尾项。积分 $Y(t)/t$ 并比较前 $m$ 项，总误差至多
+\[
+             16nb\,\big(2\cdot10^8(2\alpha)^{100}+r_0^{-m}\big).
+\]
+这给出 (22)，无需对实际对数的复零点作假设。
+
+\nxt{16}{连通图的权重与短链计数}
+设 $\sigma_l(X)$ 为所有 $l$ 阶子积和式之和，$\sigma_0=1$，$a_l=(n)_l/n^l$ 为下降阶乘比，本节起改用这一 $a_l$。置
+\[
+ L=\log\sum_{l=0}^n t^l\sigma_l(X)/a_l,\qquad
+ W=\log\sum_{l=0}^n t^l\sigma_l(X),\qquad V=t W'.
+\]
+第一个等式由多线性给出。以下都在模 $t^{m+1}$ 的截断环中工作，用 $\|\cdot\|_m$ 表示前 $m+1$ 个系数的绝对值和。
+
+\sh{图的表示}
+两次在 $l$ 个边标号的划分格上作 Möbius 反演，强制有序展开中各行和各列分别互异，最后除以 $l!$。划分块为二分图的顶点，各标号在两侧所属的块之间连一条边。图的权重为
+\[
+ w_X(T)=\sum_\phi\prod_{ij\in E(T)} X_{\phi(i),\phi(j)}
+\]
+其中求和遍及全部保侧赋值。每个度数 $d_i$ 的顶点另乘 $(-1)^{d_i-1}(d_i-1)!$。度一项因行列和为零消失，取形式对数恰留下连通图，因为不同分量的权重相乘，边标号按多项式系数分配。这个展开和后面的三类图比较取自 [3] 的思路。
+
+\sh{先计分叉点}
+令 $v$ 为顶点数，$d=l-v$。$d=0$ 为偶环，含双重边。$d\ge1$ 时压缩内部全为二度顶点的极大链，设分叉点数为 $j$，链数为 $D=j+d$，则 $1\le j\le 2d$。给每条链指定正整数长度。去掉长度的选择后，系数绝对值总和至多
+\[
+ B_d=\sum_{j=1}^{2d}\frac{2^j(2D-1)!!}{j!\,3^j}\binom{2d-1}{j-1}
+ \le (70d)^d. \tag{27}
+\]
+先给分叉点编号、选两侧、给每点的半边编号，配对半边后沿链放置边标号，$l!$ 种顺序与展开中的分母抵消。每条链从编号较小的半边开始，允许自环。除去顶点编号和半边编号，顶点权重只余 $1/d_i\le1/3$。次数减三的总和为 $2d-j$。忽略奇偶限制只会增加计数。末界用 $(2D-1)!!\le 2^D D!$，$D!/j!\le(3d)^d$ 并作二项式求和。
+
+\nxt{17}{对所有链长同时求和}
+长度 $l$ 的链给出 $X,X^\top$ 的交替乘积 $K_l$，等于相应的 $B,B^\top$ 乘积减 $J_*$。其行列一范数均至多二，逐格至多 $1/k$。记 $\rho=\norm X_\op$。由 (18)，当 $l\ge2$ 时每行每列二范数至多 $160\rho^{l-2}/k$，$l\ge4$ 时逐格至多 $160^2\rho^{l-4}/k^2$。两端直接用 $X$ 的行列二范数又给出 $l\ge2$ 时逐格至多 $\rho^{l-2}/k$。
+
+在压缩图取一棵生成树，对树边使用行列一范数，从叶开始求和。其余 $d+1$ 条链用逐格界，最后根顶点有 $n$ 个选择。以下 $T$ 是一范数上界对所有正链长的和，$R/k$ 是逐格上界的和。用不同字母的上下文区分路径算子和链长常数。
+\begin{center}\begin{tabular}{ccc}
+\hline
+假设 & $T$ 可取 & $R$ 可取\\\hline
+(20) & $200000$ & $4$\\
+$\rho\le.5$ & $20$ & $4$\\
+$\rho\le k^{-1/7}$ & $4.1$ & $2.1$\\\hline
+\end{tabular}\end{center}
+第一行的树边界在 $l=71000$ 之后使用 $160\rho^{l-2}$，非树边界从 $l=4$ 起使用 $160^2\rho^{l-4}/k^2$。第二行的树边界在 $l=8$ 后改用几何级数，第三行从 $l=3$ 开始。于是 $d$ 层对 $\|W\|_m$ 的贡献至多
+\[
+                 B_d n T^{2d-1}(R/k)^{d+1}. \tag{28}
+\]
+在 (27) 中 $B_1,\ldots,B_5$ 可分别用 $6,310,33000,5.2\cdot10^6,1.1\cdot10^9$。使用 $(70d)^d$ 时相邻上界之比至多 $210(m+1)T^2R/k<.002$，只须求和到 $d=m$。特别地，三档从 $d=2,2,5$ 起的总量分别至多
+\[
+        1.6\cdot10^{20} n/k^3,\qquad 1.6\cdot10^8 n/k^3,\qquad
+        4\cdot10^{16} n/k^6 .\tag{29}
+\]
+这里各档的起点层使用 (27) 的数值界，后继层可从下一层开始使用粗界。各不等式在第一个容许度数核对，以后按 $k$ 的幂衰减。
+
+\nxt{18}{把下降阶乘比放回去}
+令 $C_X=XX^\top$。偶环在 $W$ 中的贡献为 $\tr(C_X^j)/(2j)$，长度 $2j$，因为保侧的对称因子为 $2j$。双重边也符合此式。迹的首项为 $n/k-1$，$\tr(C_X^2)\le160^2 n/k^2$，其后用 (20) 求和。由 (28) 及 $\|t W'\|_m\le m\|W\|_m$ 用在非环部分，得到 $\|V\|_m\le2n/k$。
+
+\sh{共轭递推}
+令 $\mathcal L=t\,d/dt$，$Y$ 在算子中表示乘法。由 $\mathcal L\exp W=V\exp W$，逐次乘 $a_l^{-1}$，再乘 $\exp(-L)$，得到
+\[
+ Y=\sum_{j=1}^m [t^j]V\,t^j K_j(Y),\qquad
+ K_j(Y)=\prod_{s=0}^{j-1}\left(I-\frac{\mathcal L+Y+s}{n}\right)^{-1}1.
+\]
+因为移位 $j$ 次的补偿因子为 $a_i/a_{i+j}=\prod_{s<j}(1-(i+s)/n)^{-1}$，再以 $\exp L$ 共轭 $\mathcal L$ 即得此式。它按次数递推唯一。
+
+在零常数项球 $\|Y\|_m\le4n/k$ 内，逆算子中减去的项范数至多 $2m/n+4/k$。用 Neumann 级数和逐因子相减，得
+\[
+ \|K_j(Y)-1\|_m\le7m^2/k,\qquad
+ \|K_j(Y)-K_j(Y')\|_m\le (2m/n)\|Y-Y'\|_m .
+\]
+故右端映球到自身，压缩系数至多 $4m/k$。以 $\Delta$ 表示极小元减同参数设计，对两式作差，得 $\|\Delta Y\|_m\le2\|\Delta V\|_m$，$\|\Delta Y-\Delta V\|_m\le15(m^2/k)\|\Delta V\|_m$。
+
+\sh{一条比较式}
+令 $C_+$ 为两矩阵在 $W$ 中各环差的系数和，下一页证明均非负。令 $N$ 为其余部分差的系数绝对值和，$\epsilon$ 为 (22) 中单个矩阵的误差。由于 $\|\Delta V\|_m\le m(C_++N)$，有
+\[
+ \log(\per A/\per H)\ge(1-\eta) C_+-(1+\eta)N-2\epsilon,\qquad
+ \eta=15m^3/k<.017 .\tag{30}
+\]
+这里对 $W$ 做差后才求绝对值，保留了零一正则矩阵间非常小的差。
+
+\nxt{19}{环的正项与整数间隙}
+记 $D=AA^\top-M_0$，$D'=A^\top A-M_0$，$\Pi=I-J_*$，$a=(k-\lambda)/k^2$，$Z=D/k^2$。有 $C_X=a\Pi+Z$，设计一侧为 $a\Pi$。$D,D'$ 对角和行列和都为零，平方范数均为 $E$。转置侧相同，因为 $H$ 可逆且与 $M_0$ 可交换，故 $H^\top H=M_0$。
+
+\sh{整数间隙}
+采用 [4] 的论证。设 $D,D'$ 非零行数为 $s,s'$。选 $D$ 一非零行 $z$ 支撑大小至多 $E/s$，利用整数性。由 $DA=AD'$，$zA$ 至多有 $s'$ 个非零坐标。由 $z$ 零和及 $A$ 零一，$\norm{zA}_\infty\le\norm z_1/2$。所以
+\[
+ (k-\lambda-\sqrt E)\norm z_2^2
+ \le\norm{zA}_2^2\le s'\norm z_1^2/4\le s'E\norm z_2^2/(4s).
+\]
+转置后也成立，故 $k-\lambda\le E/4+\sqrt E$。若 $n-k=1$ 则全部矩阵是设计。其余情形由补设计整数参数 $(n-k)(n-k-1)/(n-1)\ge1$，以及 $k-\lambda=k(n-k)/(n-1)$，可得
+\[
+ E\ge \sqrt k,\quad E\ge k\ \ (n\ge2k),\qquad n/E\le k .\tag{31}
+\]
+确实 $n<2k$ 时 $k-\lambda\ge\sqrt{k/2}$，$n\ge2k$ 时 $k-\lambda\ge k/2$；分别代入反设 $E<\sqrt k,E<k$ 即可。
+
+\sh{环差}
+在 $\one^\perp$ 上特征值 $x$ 的均值为 $a$，平方离差和为 $\delta$。对 $p\ge1$，写 $Y_p=C_X^p-a^p\Pi$，有
+\[
+ \norm{Y_p}_\Frob\le 2\sqrt\delta,\qquad
+ \norm{\operatorname{diag} Y_p}_1=\tr Y_p\le 2\delta .
+\]
+因为 $(x^p-a^p)/(x-a)\le(1-a)^{-1}$。减去一阶项后，二阶余商为 $\sum_{i=0}^{p-2}(i+1)a^i x^{p-2-i}$，在 $[0,1]$ 上介于零与 $(1-a)^{-2}$ 之间。线性项对角为零，故结论成立。尤其 $p=2$ 时 $\tr Y_2=\delta$，所以 $C_+\ge\delta/4$。
+
+\nxt{20}{两轮比较把谱范数压到负幂}
+\sh{多一条边的图}
+当 $d=1$，每个图的权重差至多 $20\delta/k$。按 [3] 的三种类型验证。任一长度 $2p$ 环在附着点的值是 $C_X^p$ 对角元或转置侧对应量，至多 $1/k$。两环相接时用对角差一范数及逐格界得 $4\delta/k$。两环以非空路径连接，路径消去常数，算子范数至多一，两个对角差的二范数各至多 $\sqrt{2\delta/k}$。
+
+若两端之间有三条路径，端点同侧的各矩阵为 $a^p\Pi+Y_p$。端点异侧则为 $a^p X+W_p$，其中 $W_p=Y_p X$，$p=0$ 时 $W_0=0$。两类偏差的 Frobenius 范数都至多 $2\sqrt\delta$。含至少两个偏差的项，把三偏差项与一个双偏差项合并，第三因子用原矩阵或无偏差部分，逐格都至多 $1/k$。合计至多 $12\delta/k$。
+
+同侧单偏差项用 $\sum_{ij}(Y_p)_{ij}\Pi_{ij}^2=(1-2/n)\tr Y_p$。异侧无偏差项中 $\sum X_{ij}^3$ 对两图一致。异侧单偏差项用 $X_{ij}^2=(1/k-2/n)X_{ij}+\text{常数}$，以及 $\langle W_p,X\rangle=\tr(C_X^{p+1}-a^p C_X)$，绝对值至多 $2\delta$。三项合计至多 $6\delta/k$。由 (27) 及各链长至多 $m$，$d=1$ 的总差至多
+\[
+                    120m^3\delta/k\le.131\delta. \tag{32}
+\]
+\sh{逐轮代入}
+由极小性，(30) 左边非正。设 $R_2$ 为 $d\ge2$ 在两图上分别取绝对值后的总和，则
+\[
+ .11\delta\le 1.017 R_2+2\epsilon .
+\]
+第一档由 (29)，$R_2\le3.2\cdot10^{20}/k$，故 $\delta<.030$。由于 $\norm X_\op^2\le a+\sqrt\delta$，得到 $\norm X_\op\le.5$。换用第二档，此时 $\eta<.002$，(32) 可用 $.001\delta$，所以 $.24\delta\le1.002R_2+2k^{-5}$。由 $R_2\le3.2\cdot10^8/k$，得到
+\[
+ \delta\le2\cdot10^9/k,\qquad
+ \max(\norm X_\op,\norm{H/k-J_*}_\op)\le k^{-1/7}. \tag{33}
+\]
+因为 $1+\sqrt{2\cdot10^9}\le k^{3/14}$，末式在 $k=10^{23}$ 已有余量。以下始终用第二档截断。
+
+\nxt{21}{最后只需比较三类短图}
+由 (29)、(31)，$d\ge5$ 两侧的总量除以 $\delta$ 至多 $8\cdot10^{16}n/(k^2E)\le 8\cdot10^{-7}$。对 $d=2,3,4$ 分别取 $L_d=34,36,37$。若链长为 $u$，用 (33) 及第 17 节的估计，树边的行列一范数至多 $160 k^{-(u-2)_+/7}$，非树边的逐格界为 $k^{-1} k^{-(u-2)_+/7}$。因 $D\le3d$，总长度 $l$ 的负幂至少为 $(l-6d)/7$，且正长度选择数为 $\binom{l-1}{D-1}$。
+\[
+ \frac{\text{两侧长度大于 }L_d\text{ 的总量}}{\delta}
+ \le 8 B_d\binom{L_d}{3d-1}160^{2d-1}
+                 k^{4.5-d-(L_d+1-6d)/7}. \tag{34}
+\]
+这里用 $n\le k^2,E\ge\sqrt k$，以及相邻两长度的上界比值小于 $.001$。三项依次小于 $.0024,.0001,.0031$。
+
+\sh{简单图的递推}
+对连通简单二分图 $G$，记 $\operatorname{hom}(G,A)$ 为保侧同态数，允许像重合。以下 $v,l,d=l-v$ 指这张图，定义
+\[
+ F(G)=\frac{|\Delta\operatorname{hom}(G)|}{E k^{v-3}} .
+\]
+树的同态数固定，删叶不改变该比值。若 $z$ 是非割二度点，邻点为 $u,w$，令 $G_1=G-z$，$G_2$ 将 $G_1$ 的 $u,w$ 合并且去掉平行边。两图都连通。当 $u,w$ 映到 $i,j$ 时，放置 $z$ 有 $\lambda+(k-\lambda)\one_{i=j}+D_{ij}$ 种选择，必要时转置。余下各顶点从两个已知像出发沿森林放置。因 $\sum |D_{ij}|\le E$，
+\[
+ F(G)\le 1+\frac{\lambda}{k} F(G_1)
+             +\frac{k-\lambda}{k^2} F(G_2). \tag{35}
+\]
+两系数之和至多一。第一图的 $d$ 减一，第二图的 $d$ 不增加，且其系数至多 $1/k$。
+
+\nxt{22}{三行公共邻点的例外项}
+\sh{递推何时停止}
+剩下的图最小度至少二，所有二度点都是割点。若有割点，块割树上至少有两个叶块。叶块不可能是桥，否则有叶子。叶块除割点外每点度至少三，割点在该块内度至少二。二分图两侧因而各至少有三个顶点，圈秩至少四。圈秩按块可加，故 $d\ge7$。对本稿的 $d\le4$，终止图最小度至少三，$v\le2d$。当 $d\le3$ 只有 $K_{3,3}$，当 $d=4$ 则 $l\le12$。
+
+取图中一个长 $2j\ge4$ 的环。其同态数除以 $k^{2j}$ 为 $1+\tr(C_X^j)\le3$，由 $\tr(C_X^2)=(n-1)a^2+\delta$ 和 (33)。其余顶点沿树放置，故整个图两侧的同态数都至多 $3 k^v$。这一界用于 $d=4$ 的终止图。
+
+\sh{单独估计 $K_{3,3}$}
+记 $T_{uvw}=\sum_i A_{ui}A_{vi}A_{wi}$，$\mu=k^3/n^2$。对所有有序三元组求和，包含重复指标。均值为 $\mu$，立方和为同态数。换序后
+\[
+ \sum(T_{uvw}-\mu)^2=\sum_{ij}((A^\top A)_{ij})^3-k^6/n
+ \le nk^3+4kE .
+\]
+非对角一次项抵消，且 $n(n-1)\lambda^3\le k^6/n$。设计取 $E=0$。从 $x^3$ 减去在 $\mu$ 处的常数和一次项，余下 $(x-\mu)^2(x+2\mu)$。当三行互异时，$T\le M=\min(k,\lambda+\sqrt E)$，$\mu\le\lambda$，故余项和差至多 $6M(nk^3+4kE)$。全相同者固定，恰两个相同者在 $\lambda$ 处展开，线性项抵消，差至多 $12kE$。除以 $Ek^5$，首部分用 $n\lambda\le2k^2$，当 $n<2k$ 时改用 $M\le k$，再用 (31)，得到
+\[
+ |\Delta\operatorname{hom}(K_{3,3})|/(Ek^5)\le30/\sqrt k .
+\]
+因此由 (35) 归纳，$d\le2$ 时 $F(G)\le l$，$d=3$ 时 $F(G)\le l+30k^{3/2}$，$d=4$ 时 $F(G)\le l+30k^{3/2}+3k^3/E$。
+
+\nxt{23}{恢复中心化并结束比较}
+若连通简单图最小度至少二但未终止，先做一次 (35)。$d=3$ 时由上页及第二系数 $\le1/k$，可用 $F(G)\le l+30\sqrt k$；$d=4$ 时可用 $l+33 k^{3/2}$。
+
+对原连通多重图 $T$ 的每个因子 $X_{ij}=A_{ij}/k-1/n$ 展开。若保留 $s$ 条零一边，合并重边，得 $c$ 个连通简单分量，包含孤点。在分量乘积间逐项作差。若正在作差的分量 $G$ 有 $v'$ 个顶点，则其余分量的同态数乘积至多 $n^{c-1}k^{v-v'-(c-1)}$。因 $l-s\ge c-1$，乘上 $k^{-s}n^{s-l}$ 后至多 $k^{v-v'-l}$。所以每项除以 $\delta$ 后至多
+\[
+                           k^{1-d} F(G). \tag{36}
+\]
+除非原图简单且所有边都保留，否则 $d(G)\le d-1$。确实若有 $h>0$ 个外部顶点，其度数和至少 $2h$，又至少有一条边通往 $G$，故至少 $h+1$ 条原边不在 $G$ 中。若没有外部顶点，直接用损失的边数。只有含环分量才需计入，每次选择中分量边数的和不超过 $l$。
+
+\sh{最后的数值界}
+把整图为终止图的全选项另列，其余每图的相对误差，按 $d=2,3,4$，由 (36) 分别不超过
+\[
+ \frac{2^l l}{k},\qquad
+ \frac{2^l l}{k^2}+\frac{30}{k^{3/2}},\qquad
+ 2^l l\left(\frac{l}{k^3}+\frac{33}{k^{3/2}}\right).
+\]
+短图的总系数界为 $B_d\binom{L_d}{3d}$，因为长度和至多 $L_d$ 的选择数为 $\binom{L_d}{D}$。三项合计小于 $.0026$。另列的全选项没有二度点，所有链长均为一，故合计至多 $(30 B_3+3 B_4)/\sqrt k<.000053$。
+
+用 (32)、(34) 和第 21 节的长图界，在第二档得到 $N\le .010\delta$。于是 (30)、(31) 在第二档给出
+\bx{\[
+             \log(\per A/\per H)\ \ge\ .22\,E/k^4>0 .
+\]}
+这与极小性矛盾。该比较式只在反设的极小元上推导，未给出任意非设计矩阵的统一比较定理。
+
+\nxt{A}{核查顺序与来源}
+\sh{什么决定当前门槛}
+第一轮切割给出 $L/b\le 3(2.2\log k+11)1200\cdot90^2\cdot145^7/k$，目标是 $L/b<60-b$。在 $10^{23}$ 处的上界约 $50.11$。若直接代入 $10^{22}$，上界超过 $480$，这一步无法继续。另一处限制是 (32)，第一档的系数 $120m^3/k$ 在 $10^{23}$ 处约为 $.130$，再降一位就会大于一。这两个失败只能说明当前估计太粗。
+
+先前的试算将参考行支撑和被比较的两行支撑一起定标。若第一轮只取 $[-8b,8b]$，可在整个列集取 $s=160b$，$\gamma=760s^3$，这在 $10^{24}$ 给出 $L/b<6.58$。第 7 节把两类列分开后，同一能量界可用于更宽的区间。
+
+\sh{建议独立核对的三个环节}
+第一，(11) 的二次展开和第 7 节对额外参考行的使用。第二，(23) 至 (25) 如何把只含形式系数的估计和实轴估计衔接到同一个辅助系统。第三，(27) 的半边计数及 (36) 中缺边所带来的次数下降。脚本仅验证已列出的数字界，不能发现一个本应出现但未计入的图类或一条不成立的张量不等式。
+
+\sh{来源及分工}\par
+[1] Tian Xia，\textit{The mixed term in the swap test}，35 页定量工作稿。取第 20、32 页的支撑与零一结论，第 2 至 4 页的几何和第 25 至 30 页的混合项方法。本稿按任意接近行对重新计算常数，不把原稿最后一次交换的常数直接套在任意行对上。
+
+[2] Tian Xia，\href{https://github.com/txia36079-bot/Minc-Conjectures/tree/5bc2e11b9e102bd6da44ca511f4c440abf16df04/paper}{Minc's Conjecture 24 for Large Degrees}。符号性、严格 Hall 条件及交换比较见第 2 节。该工作的渐近结论与 [1] 所要求的定量输入须区分。
+
+[3] Cinna Davis 项目，\href{https://github.com/1337isnot1337/solved-conjectures/blob/61e39ad32dc826584a2c1756d94a1054076c1936/research/minc/combinatorial/ryser_positive_density.md}{Ryser's design conjecture，正密度笔记}。沿用划分展开和三类图的分析。
+
+[4] 同项目，\href{https://github.com/1337isnot1337/solved-conjectures/blob/61e39ad32dc826584a2c1756d94a1054076c1936/research/minc/combinatorial/ryser_complementary_designs.md}{补设计笔记}。整数间隙、固定图约化和三行公共邻点二次矩的来源。
+
+[5] Yair Lavi，\href{https://yair-lavi.com/mincs-list/conjecture-5/}{Minc's list，Conjecture 5}。原猜想的量词和七阶例外。
+
+\sh{随附材料}
+源码可用 XeLaTeX 编译。独立的数值脚本使用 Python 标准库和有理数上界。核对时以正文中的不等式和脚本中的输入共同为准。
+
+\nxt{B}{常数核算与精确样本}
+\sh{如何读数}
+下表取 $k=10^{23}$。前两轮的长度除以 $b$，第三轮除以 $b^2$。表中上界经过向上取整。脚本内部使用有理数比较，显示用的浮点数不参与断言。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lrr}
+\hline
+检验量 & 数值上界 & 证明采用的界\\\hline
+第一轮切割 & $50.109$ & $50.2$\\
+第二轮切割 & $.082930$ & $.083$\\
+第三轮切割 & $.127235$ & $.128$\\
+(21) 逐列绝对值之和 & $345364$ & $400000$\\
+第一档 $F$ 行与 $Z$ 行的较大者 & $.231730$ & $.24$\\
+第二档 $F$ 行与 $Z$ 行的较大者 & $.033141$ & $.24$\\
+第一档 $120m^3/k$ & $.129940$ & $.131$\\
+三类短图，非终止部分除以 $\delta$ & $.002487$ & $.0026$\\
+终止图全选项除以 $\delta$ & $.00005247$ & $.000053$\\
+第二档全部非环差除以 $\delta$ & $.009140$ & $.010$\\\hline
+\end{tabular}
+\end{center}
+脚本以 $2.30258<\log 10<2.30259$ 夹住对数，截断次数使用 $a\log k+1$ 作连续上界。所有依赖端点的比较均可用 $(a\log k+c)^p/k^q$ 的单调性或负幂单调性延伸。这里 $p\le3$，涉及前者时 $q\ge1/2$，$a,c\ge0$。例如 (34) 的分数次幂可直接取十四次方比较。
+
+\sh{有限实例验证了哪些等式}
+另一个脚本以五至七阶循环矩阵及交换后的矩阵为样本，直接计算每个需要的积和式。有理数检验包括 150 次归一化列展开 (5)、8 次能量恒等式、50 次第 7 节的混合项恒等式、380 次路径列展开、60 次 (24) 和 8 组下降阶乘递推。另检查四组四次系数差及七阶 Fano 平面的 84 个单次交换邻居。
+
+这些有限例子只核对恒等式，不要求实例有极小性，也不检验渐近门槛或第 1 节的输入。两个程序均不需要外部数据、联网或第三方 Python 库。
+\end{document}

@@ -1,0 +1,9 @@
+3 mean, worst prefix < or = -135704 -273437 in millionths
+4 mean, worst prefix < or = -63738 -256057 in millionths
+5 mean, worst prefix < or = -14422 -268742 in millionths
+6 mean, worst prefix < or = -5297 -169519 in millionths
+7 mean, worst prefix < or = -12719 -349956 in millionths
+8 mean, worst prefix < or = -24208 -385982 in millionths
+9 mean, worst prefix < or = -35353 -415075 in millionths
+r=10..59 checked.
+Tabulated comparisons checked.

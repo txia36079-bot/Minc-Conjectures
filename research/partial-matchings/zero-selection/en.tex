@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23.5mm,bottom=21mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fontspec,xcolor,bm}
+\definecolor{deep}{HTML}{102D44}
+\definecolor{ink}{HTML}{1D2B36}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{faint}{HTML}{EAF5F3}
+\definecolor{muted}{HTML}{4A5E69}
+\definecolor{alt}{HTML}{99472A}
+\newif\ifzh
+\zhfalse
+\ifzh
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .4pt
+\else
+\setmainfont{Latin Modern Roman}
+\setsansfont{Liberation Sans}
+\fi
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\jot{3pt}
+\setlength\emergencystretch{25pt}
+\newcommand\pagehead[2]{\noindent{\sffamily\bfseries\fontsize{17.6}{23.0}\selectfont\textcolor{accent}{#1}\hspace{.65em}\textcolor{deep}{#2}}\par\vspace{2pt}}
+\newcommand\booktitle[1]{{\bfseries\fontsize{23.5}{30}\selectfont\textcolor{deep}{#1}\par}\vspace{3pt}}
+\newcommand\ph[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\enspace\ignorespaces}
+\newcommand\subt[1]{\par\vspace{2pt}{\sffamily\bfseries\color{deep}\fontsize{12.3}{16}\selectfont#1}\par\nobreak}
+\newcommand\panel[1]{\par\vspace{3pt}\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{faint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength\parskip{4pt}\color{deep}#1\end{minipage}}\par\endgroup\vspace{2pt}}
+\newcommand\src[1]{{\small\color{muted}#1}}
+\newcommand\F{\mathcal F}
+\newcommand\E{\mathbb E}
+\newcommand\Pp{\mathbb P}
+\newcommand\ind{\mathbf 1}
+\newcommand\per{\operatorname{per}}
+\newcommand\Var{\operatorname{Var}}
+\newcommand\supp{\operatorname{supp}}
+\newcommand\abs[1]{\left|#1\right|}
+\newcommand\eps{\varepsilon}
+\newcommand\col{\mathrm{c}}
+\newcommand\dd{\mathrm{d}}
+\newcommand\done{\hfill\textcolor{accent}{$\blacksquare$}}
+\newcommand\eqn[1]{\tag{#1}}
+\begin{document}
+\color{ink}
+\raggedbottom
+\fontsize{12}{17.8}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\booktitle{Selecting a zero for partial matchings}
+{\sffamily\bfseries\color{accent}A one-row replacement and an integer identity across a cut}
+\ph{Abstract}Given a repeated entry, we seek a zero in its prescribed column such that both row-replacement ratios differ from one by $o(k^{-1/2})$. Under support compression and bounded multiplicity, we prove a stronger statement. Every row has at least $k$ neighbors at this scale, counting itself. We find a cut with crossing weight $o(k)$ and replace one row. The vertex imbalance drops by one, whereas the expected matching terms on the other side of the identity can decrease by at most $o(1)$.
+\subt{Setting and main theorem}
+Let $A$ be a nonnegative integer matrix of order $n$ with every line sum equal to $k$. Write $Z=\sigma_r(A)$ for the sum of permanents of its order-$r$ submatrices, or equivalently the number of $r$-matchings counted with edge multiplicities. Write $A-v-j$ for deletion of row $v$ and column $j$. Put
+\[
+ b=k^{-1/2},\quad d=n-r,\quad s=d/n,\quad p=1-s,\quad
+ g_{vj}=k\,\sigma_{r-1}(A-v-j)/Z .
+\]
+\panel{\textbf{Theorem 1.} Consider any sequence with $k\to\infty$, $n\ge k$, $d\ge1$ and $s=o(b)$. Suppose $A$ globally minimizes $\sigma_r$ in the stated integer class and
+\[
+ \max_{vj} A_{vj}=O(1),\qquad
+ \max_{A_{vj}>0}|g_{vj}-1|=O(b). \eqn{H}
+\]
+For every fixed $\epsilon>0$, eventually every row $u$ satisfies
+\[
+ \#\{w:\ |T_{uw}-1|+|T_{wu}-1|\le\epsilon b\}\ \ge k .\eqn{1}
+\]
+Here $T_{uw}$ is the new value of $\sigma_r$ divided by its original value when row $w$ is replaced by a copy of row $u$.}
+\ph{Corollary}If $A_{ui}\ge2$, column $i$ has at most $k-1$ positive entries. Minimize the sum of the two errors over its zeros $A_{wi}$. By (1),
+\[
+ A_{wi}=0,\qquad |T_{uw}-1|+|T_{wu}-1|=o(b).
+\]
+\src{Scope. The proof starts from (H). It covers $1\le d\le Cn\log k/k$, allows $d=1$ and assumes no prior uniformity of vacancy probabilities. Deriving (H) and excluding repeated entries in the final switch are separate problems.}
+
+\clearpage
+\fontsize{12}{16.8}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{01}{Augmentation and switches}
+Put $B=A/k$ and let $J_{a,c}$ be the all-ones matrix. Append $d$ dummy vertices on either side to obtain
+\[
+ M=\begin{pmatrix}pB&J_{n,d}/n\\ J_{d,n}/n&0\end{pmatrix},
+ \qquad \per M=(d!)^2 n^{-2d}(p/k)^r Z .
+\]
+The matrix is doubly stochastic. Each $r$-matching extends with the same weight factor. Denote its augmented rows by $R_v$. Free designated rows, insert vectors and divide the resulting permanent by $\per M$. The symmetric multilinear forms for one, two and three free rows are denoted by $G_v,H^{vw},Q$, respectively. A coordinate $j$ denotes $e_j$. A dummy row or column is denoted by $0$. We use $T_{vw}=G_w(R_v)$ also for dummy rows. Write $H[x]=H(x,x)$ and $Q[x^3]=Q(x,x,x)$.
+\ph{Marginals}Under the uniform law on matchings with multiplicities, let $X_v$ be the vacancy probability at a vertex, and $P_{vj}$ the joint vacancy probability of row $v$ and column $j$. Expansion gives
+\begin{align*}
+ G_{vj}&=g_{vj}/p,\quad G_{v0}=X_v/s,\quad G_{0j}=X_j/s,\quad
+ s^2 H^{v0}(j,0)=P_{vj},\\
+ W_{vj}&=B_{vj}g_{vj},\qquad
+ \sum_j W_{vj}=1-X_v,\qquad \sum_v W_{vj}=1-X_j,\\
+ T_{vw}&=G_w(R_v)=X_w+\sum_j B_{vj}g_{wj},\qquad T_{vv}=1. \eqn{2}
+\end{align*}
+Thus $W_{vj}$ is the probability that the cell is used. The support has a perfect matching by Hall's theorem, since the neighbors of any $h$ rows receive $hk$ units. Deleting edges gives $X_v>0$ on both sides. Likewise $g_{vj}>0$. The transposed ratios are $T^\col$. Adjacency always means $A_{vj}>0$.
+\ph{Switch}When $A_{vj}A_{wl}>0$, subtract a unit from each cell and add a unit at the opposite corners. For $v\ne w$, multilinearity, $H^{vw}(j,j)=0$ and minimality give
+\[
+ g_{vj}+g_{wl}-g_{vl}-g_{wj}\le 2(p^2/k) H^{vw}(j,l).
+\]
+Average over $l$ with weights $B_{wl}$, then over $j$ with weights $B_{vj}$, to get
+\begin{align*}
+ g_{vj}-g_{wj}&\le T_{wv}-1+X_w-X_v+2g_{vj}/k\qquad(A_{vj}>0),\\
+ T_{vw}+T_{wv}&\ge2-2b^2. \eqn{3}
+\end{align*}
+The first step uses $\sum_l B_{wl}H^{vw}(j,l)\le G_{vj}/p$. Already $q:=\max X_v=O(b)$ by (H) and (2). For rows sharing a column, (3) in both orders and (4) below give $T_{vw},T_{wv}=1+O(b)$.
+
+\src{For completeness, if a largest matching misses a row, follow unused edges to columns and matched edges back to rows. With no augmenting path, every reached column is matched to a reached row other than the starting row. Thus the reached rows outnumber their neighboring columns, a contradiction.}
+
+\clearpage
+\fontsize{11.45}{15.7}\selectfont\setlength\parskip{6pt}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{02}{Local quadratic and cubic estimates}
+\ph{Signature}The diagonal polynomial of a complementary form is proportional to the result of differentiating $\prod_j x_j$ along the frozen rows. Real stability means nonvanishing when every variable has positive imaginary part. Nonnegative differentiation preserves it, as shown on the next page. Thus a quadratic form $H$ is nonpositive on the orthogonal complement of a positive direction. In particular
+\[
+ H(y,\cdot)^2-H[y]H[\cdot]\succeq0,\qquad
+ H(x,z)H[y]\le 2H(x,y)H(z,y)\quad(x,y,z\ge0).
+\]
+The second bound is Cauchy--Schwarz for the first form. Apply this to $H^{vw}$ at $R_v$ and use (3). For $t=T_{vw}$,
+\[
+ 0\le f_{vw}=1-tT_{wv}\le(t-1)^2+2tb^2,\qquad
+ \left|1-t\,G_{vj}/G_{wj}\right|\le\sqrt{f_{vw}}. \eqn{4}
+\]
+The last bound also holds at a dummy column or on the same nonnegative test vector. Thus $T_{vw}=1+O(b)$ gives all coordinate ratios and the reverse ratio within $O(b)$ of one. Such comparisons compose along bounded chains.
+\subt{A three-row estimate}
+For three distinct real rows with all six ratios within $\lambda\ge b$ of one, every $V_a=Q[R_a^3]$ equals $1+O(\lambda)$ for small $\lambda$. Indeed $V_a\le T_{ac}^2/T_{bc}$ by the signature bound. Uniformly shuffle their integer units into three rows. Minimality gives
+\[
+ 6+3\sum_{a\ne c}T_{ac}+\sum_a V_a\ge27-O(b^2).
+\]
+A monomial using $h\le3$ real columns has expectation corrected from the mean-row value by $(3k)^h/(3k)_h=1+O(b^2)$, with falling factorials. Combine with the upper bounds.
+For $J=Q[R_a,\cdot,\cdot]$ and $L=J[R_a]>0$, real-rootedness and polarization give
+\[
+ |Q[x,y,z]|\le C L\,\|x\|_a\|y\|_a\|z\|_a,\qquad
+ \|x\|_a=\frac{|J(R_a,x)|+\sqrt{J(R_a,x)^2-LJ[x]}}{L}. \eqn{5}
+\]
+Split off the $R_a$ component. On the orthogonal part the discriminant of $Q[(tR_a+x)^3]$ gives $|Q[x^3]|\le2(-J[x])^{3/2}/\sqrt L$. Polarize the bound after scaling each input to unit size, passing to a limit at zero. For sufficiently small $\lambda$, $\|R_t\|_a=O(1)$. If the other two rows $v,w$ have mutual ratios $1+O(b)$, then $\|R_v-R_w\|_a=O(b)$. Indeed $J[R_v-R_w]=T_{vw}+T_{wv}-2=O(b^2)$ and $J(R_a,R_v-R_w)=O(b)$ by (4) tested on $R_a$. Also $\|e_j\|_a\ll G_{vj}$ by the signature inequality comparing $J(R_a,e_j)$ to $J(R_w,e_j)$ with $J[R_w]\asymp1$.
+
+\ph{Two differences at one reference}If all six ratios are $1+O(b)$, every difference has size $O(b)$ at any one of the three references. Indeed $T_{ac}+T_{ca}=2+O(b^2)$ by (3)--(4), so the three $V_a$ sum to at least $3-O(b^2)$. The six ordered upper bounds $T_{ac}^2/T_{vc}$ sum to $6+O(b^2)$ by $x^2/y=2x-y+(x-y)^2/y$. Each nonnegative slack is $O(b^2)$. In particular $J(R_a,R_v)^2-LJ[R_v]=O(b^2)$, and $L-J(R_a,R_v)=O(b)$, as required.
+
+\clearpage
+\fontsize{12.1}{17.8}\selectfont\setlength\parskip{6pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{03}{Rigidity at comparable vacancies}
+\ph{Lemma 2}If $X_v/X_w\to1$, then $T_{vw},T_{wv}\to1$. The same holds for columns.
+\ph{Proof}Apply (4) at a dummy coordinate. The ratios are bounded and sum to two in the limit, since $(1-t)^2\le1-tT_{wv}+o(1)$ for the larger ratio $t\ge1-o(1)$. If the claim fails, choose a subsequence oriented with limits $1+h,1-h$, for fixed $0<h\le1$.
+First reduce to an arbitrarily small fixed positive gap as on the next page. Choose a support column at each center. By (H) it supplies $\Omega(k)$ real rows with both ratios $1+O(b)$ relative to the center. Take a fixed $\ell$ from each side. The sets are disjoint by (4). All dummy-coordinate ratios tend to one. Change the second index of a cross ratio by (4), then the first by reversing and using the limiting sum of two. Thus all within-group ratios tend to one and the cross ratios tend to the stated constants.
+\subt{Taking a limit on finitely many positions}
+Let $V$ be the sum of the $2\ell$ selected rows. Differentiate the product of the coordinates along all unselected rows and divide by $\per M$ to obtain $P(x)$. For the selected index set $I$ consider
+\[
+ D(t)=\left.\prod_{j\in I}(\partial_{R_j}+t)P(x)\right|_{x=V}
+ =\sum_{S\subseteq I}\frac{t^{|S|}}{|S|!}\,\F_S[V^{|S|}].\eqn{6}
+\]
+Here $\F_S$ frees precisely $S$, with $\F_\varnothing=1$. Choosing $t$ in those positions leaves a homogeneous polynomial of degree $|S|$. Differentiation $|S|$ times along $V$ gives $|S|!$ times its value at $V$. The polynomial $D(-t)$ is real stable. Each $\partial_R-t$ preserves stability since the directional logarithmic derivative has nonpositive imaginary part while $t$ has positive imaginary part. Specialize to the real vector by a limit. Thus $D(t)=\prod(1+\lambda_j t)$ with $\lambda_j\ge0$ and $\sum\lambda_j=D'(0)=O_\ell(1)$. All insertions of the selected vectors are bounded by nonnegativity.
+Pass to a common subsequence for the coefficient limits. Viewing each selected row as a separate label, the limiting forms retain the signature and real-rootedness properties by closure under nonnegative substitutions and limits.
+
+\ph{Stability details}For real stable $P$ with nonnegative coefficients and a point $x$ with positive imaginary parts, $P(x+zR)$ has all roots strictly in the lower half-plane if $R>0$. In positive degree its logarithmic derivative, a sum of reciprocal root differences, has strictly negative imaginary part at zero. Approximate nonnegative directions by positive ones. Under coefficient limits stability persists unless the limit vanishes identically, by continuity of roots on a generic complex line through a putative interior zero. A real slice of a homogeneous form along a positive direction has only real roots by conjugation. In particular the discriminant of $H[x+t y]$ gives the semidefinite form of Section 2.
+
+\clearpage
+\fontsize{12.15}{19.6}\selectfont\setlength\parskip{7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{04}{Reduction to a small gap}
+\ph{Intermediate levels}Suppose $T_{vw}\to1+h$. Fix $0<\alpha\ll h$. If no $t$ satisfies $1+\alpha\le T_{vt}\le1+2\alpha$, the nonempty lower and upper classes $L,U$ partition the rows. For $x\in U,y\in L$, (4) on $R_v$ gives
+\[
+ \frac{1+2\alpha}{1+\alpha}\le\frac{T_{vx}}{T_{vy}}
+ \le\frac{1+\sqrt{(T_{xy}-1)^2+2b^2 T_{xy}}}{T_{xy}} .
+\]
+Thus $T_{xy}\le1-c_\alpha$ and $T_{yx}\ge1+c_\alpha/2$. The two classes cannot share a support column. Double stochasticity gives two disconnected balanced blocks. Yet for any two such blocks with row sets $L,U$ and column sets $L',U'$,
+\[
+ \frac{\sum_{x\in U,y\in L}(T_{xy}-T_{yx})}{|U||L|}
+ =\frac{\sum_{y\in L}X_y}{|L|}-\frac{\sum_{x\in U}X_x}{|U|}. \eqn{7}
+\]
+The cross sums of $g$ in (2) agree. An $(r-1)$-matching leaves equally many vacant rows and columns in each block, so each sum counts the product of the two vacant row counts with factor $k/Z$. The right side is $O(b)$, a contradiction.
+For such $t$, (4) gives $G_t/G_v=1+O(\alpha)$ coordinatewise, hence $T_{wt}\le1-h/2$. For $z=T_{ab}\ge1$, (4) gives $X_b/X_a\ge z/(1+\sqrt{f_{ab}})\ge z/(z+b\sqrt{2z})\ge 1-\sqrt{2}b$. Apply this to $v,t$ and $t,w$ to get $X_t/X_v\to1$. On a subsequence replace $v,w$ by $v,t$, with new gap in $[\alpha,2\alpha]$.
+\subt{Averaging within each group in the limit}
+In the limit form let $X,Y$ be in one group, $Z'$ any third row, and $D=X-Y$. All three pairings of $X,Y$ under $Q[Z',\cdot,\cdot]$ equal one. Thus $D$ is in its kernel. The three-row estimate gives $Q[(Z')^3]\ge1/2$ for the small gap. Now (5) at $Z'$ gives $Q[D,D,V]=0$ for every label $V$.
+Replacing both by their mean preserves the value and every first replacement. With both slots present the change is $Q[D,D,V]/4$. With one free use the kernel relation. A changed donor uses equality of same-group ratios. The next page justifies repetition.
+
+\ph{Use of the kernel}For instance, replacing the third position by $V$ gives an absolute change $|Q[D,D,V]|/4$. If the first position is replaced by $V$ and the second changes from $Y$ to the mean, the difference is $Q[Z',V,D]/2=0$. For replacements between the two positions use that all three initial pairings are one. This preserves the value and both types of ratios simultaneously.
+
+\clearpage
+\fontsize{11.8}{16.55}\selectfont\setlength\parskip{6pt}
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{05}{Integer sampling and pooling}
+\ph{Why averaging can be repeated}Any doubly stochastic mixing of the fixed slots can be approximated in expectation. Decompose the mixing matrix into permutations by repeatedly finding a positive transversal using Hall's condition and subtracting its minimum weight. Round the coefficients to multiples of $1/k$ with sum one. This gives integer quotas $m_{it}$ from source $t$ to slot $i$. Partition each source uniformly and independently.
+For $h$ distinct real columns drawn from one source, the coefficient is $\prod_i m_{it}/(k)_h$, at most $1+O_\ell(1/k)$ times the mean expansion. Dummy entries stay fixed. By minimality and bounded coefficients every doubly stochastic mixing in the limit has value at least one. Thus the three-row estimate still holds after each value-preserving pair average. Cycle through all pairs in each group. Each step decreases the sum of squared coefficient norms by half the squared distance of the pair. Thus step sizes tend to zero. Every limit of full sweeps has equal rows within groups, necessarily the group means.
+\ph{Pooling}Let $F_j$ use $j$ copies of the first mean and $2\ell-j$ of the other. Orient them so $F_\ell=1$, $F_{\ell\pm1}=1\pm h$, now with the reduced gap. For the two means $U,V$, stability and nonnegativity imply that $C(z)=\F_I[(zU+V)^{2\ell}]=\sum_j\binom{2\ell}j F_jz^j$ has only nonpositive real roots. Set $x=\ell(1+h)/(\ell+1)$ and normalize $C(z/x)$ to a probability generating function. Factoring into linear terms gives a sum $N$ of independent Bernoulli variables with masses
+\[
+ f_\ell=f_{\ell+1},\qquad L=f_{\ell-1}/f_\ell\le1-h^2 .
+\]
+For a summand of parameter $a$, let $u,v,w$ be its conditional success probabilities at totals $\ell-1,\ell,\ell+1$. The omitted sum is log-concave, so $u\le v\le w$ (Bernoulli convolution preserves log-concavity). From
+\[
+ (1-a)v=aL(1-u),\quad (1-a)w=a(1-v)
+\]
+we obtain $v\le a\le w$ and $(1-L)a(1-a)\le(1-L)w(1-u)\le w-u$. Summing gives $\ell\le\E N\le\ell+1$ and $\Var N\le2/h^2$. Hence the modal mass $f_\ell\gg_h1$ by Chebyshev, and $\E x^{N-\ell}=O_h(1)$ since for $0\le t\le\log x$ and large $\ell$ each log moment generating function has second derivative $a(1-a)e^t/(1-a+ae^t)^2\le2a(1-a)$. Thus
+\[
+ 4^{-\ell} C(1)=4^{-\ell}\binom{2\ell}\ell\,\E x^{N-\ell}/f_\ell
+ =O_h(\ell^{-1/2}).
+\]
+Indeed $4^{-\ell}\binom{2\ell}\ell=\prod_{j=1}^{\ell}(1-1/(2j))\le (\ell+1)^{-1/2}$. For fixed sufficiently large $\ell$ the pooled value is below one. This contradiction proves Lemma 2.\done
+
+\src{Detail. For omitted masses $p_j$, the conditional odds are proportional to $p_{j-1}/p_j$. In the log-concavity difference for $(1-a)p_j+ap_{j-1}$, the cross term is $a(1-a)(p_jp_{j-1}-p_{j-2}p_{j+1})\ge0$. We also used $(1-L)w(1-u)=(w-v)(1-u)+v(v-u)$. Deterministic summands are immediate.}
+
+\clearpage
+\fontsize{12.15}{19.6}\selectfont\setlength\parskip{7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{06}{Two vacancy estimates}
+\ph{Vacancies on the same side}Write $I_x$ for a vacancy indicator. Distinct same-side indicators have nonpositive covariance. Superpose two independent matchings and condition on the uncolored union. The differing edges form alternating paths and cycles. Even paths have independent fair orientations, while half the odd paths favor each color. Same-side endpoints on one path have opposite signs in $I-I'$. For two odd paths the signs are sampled without replacement. All remaining nonconstant cases are independent. Take conditional expectations of $(I_x-I'_x)(I_y-I'_y)$.
+\[
+ \begin{gathered} R(x,y)=1-\frac{\E I_x I_y}{X_x X_y}\quad(x\ne y),\quad R(x,x)=0,\quad 0\le R(x,y)\le1,\\
+ \sum_y X_y R(x,y)=1-X_x,\quad
+ \Var\sum_{y\in J}I_y\le\sum_{y\in J}X_y .\end{gathered} \eqn{8}
+\]
+The sum identity uses the fixed total $d$. Test (4) on the uniform vector over dummy columns, retaining the second Cauchy--Schwarz factor. This gives
+\[
+ \left(1-T_{xy}\frac{X_x}{X_y}\right)^2\le
+ f_{xy}\left(1-T_{xy}\frac{\E I_xI_y}{X_y^2}\right)\qquad(x\ne y). \eqn{9}
+\]
+Indeed $s^2H^{xy}[e_D]=\E I_xI_y$ for the uniform dummy vector $e_D$. Zero terms for repeated columns are included, so $d=1$ is allowed. For $T_{xy}=1+O(b)$, put $e=1-T_{xy}X_x/X_y$. Then $e^2\le Cb^2(R(x,y)+|e|)$, whence
+\[
+ X_y=X_x\left(T_{xy}+O(b^2+b\sqrt{R(x,y)})\right). \eqn{10}
+\]
+\ph{Opposite sides}For rectangular matrices too, put $Z_j(D)=\sigma_j(D)$ with $Z_0(D)=1$ and write $Z_j=Z_j(A)$. The coloring argument also gives
+\[
+ \frac{Z_{r-1}(A-v)}{Z_{r-1}}\ge X_v,\qquad
+ Z_{r-1}(A-v-j)Z_r\ge Z_{r-1}(A-v)Z_r(A-j). \eqn{11}
+\]
+Now the sizes are $r-1,r$, so one more odd path favors the larger matching. This proves the first inequality. Require $v$ vacant in the smaller matching. If an odd path is fixed, the remaining odd paths split evenly. If column $j$ is the other endpoint of that path, it too is vacant in the smaller matching. Otherwise it is at least as likely to be vacant there. Sum over the unions.
+
+\clearpage
+\fontsize{12}{17.8}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{07}{Uniform smallness and local coordinates}
+Put $\bar g=n^{-2}\sum_{v,j}g_{vj}$. Averaging (3) gives $\bar g\ge p-b^2$. Counting pairs of vacant vertices in $(r-1)$-matchings yields
+\[
+ \bar g=\frac{k(d+1)^2 Z_{r-1}}{n^2 Z},\qquad
+ T_{0v}=\frac{k(d+1)Z_{r-1}(A-v)}{np Z}\gg X_v/s .
+\]
+Apply the second inequality in (11), then the first, to obtain
+\[
+ g_{vj}\ge \frac{k Z_{r-1}(A-v)}{Z} X_j
+ \ge \frac{k Z_{r-1}}{Z}X_v X_j
+ =\bar g\left(\frac d{d+1}\right)^2\frac{X_v X_j}{s^2}.
+\]
+Here $d/(d+1)\ge1/2$. Sum against $B_{vj}$ for the first bound below. For the second use $H^{v0}(j,0)\le 2G_{vj}G_{v0}/T_{0v}$ with reference $R_0$ in $H^{v0}$.
+\[
+ X_v\sum_j B_{vj} X_j\ll s^2,\qquad
+ P_{vj}\ll s^2 G_{vj}. \eqn{12}
+\]
+\ph{Lemma 3}We have $q=o(b)$. Choose $u$ with $X_u=q$, transposing if necessary, and let $v$ maximize $T_{uv}$. Since $T_{uv}\ge1$, (4) gives $X_v/q\to1$, so Lemma 2 gives $T_{uv}=1+o(1)$. If $w\ne v$ shares a column with $v$, then $T_{vw}=1+O(b)$, hence $T_{uw}=1+o(1)$. Use $R_v$ as reference in $H^{vw}$ to obtain
+\[
+ \left|1-\frac{T_{vw}T_{uv}}{T_{uw}}\right|
+ \le\sqrt{f_{vw}}\sqrt{1-\frac{T_{vw}H^{vw}[R_u]}{T_{uw}^2}}=o(b).
+\]
+The last radical is $o(1)$ by the three-row estimate. It is $0$ for $u=v$ and $\sqrt{f_{vw}}$ for $u=w$. Maximality gives $T_{vw}\le1+o(b)$. Reverse (3) on common support to get $g_{wj}-g_{vj}\le o(b)$, using $|X_v-X_w|=O(bq)$. Sum with $B_{vj}B_{wj}$ to obtain $X_v-\sum B_{vj}X_j\le o(b)$. Now use (12) and $s=o(b)$.\done
+\ph{Locality}Fix a supported cell $ui$. Write $L_v=T_{uv}-1$, $C_j=T^\col_{ij}-1$. A row is local if $L_v=O(b)$, and similarly for columns. Constants may depend on the fixed width multiplier. If $v$ is local and $vj$ is supported, then $j$ is local. Indeed $g_{uj},g_{vi}=1+O(b)$ by (4). Apply the column version of (3) at $ui,vj$ to bound both column ratios. The converse follows by symmetry. Any local row and local column have $g_{vj}=1+O(b)$ even at a zero.
+
+\ph{Uniformity}For fixed locality constants one can change the reference row by (4). For example, if $v,w$ are local, $G_v/G_w=1+O(b)$ coordinatewise. Testing on $R_v$ gives $T_{vw}=1+O(b)$. Only bounded chains of such steps are used below. All little-oh estimates are uniform in the indices at the stated fixed constants.
+
+\clearpage
+\fontsize{12}{18.2}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{08}{The dummy correction and local slopes}
+Fix a sufficiently small constant $\gamma>0$. When $|C_j|\le\gamma$, both ratios between $j$ and any local column are $1+O(\gamma)+O(b)$ by (3) and (4). The same holds for rows. Choose $\gamma$ small enough for the three-row bounds of Section 2.
+\ph{Lemma 4}For a local row $a$, a local column $l$, and $j\ne l$ with $|C_j|\le\gamma$,
+\[
+ s H^{a0}(j,l)=X_j+O(bX_j+P_{aj}).\eqn{13}
+\]
+\ph{Proof}Use a tilde for the transposed forms. Expand $G_{0j}$ along real row $a$,
+\[
+ X_j/s=\sum_{\substack{t\ {\rm real}\\t\ne j}}M_{at}\widetilde H^{jt}(a,0)
+                      +P_{aj}/s .
+\]
+Each contributing $t$ is local. If $t\ne l$, the difference $\widetilde H^{jt}(a,0)-\widetilde H^{jl}(a,0)$ inserts $\widetilde R_l-\widetilde R_t$ and coordinates $a,0$ in the cubic on $j,t,l$. With reference $j$, (5) bounds it by $O(b)G_{al}G_{0l}=O(bX_j/s)$. The real coefficients sum to $p-M_{aj}=1+O(b)$. Use $\widetilde H^{jl}(a,0)=H^{a0}(j,l)$.\done
+Sum (13) against a local row $c$, omit the zero term at $l=j$ and add the dummy-column contribution $P_{aj}$. This gives
+\[
+ sH^{a0}(j,R_c)=X_j+O(bX_j+P_{aj}). \eqn{14}
+\]
+\ph{Lemma 5}For local rows $a,c$ and any local column $j$,
+\[
+ G_{aj}=T_{ca}G_{cj}+O(b^2),\qquad
+ g_{vj}=g_{ui}+L_v+C_j+O(b^2)\quad(v,j\text{ local}). \eqn{15}
+\]
+\ph{Proof}For $a\ne c$ take $\lambda=G_{cj}/G_{aj}=1+O(b)$ and $y=R_a-\lambda R_c$. Then $H^{ac}(j,y)=0$. Expanding $G_a(y)$ at column $j$ gives
+\[
+ 1-\lambda T_{ca}=G_{aj}y_j+
+ \sum_{t\ne a,c\ {\rm real}} M_{tj}H^{at}(j,y)+sH^{a0}(j,y).
+\]
+The first term is $O(b^2)$ and the last is $o(b^2)$ by (12), (14) and $q=o(b)$. In the middle, $H^{at}(j,y)=Q[e_j,y,R_c-R_t]$ since the subtracted term is zero. In (5) both differences have size $O(b)$, using the same local reference. This proves the first claim. Apply it on both sides and use $g_{vj}=1+O(b)$ locally for the second.\done
+
+\clearpage
+\fontsize{12.15}{19.6}\selectfont\setlength\parskip{8.0pt}
+\setlength\abovedisplayskip{12.0pt}\setlength\belowdisplayskip{12.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{09}{Three errors under a row replacement}
+Replace local row $v$ by a copy of a different local row $w$, keeping the position name $v$. Use primes for the new matching law. Its column sums may change. The normalizing ratio is still $T_{wv}=1+O(b)$ since the augmentation identity requires no regularity.
+\ph{Lemma 6}For an unchanged local row $t$ and a local column $j$,
+\[
+ W'_{tj}=W_{tj}(1+O(b^2)). \eqn{16}
+\]
+For $t\ne v$ with $|L_t|\le\gamma$ and for $|C_j|\le\gamma$, respectively,
+\[
+ X'_t=X_t(1+O(b)),\qquad
+ X'_j=X_j+O(bX_j+P_{vj}).\eqn{17}
+\]
+Every real column satisfies $X'_j\ll X_j$. The new row satisfies $W'_{vj}=B_{wj}g_{vj}/T_{wv}$.
+\subt{Cancellation of the first-order edge change}
+For $t\ne v,w$ use (5) on $Q[e_j,R_w-R_v,R_w-R_t]$ in the cubic on $v,t,w$ and then (15). Thus
+\begin{align*}
+ H^{vt}(R_w,j)
+ &=G_{vj}+G_{tj}-G_{wj}+O(b^2)\\
+ &=T_{wv}G_{tj}+O(b^2).
+\end{align*}
+The last equality uses $(T_{wv}-1)(G_{wj}-G_{tj})=O(b^2)$. For $t=w$ the left side is $G_{vj}$. Multiplying by $M_{tj}/T_{wv}$ proves (16), since $G_{tj}$ is bounded below.
+\subt{Vacancy errors}
+For a row $t$ compare $H^{vt}(R_w,0)$ to $G_{t0}$. Their difference for $t\ne w$ is $Q[e_0,R_w,R_w-R_v]$. Use (5) at $t$ and $G_{w0}\asymp G_{t0}$ from (4) to get $O(b)G_{t0}$. Use (4) directly for $t=w$. For columns use $T_{wv}X'_j=sH^{v0}(j,R_w)$ and (14).
+For any column the signature inequality gives $T_{wv}X'_j\le2X_j T_{w0}/T_{v0}$. The dummy contributions to $T_{w0},T_{v0}$ coincide. The real parts are weighted sums of $X_l/s$ on local columns, with weights summing to $p$. These $X_l$ are comparable by (4), giving the global column bound.\done
+
+\ph{Precision needed}For a cut of crossing weight $o(k)$, the factor $b^2=1/k$ in (16) makes the total error tend to zero. A coordinate-ratio error of order $b$ alone would require crossing weight $o(\sqrt{k})$. The threshold integration below only needs the former bound.
+
+\clearpage
+\fontsize{12}{18.2}\selectfont\setlength\parskip{6.5pt}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{10}{Choosing the direction of the cut}
+Fix a row $u$ and any supported column $i$ of that row. All cuts below are on the row side. Write
+\[
+ \zeta=g_{ui}-1,\quad m_v=\sum_j B_{vj}X_j,\quad
+ \sigma\in\{-1,1\},\qquad \sigma\big((1-\zeta)X_i-X_u\big)\le0 .
+\]
+Put $a_v=\sigma L_v/b$ and $S(t)=\{v:a_v\ge t\}$. For fixed $\epsilon>0$ put $I_+=[\epsilon/4,\epsilon/2]$. Define
+\begin{align*}
+ D(S)&=\sigma\sum_{v\in S}(m_v-X_v),\qquad M(S)=\sum_{v\in S}(m_v+X_v),\\
+ D_\gamma(S)&=\sum_{v\in S,j} B_{vj}(X_v+X_j)
+ \ind_{\{|L_v|>\gamma\ \mathrm{or}\ |C_j|>\gamma\}} .
+\end{align*}
+\panel{\textbf{Lemma 7.} For all $t\in I_+$ and $S=S(t)$ there exist $c>0,C<\infty$ independent of $n,k,t$ such that
+\[
+             D(S)+cb M(S)+cD_\gamma(S)\le Cb . \eqn{18}
+\]
+Constants may depend on $\epsilon,\gamma$ and the bounds in (H). The last two terms control total vacancy mass and the part far from the reference row or column.}
+\ph{Local part}Fix a sufficiently large $K$. Start with $v\in S$ and $|L_v|\le Kb$. All its neighboring columns are local. Averaging (15) over $B_{vj}$ gives
+\[
+ \sum_j B_{vj}C_j=-\zeta-L_v-X_v+O_K(b^2)=-\zeta-L_v+o(b).
+\]
+Apply (10) to $u,v$ and $i,j$. The choice of $\sigma$ and $\sigma L_v\ge\epsilon b/4$ yield
+\begin{align*}
+ \sigma(m_v-X_v)
+ &\le -\tfrac{\epsilon}{4}b(X_i+X_u)+o(b)(X_i+X_u)\\
+ &\quad+C_K b\left(X_u\sqrt{R(u,v)}+
+             X_i\sum_j B_{vj}\sqrt{R(i,j)}\right).
+\end{align*}
+Here $X_v/X_u=1+O_K(b)$ and $X_j/X_i=1+O_K(b)$. Use $\sqrt z\le\tau+z/(4\tau)$, choosing $\tau$ small before summing in $v$. By (8) and $\sum_v B_{vj}=1$ the remaining terms with $R$ total $O_K(b)$. This leaves $-cb\sum(m_v+X_v)$ and there is no contribution to $D_\gamma$.
+
+\clearpage
+\fontsize{12.15}{19.6}\selectfont\setlength\parskip{8.0pt}
+\setlength\abovedisplayskip{12.0pt}\setlength\belowdisplayskip{12.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{11}{Distant vertices and exceptional rows}
+\ph{Distant part}If $v\in S$ and $|L_v|>Kb$, every supported $vj$ satisfies $\sigma C_j<0$ once $K$ is sufficiently large. To see this, take a sequence with $\sigma L_v/b\to\infty$. For $\sigma=+1$, (3) at $ui$ gives
+\[
+ g_{vi}\ge g_{ui}+1-T_{vu}-O(q+b^2)=1+\omega(b).
+\]
+Here $\omega(b)$ denotes a positive quantity whose ratio to $b$ diverges. If $C_j\ge0$, (4) on columns gives $g_{vj}\ge(1-O(b))g_{vi}$, contradicting (H). For $\sigma=-1$ apply (3) at $vj$ to get $g_{uj}\ge 1+\omega(b)$. If $C_j\le0$, then $T^\col_{ji}\ge1-2b^2$ gives $g_{ui}\ge(1-O(b))g_{uj}$, again impossible.
+Thus (4) and the definition of $\sigma$ give the following one-sided bounds with constants independent of $K$,
+\[
+ \begin{array}{lll}
+ \sigma=+1:& X_v\ge(1-O(b))X_u,&X_j\le(1+O(b))X_i\le(1+O(b))X_u,\\
+ \sigma=-1:& X_v\le(1+O(b))X_u,&X_j\ge(1-O(b))X_i\ge(1-O(b))X_u.
+ \end{array} \eqn{19}
+\]
+If $|L_v|>\gamma$ or $|C_j|>\gamma$, Lemma 2 makes the corresponding comparison uniformly strict. For instance, $T_{uv}\ge1+\gamma$ forces $X_v/X_u\ge1+c_\gamma$ by contradiction along a subsequence. These edges satisfy $\sigma(X_j-X_v)\le-c_\gamma(X_v+X_j)$.
+\ph{Remaining distant edges}Only edges with $\sigma(X_j-X_v)>-b(X_v+X_j)$ need attention. By (19), $X_v/X_u=1+O(b)$ and $X_j/X_v=1+O(b)$. On these rows $R(u,v)$ is bounded below. Indeed with $t=T_{uv}$ and $y=t X_u/X_v$, (9) gives
+\[
+ (1-y)^2\le \big((1-t)^2+2tb^2\big)(1-y+yR(u,v)).
+\]
+If $t<1$ reverse the pair, using $T_{vu}\ge1+(K-2b)b$. Thus take $t\ge1+(K-2b)b$. Also $y\le2$, so $t\le2+O(b)$. Increasing $K$ ensures $y-1\ge(t-1)/2$, whence $R(u,v)\gg1$.
+By (8) their total $X_v$ is $O(1)$. The error on these exceptional edges is $O(b)X_v$, hence $O(b)$ in total with weights $B_{vj}$. This proves (18).\done
+
+\ph{Origin of the bound}The two reference probabilities $X_i,X_u$ in (19) need not be close. It is the additional reverse comparison on an exceptional edge that confines $X_v/X_u$ to an interval of width $O(b)$ about one. The same-side sum in (8) keeps the bound independent of the order $n$.
+
+\clearpage
+\fontsize{12.15}{19.6}\selectfont\setlength\parskip{8.0pt}
+\setlength\abovedisplayskip{12.0pt}\setlength\belowdisplayskip{12.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{12}{Extracting two cuts from a sparse interval}
+\ph{Contradiction hypothesis}If the theorem fails, (3)--(4) allow a smaller fixed $\epsilon>0$ and a subsequence of rows $u$ with
+\[
+                  \#\{v:|a_v|\le\epsilon\}<k . \eqn{20}
+\]
+Indeed $|T_{uv}-1|\le\epsilon b$ gives reverse error at most $\epsilon b+O_\epsilon(b^2)$. In the notation of Section 10 put $\Pi=BB^\top$, $c(S)=\sum_{v\in S,w\notin S}\Pi_{vw}$. Direct expansion gives
+\[
+ D(S)=\sigma\sum_{v\in S,w\notin S,j}B_{vj}B_{wj}(g_{vj}-g_{wj}).
+\]
+Set $I_-=-I_+$. For $t\in I_+\cup I_-$, every crossing pair with $\Pi_{vw}>0$ is local. Sharing a column gives $T_{uv}/T_{uw}=1+O(b)$ and the ratios straddle $1+\sigma bt$. By (15),
+\[
+ D(S(t))=b\sum_{a_v\ge t>a_w}\Pi_{vw}(a_v-a_w)+O(b^2)c(S(t)).\eqn{21}
+\]
+On $I_+$ we have $D\le Cb$ by (18). On $I_-$ compare with any positive threshold. Only rows in (20) change membership, each contributing at most $2q$ in absolute value. Thus $D/b\le C+2kq/b=o(k)$ on both intervals. Integrate on either interval $I$ separately.
+\ph{Short and long differences}Fix $0<\xi<\epsilon/4$. If $a_v-a_w<\xi$, both endpoints lie in (20) and the pair crosses an interval of length at most $\xi$. This contributes at most $\xi k$ because $\Pi$ is stochastic. Use (21) for the other pairs. Thus
+\[
+ \int_I c(S(t))\,dt
+ \le \xi k+\xi^{-1}\left(o(k)+O(b)\int_I c(S(t))\,dt\right).
+\]
+Absorb the last term for fixed $\xi$, take the upper limit after division by $k$, then let $\xi\downarrow0$. Choose $t_\pm\in I_\pm$ so that $S_\pm=S(t_\pm)$ satisfy
+\[
+ c(S_\pm)=o(k),\qquad M(S_\pm)=o(1/b),\qquad D_\gamma(S_\pm)=o(1).\eqn{22}
+\]
+For the last two bounds use $D(S_+)\ge-O(b^2)c(S_+)=-o(1)$ in (18). Going from $S_+$ to $S_-$ adds only local rows with local neighbors. The extra mass is at most $2kq=o(1/b)$ and the distant mass is unchanged.
+
+\clearpage
+\fontsize{12.15}{16.900000000000002}\selectfont\setlength\parskip{7pt}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{13}{Choosing two rows that stay on their sides}
+\ph{A local row beyond the interval}Some row $x$ satisfies $\epsilon<|a_x|\le H$ for a sufficiently large fixed $H$. Otherwise one cannot step from $|a|\le\epsilon$ to $|a|>H$ along a shared column, since coordinate ratios are $1+O(b)$. Thus all rows of the support component of $u$ lie in (20), a component of size less than $k\le n$. We use connectivity in the bipartite support graph.
+Take another component containing a row outside the interval. Along each shared-column step, $\log T_{uv}$ changes by $O(b)$, so this whole component is on the same side. If $T_{uv}>1+Hb$, then $T_{vu}\le(1+Hb)^{-1}$. If $T_{uv}<1-Hb$, then $T_{vu}\ge1+Hb-2b^2$. Replacing the second index of $T_{vu}$ by any row of the first component multiplies it by $1+O_\epsilon(b)$. With $H$ large, (3)--(4) give a common sign and magnitude at least $cb$ for all cross differences, contrary to (7), whose right side is at most $2q=o(b)$.
+\ph{Choice of cut}Use $S=S_+$ if $a_x>\epsilon$, and $S=S_-$ otherwise. Each side contains a local row, either $u$ or $x$, at distance at least $\epsilon/4$ from the threshold. Write $h_j=\sum_{t\in S}B_{tj}$ and fix
+\[
+ J=\{j:h_j\ge1/2\},\qquad
+ B(S,J^c)+B(S^c,J)=\sum_j\min(h_j,1-h_j)\le2c(S)=o(k).
+ \eqn{23}
+\]
+Here $B(E,F)$ denotes the sum over a rectangle. By (22), $\sum_{j\in J}X_j=o(1/b)$ and $\sum_{j\in J,\ |C_j|>\gamma}X_j=o(1)$, since $h_j\ge1/2$.
+\ph{Choice of rows}For each of the two indicated local rows $z$, $a_y$ is bounded uniformly on $\Pi_{zy}>0$. Sum the row difference in (15) with weights $B_{zj}B_{yj}$ to get
+\[
+ a_z-\sum_y \Pi_{zy}a_y=\sigma(m_z-X_z)/b+O(b)=o(1).
+\]
+Thus $\Pi_{z\cdot}$ puts a fixed positive mass on its own side, or the mean would miss $a_z$ by at least $\epsilon/4-o(1)$. By (H), $\Pi_{zy}\le\max B_{tj}=O(1/k)$. Each side offers $\Omega(k)$ local rows. Now (23) supplies
+\[
+       v\in S,\quad w\notin S,\qquad B_v(J^c)+B_w(J)=o(1).
+       \eqn{24}
+\]
+
+\src{The diagrams show the old and new positions. Dashed edges carry weight $o(1)$. Position $v$ leaves $S$ and takes the weights of $w$, while $J$ stays fixed.}
+
+\clearpage
+\fontsize{12}{18.2}\selectfont\setlength\parskip{7.5pt}
+\setlength\abovedisplayskip{11.0pt}\setlength\belowdisplayskip{11.0pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\pagehead{14}{Closing the proof by integer conservation}
+Replace $v$ by the copy of $w$ in (24). Keep $J$ fixed and set $S'=S\setminus\{v\}$, so the copied row is outside the new cut. Write $N(E,F)$ for the number of matching edges in $E\times F$, and $F_E$ for the number of vacant vertices in $E$. Every matching satisfies
+\panel{\[
+ |S|-|J|=N(S,J^c)-N(S^c,J)+F_S-F_J .\eqn{25}
+\]}
+Count matched vertices in $S$ and $J$ separately and subtract. The common term $N(S,J)$ cancels. Write the same identity for $S',J$ after replacement. Take expectations under the respective laws. We need only show that the right side cannot decrease by one. The four terms require separate estimates.
+\ph{Both kinds of crossing edges}Every crossing edge outside position $v$ belongs to a column meeting both sides, so both endpoints are local. By (16), (23) and (H), the sum of absolute expectation changes on the unchanged crossing edges is
+\[
+ O(b^2)\{B(S,J^c)+B(S^c,J)\}=o(1).
+\]
+The old outgoing mass at $v$ is at most $O(1)B_v(J^c)$. By Lemma 6 the new incoming mass is at most $O(1)B_w(J)$, as the support columns of $w$ are local. Both are $o(1)$. This is precisely why (24) was needed.
+\ph{Vacant rows}Only a decrease matters. The removed row costs $X_v$ and distant rows can lose at most their original mass. By (17) and (22),
+\[
+ \E F_S-\E' F_{S'}\le X_v+O(b) M(S)+D_\gamma(S)=o(1).
+\]
+\ph{Vacant columns}Only an increase matters. Put $\mu=\E F_J=o(1/b)$. The global column bound in Lemma 6 gives $o(1)$ on distant columns. The remaining error in (17) is $O(b\mu)+O(\sum_{j\in J}P_{vj})$. Writing $F_J=\mu+(F_J-\mu)$ and using Cauchy--Schwarz with (8) gives
+\[
+ \sum_{j\in J}P_{vj}=\E[I_v F_J]
+ \le X_v\mu+\sqrt{X_v\Var F_J}
+ \le X_v\mu+\sqrt{X_v\mu}=o(1).
+\]
+Here $X_v\le q=o(b)$. Subtracting the old right side from the new one gives at least $-o(1)$, but the left side has changed by exactly $-1$. This excludes (20) and proves Theorem 1 and its prescribed-column corollary.\done
+\end{document}
