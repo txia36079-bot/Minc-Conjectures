@@ -1,17 +1,19 @@
 # Minc 猜想 24 的大度数情形
 
-[英文修订稿 PDF](../../paper/main.pdf) · [LaTeX 源码及修订说明](../../paper/README.md) · [主定理](../../PBFinish.lean)
+[英文修订稿 PDF](../../paper/main.pdf) · [LaTeX 源码及修订说明](../../paper/README.md) · [主定理](../../lean/PBFinish.lean) · [下载 Lean 工程](minc24-lean.zip?raw=true)
 
 本工程形式化精简稿《Minc’s Conjecture 24 for Large Degrees》定理 1.1 的两个结论。形式化对应的两个命题由 `Model.lean` 给出。没有形式化显式常数版的具体阈值。
 
 ## 复现
+
+[全部 Lean 源文件](../../lean/) 位于同一目录。[Lake 库配置](../../lakefile.toml) 用 `srcDir = "lean"` 指定源码路径，模块名和导入关系保持原样。核验从 [Minc.lean](../../lean/Minc.lean) 开始，主命题见 [Model.lean](../../lean/Model.lean)。
 
 使用 Lean 4.19.0 和 Mathlib v4.19.0。工具链由 `lean-toolchain` 指定，`lake-manifest.json` 锁定 Mathlib 提交 `c44e0c8ee63ca166450922a373c7409c5d26b00b` 及其传递依赖。安装 elan 和 Git 后，在仓库根目录运行以下命令。
 
 ```sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic
 lake build
-lake env lean Minc.lean
+lake env lean lean/Minc.lean
 ```
 
 第一步只用于加速。缓存服务不可访问时可以跳过，由 Lake 从源码构建依赖。首次运行需要联网获取依赖。在资源有限的机器上可设置 `LEAN_NUM_THREADS=2`。

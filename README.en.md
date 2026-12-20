@@ -1,6 +1,6 @@
 # Minc conjectures and matchings in regular bipartite graphs
 
-[中文](README.md) · [C24 paper](paper/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25396604) · [Research index](research/README.md) · [Bibliography](literature/README.md) · [Reproduction](tools/README.md)
+[中文](README.md) · [Lean project ZIP](research/c24/minc24-lean.zip?raw=true) · [C24 paper](paper/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25396604) · [Research index](research/README.md) · [Bibliography](literature/README.md) · [Reproduction](tools/README.md)
 
 For a square matrix of nonnegative integers, interpret each entry as the multiplicity of an edge in a bipartite graph. The permanent counts perfect matchings with edge copies distinguished. This project studies which matrices minimize that count under prescribed equal row and column sums.
 
@@ -8,12 +8,12 @@ For a square matrix of nonnegative integers, interpret each entry as the multipl
 
 Tian Xia's [Minc’s Conjecture 24 for Large Degrees](paper/main.pdf) treats order $n$ and line sum $k$ with $n\ge k$. For all sufficiently large $k$, every minimizer is a zero–one matrix. More precisely, given any positive integer $q$, for $n\ge k\ge K(q)$ every matrix with a repeated edge admits a strict improvement changing at most $\lfloor k/q\rfloor$ rows and preserving all margins.
 
-The Lean theorem [`Minc.concise_main`](PBFinish.lean) proves [`SparseDescent ∧ LargeDegree`](Model.lean). The [entry point](Minc.lean) prints its axiom dependencies. Run the following from the repository root with elan and Git installed.
+The [Lean sources](lean/) are grouped under a single directory. The theorem [`Minc.concise_main`](lean/PBFinish.lean) proves [`SparseDescent ∧ LargeDegree`](lean/Model.lean). The [entry point](lean/Minc.lean) prints its axiom dependencies. Run the following from the repository root with elan and Git installed.
 
 ```sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic
 lake build
-lake env lean Minc.lean
+lake env lean lean/Minc.lean
 ```
 
 The threshold in Lean is existential. The projects below include research drafts and conditional arguments for independent review. Their claims and explicit constants lie outside the Lean theorem.

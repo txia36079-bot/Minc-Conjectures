@@ -1,6 +1,6 @@
 # Minc 猜想与正则二分图的匹配
 
-[English](README.en.md) · [C24 英文论文](paper/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25396604) · [研究项目与结论](research/README.md) · [文献索引](literature/README.md) · [复现说明](tools/README.md)
+[English](README.en.md) · [Lean 工程 ZIP](research/c24/minc24-lean.zip?raw=true) · [C24 英文论文](paper/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25396604) · [研究项目与结论](research/README.md) · [文献索引](literature/README.md) · [复现说明](tools/README.md)
 
 给定每行每列的和，什么样的非负整数矩阵能让 permanent 最小？把矩阵看成二分多重图的邻接矩阵，这个问题等价于在固定正则度数下最小化完美匹配数。项目从 Minc 第 24 猜想出发，研究重边、部分匹配、对称设计和相邻度数之间的关系。
 
@@ -16,7 +16,7 @@ $$
 q\,\#\{i:A'_i\ne A_i\}\le k.
 $$
 
-[主定理](PBFinish.lean) · [命题定义](Model.lean) · [公理检查](Minc.lean) · [Lean 分模块导读](research/c24/lean.md)
+[Lean 源码](lean/) · [主定理](lean/PBFinish.lean) · [命题定义](lean/Model.lean) · [公理检查](lean/Minc.lean) · [Lean 分模块导读](research/c24/lean.md)
 
 **形式化范围**　Lean 入口为 `Minc.concise_main`，结论是 `SparseDescent ∧ LargeDegree`。它给出阈值的存在性。下面的显式常数、推广和其他猜想分别有自己的假设与核查状态。
 
@@ -35,12 +35,12 @@ $$
 
 ## 复现
 
-根目录保留原有 Lean 4.19.0 工程，Mathlib 版本由 `lake-manifest.json` 固定。安装 elan 和 Git 后，在根目录执行
+Lean 4.19.0 [源码](lean/) 集中在一个目录，根目录的 [Lake 配置](lakefile.toml) 保留原有模块名。Mathlib 版本由 `lake-manifest.json` 固定。安装 elan 和 Git 后，在根目录执行
 
 ```sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic
 lake build
-lake env lean Minc.lean
+lake env lean lean/Minc.lean
 ```
 
 用 Python 3.11 或更高版本运行研究稿的有限样例和恒等式检查
@@ -54,4 +54,4 @@ python3 tools/check.py --project c6 --all
 
 ## 稿件与引用
 
-原论文及 Lean 工程沿用 [C24 版本](https://github.com/txia36079-bot/Minc-Conjectures/tree/5bc2e11b9e102bd6da44ca511f4c440abf16df04)。新增的研究推导、文献整理与检查代码包含 AI 辅助工作。引用时请注明具体稿件、章节和提交版本，并区分已形式化命题、候选证明与外部结果。
+原论文和 Lean 证明内容沿用 [C24 版本](https://github.com/txia36079-bot/Minc-Conjectures/tree/5bc2e11b9e102bd6da44ca511f4c440abf16df04)。新增的研究推导、文献整理与检查代码包含 AI 辅助工作。引用时请注明具体稿件、章节和提交版本，并区分已形式化命题、候选证明与外部结果。

@@ -48,10 +48,12 @@ python3 tools/build_pdfs.py --project partial-matchings
 
 ## Lean
 
-[原有的 Lean 工程](../research/c24/lean.md) 仍从根目录构建，工具链固定为 Lean 4.19.0。Python 检查和 PDF 构建不会调用 Lean。要单独核验主定理，请运行
+[独立源码包](../research/c24/minc24-lean.zip?raw=true) 包含构建所需的全部 Lean 源文件、配置、工具链声明、锁文件及中英文说明，排除本地构建缓存。在仓库根目录可执行 `python3 tools/package_lean.py --check` 逐文件校验。修改 Lean 源码或项目配置后，用 `python3 tools/package_lean.py` 重新生成。
+
+[Lean 源码](../lean/) 的[构建与证明导读](../research/c24/lean.md) 列出了模块依赖。请从仓库根目录运行 Lake，工具链固定为 Lean 4.19.0。Python 检查和 PDF 构建不会调用 Lean。要单独核验主定理，请运行
 
 ```sh
 lake exe cache get Mathlib.Analysis.Complex.Polynomial.Basic
 lake build
-lake env lean Minc.lean
+lake env lean lean/Minc.lean
 ```

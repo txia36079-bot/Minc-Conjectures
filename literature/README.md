@@ -13,7 +13,7 @@
 
 ## 从原文进入
 
-- [Tian Xia, Minc’s Conjecture 24 for Large Degrees](https://doi.org/10.5281/zenodo.25396604) 给出大度数的零一性和稀疏改行下降。仓库原有的 [Lean 核验入口](../Minc.lean) 对应这两个量词。
+- [Tian Xia, Minc’s Conjecture 24 for Large Degrees](https://doi.org/10.5281/zenodo.25396604) 给出大度数的零一性和稀疏改行下降。仓库原有的 [Lean 核验入口](../lean/Minc.lean) 对应这两个量词。
 - [Friedland、Krop 与 Markström，On the Number of Matchings in Regular Graphs](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r110/pdf/) 讨论正则图上的匹配计数。留意部分匹配数、完美匹配数、有限阶最小值与指数率间的差别。
 - [Csikvári，Matchings in vertex-transitive bipartite graphs](https://arxiv.org/abs/1407.5409) 提供交替路恒等式和顶点传递情形的背景。
 - [Greenhill、Hasheminezhad、Iliffe 与 McKay，Theorem 4.5](https://arxiv.org/abs/2601.04822) 是 C6 联合重分配稿所用的正则零一矩阵期望估计。
